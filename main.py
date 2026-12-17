@@ -13,13 +13,9 @@
 #     print(f"[{i}] {len(audio)/sr:.2f}s @ {sr}Hz | {row['transcription']}")
 #     break
 
-# First: authenticate (needed for gated datasets)
-# huggingface-cli login   ← run once in terminal if not already
-
-from datasets import load_dataset
+from datasets import Audio, load_dataset
 import urllib.request
 
-# --- HF datasets (Kathbath, IndicVoices, Shrutilipi) ---
 for repo, cfg in [
     ("ai4bharat/Kathbath",     "gujarati"),
     ("ai4bharat/IndicVoices",  "gujarati"),
@@ -27,6 +23,9 @@ for repo, cfg in [
 ]:
     try:
         ds = load_dataset(repo, cfg, split="train", streaming=True)
+        for col, feat in ds.features.items():
+            if isinstance(feat, Audio):
+                ds = ds.cast_column(col, Audio(decode=False))
         row = next(iter(ds))
         print(f"\n[{repo}] columns: {list(row.keys())}")
         for k in row:
@@ -39,5 +38,4 @@ for repo, cfg in [
                 print(f"  {k}: {v!r}")
     except Exception as e:
         print(f"\n[{repo}] ERROR: {type(e).__name__}: {e}")
-        print("  → if 401/403, run: huggingface-cli login  and accept the dataset card")
 
