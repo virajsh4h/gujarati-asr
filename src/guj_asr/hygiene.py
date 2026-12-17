@@ -51,6 +51,11 @@ def is_my_audio_sane(
     return True, "ok, sound!"
 
 
+# this one is super important -> char per second essentially removes all <1.5s clips in my case
+# but from my tests, that is where training is needed most, and 91/100 failures on a dataset (idr which one exactly)
+# are on suepr short clips.... but running a cps check on those clips (backchannels probably)
+# will drop them, i dont want that, so we will exclude them from the cps clip (😄)
+
 def is_pair_sane(
     cleaned_text: str,
     duration: float,
@@ -59,7 +64,7 @@ def is_pair_sane(
     min_cps_long: float = 1.5,
     max_cps_long: float = 30.0,
 ) -> tuple[bool, str]:
-    """Verify transcript encodes cleanly without <unk> and fits encoder frames."""
+    # verify transcript encodes cleanly without <unk> and fits encoder frames
     if not cleaned_text:
         return False, "empty_text"
     ids = sp.encode_as_ids(cleaned_text)
@@ -67,7 +72,6 @@ def is_pair_sane(
         return False, "unk_token"
     if len(ids) > int(duration * frames_per_sec):
         return False, "align_u_gt_t"
-    # Exempt short <1.5s backchannels ("હા", "હમ") from speaking-rate cutoffs
     if duration >= 1.5:
         cps = len(cleaned_text) / duration
         if cps < min_cps_long:
