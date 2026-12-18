@@ -1,6 +1,7 @@
 pyproject.toml
+src/guj_asr/diagnostics.py
 src/guj_asr/hygiene.py
-src/guj_asr/temp.py
+src/guj_asr/manifest.py
 src/guj_asr.egg-info/PKG-INFO
 src/guj_asr.egg-info/SOURCES.txt
 src/guj_asr.egg-info/dependency_links.txt

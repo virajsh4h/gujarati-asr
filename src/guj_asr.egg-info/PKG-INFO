@@ -4,3 +4,7 @@ Version: 0.1.0
 Requires-Python: >=3.11
 Requires-Dist: numpy
 Requires-Dist: sentencepiece
+Requires-Dist: scipy
+Requires-Dist: soundfile
+Requires-Dist: huggingface_hub
+Requires-Dist: datasets

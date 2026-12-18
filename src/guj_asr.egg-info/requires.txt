@@ -1,2 +1,6 @@
 numpy
 sentencepiece
+scipy
+soundfile
+huggingface_hub
+datasets

@@ -9,6 +9,10 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "sentencepiece",
+    "scipy",
+    "soundfile",
+    "huggingface_hub",
+    "datasets",
 ]
 
 [tool.setuptools.packages.find]
