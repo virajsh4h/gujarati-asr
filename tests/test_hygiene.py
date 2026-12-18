@@ -51,10 +51,14 @@ def test_pair_sane_backchannel_unk_and_alignment():
     ok, reason = is_pair_sane("વર્ષ 1998", duration=3.0, sp=sp)
     assert not ok and reason == "unk_token"
 
-    # 3. Shrutilipi-style alignment failure: 1.0s = 12 frames (T), 15 tokens (U > T) -> drop
-    ok, reason = is_pair_sane("અ" * 15, duration=1.0, sp=sp)
+    # 3. Fast TDT speech (U > 12.5*dur, e.g. 14 tokens in 0.55s = 25.5 tok/s) -> MUST survive
+    ok, reason = is_pair_sane("અ" * 14, duration=0.55, sp=sp)
+    assert ok and reason == "ok"
+
+    # 4. Extreme misalignment: 1.0s with 35 tokens (> 30 tok/s safety rail) -> drop
+    ok, reason = is_pair_sane("અ" * 35, duration=1.0, sp=sp)
     assert not ok and reason == "align_u_gt_t"
 
-    # 4. Long >=1.5s clip with nearly empty transcript (1 char in 10s -> cps=0.1) -> drop
+    # 5. Long >=1.5s clip with nearly empty transcript (1 char in 10s -> cps=0.1) -> drop
     ok, reason = is_pair_sane("હ", duration=10.0, sp=sp)
     assert not ok and reason == "cps_too_low"

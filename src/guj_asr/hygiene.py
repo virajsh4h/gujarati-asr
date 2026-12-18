@@ -60,17 +60,19 @@ def is_pair_sane(
     cleaned_text: str,
     duration: float,
     sp: spm.SentencePieceProcessor,
-    frames_per_sec: float = 12.5,
+    max_tokens_per_sec: float = 30.0,
     min_cps_long: float = 1.5,
     max_cps_long: float = 30.0,
 ) -> tuple[bool, str]:
-    # verify transcript encodes cleanly without <unk> and fits encoder frames
+    # Verify transcript has zero <unk> tokens and isn't forced-alignment garbage.
+    # FastConformer emits 12.5 frames/s, but TDT allows U > T via duration=0 and
+    # Gujarati BPE splits matras (~13-26 tok/s observed on valid IndicVoices speech).
     if not cleaned_text:
         return False, "empty_text"
     ids = sp.encode_as_ids(cleaned_text)
     if sp.unk_id() in ids:
         return False, "unk_token"
-    if len(ids) > int(duration * frames_per_sec):
+    if len(ids) > int(duration * max_tokens_per_sec):
         return False, "align_u_gt_t"
     if duration >= 1.5:
         cps = len(cleaned_text) / duration

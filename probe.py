@@ -4,6 +4,8 @@
 import sentencepiece as spm
 from datasets import Audio, load_dataset
 from huggingface_hub import hf_hub_download
+from collections import Counter
+from guj_asr.hygiene import clean_text, is_pair_sane
 
 tokenizer_path = hf_hub_download("ARTPARK-IISc/SraVaani-1.0", "tokenizer.model")
 sp = spm.SentencePieceProcessor(model_file=tokenizer_path)
@@ -91,3 +93,22 @@ for name, n_rows, make_datasets in DATASETS:
         print(f"  IndicVoices text/normalized/verbatim diffs in {len(rows)} rows: {len(diffs)}")
         for r in diffs[:3]:
             print(f"    text={r['text']!r} | norm={r['normalized']!r} | verb={r['verbatim']!r}", flush=True)
+
+def audit_hygiene(rows: list[dict], text_col: str) -> None:
+    counts = Counter()
+    examples = {}
+    for r in rows:
+        dur = get_duration_sec(r)
+        raw = str(r.get(text_col) or "")
+        cleaned = clean_text(raw)
+        if dur is None:
+            counts["missing_dur"] += 1
+            continue
+        ok, reason = is_pair_sane(cleaned, dur, sp)
+        counts[reason] += 1
+        if not ok and reason not in examples:
+            examples[reason] = (dur, raw[:70], cleaned[:70])
+
+    print("  hygiene:", dict(counts), flush=True)
+    for reason, (dur, raw, cleaned) in examples.items():
+        print(f"    drop[{reason}] ({dur:.2f}s) raw={raw!r} -> clean={cleaned!r}", flush=True)
