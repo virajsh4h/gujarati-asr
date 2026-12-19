@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from aiofiles.ospath import sameopenfile
 import io
 import os
 import math
@@ -12,6 +11,10 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 from typing import Any
+
+from dataclasses import dataclass
+import hashlib
+from guj_asr.hygiene import clean_text
 
 TARGET_SAMPLE_RATE = 16_000
 
@@ -92,7 +95,74 @@ def decode_audio(audio_dict: dict[str, Any]) -> tuple[np.ndarray, int]:
     return decode_with_ffmpeg(audio_bytes, file_path), TARGET_SAMPLE_RATE
 
 
+GUJARATI_TO_ASCII_DIGITS = str.maketrans("૦૧૨૩૪૫૬૭૮૯", "0123456789")
 
+def normalize_for_firewall(text: str | None) -> str:
+    """normalize text for overlap checks (matches my gujarati-asr-bench normalizer)."""
+    # also, we are doing .lower() even though it doesnt matter for gujuarti in and of itself
+    # because 1. the bench does it, and 2. there could be english in this mix as well...
+    cleaned = clean_text(text)
+    return cleaned.translate(GUJARATI_TO_ASCII_DIGITS).lower()
+
+
+@dataclass
+class EvalFirewall:
+    blocked_speakers: set[str]
+    blocked_fleurs_ids: set[int]
+    blocked_texts_ge3: set[str]
+
+    def is_leaked(self, source: str, text: str, speaker_id: str | None = None, fleurs_id: int | None = None) -> bool:
+        if speaker_id and f"{source}:{speaker_id}" in self.blocked_speakers:
+            return True
+        if source == "fleurs" and fleurs_id is not None and fleurs_id in self.blocked_fleurs_ids:
+            return True
+        norm = normalize_for_firewall(text)
+        # block exact text matches of >=3 words so backchannels are not affected
+        if len(norm.split()) >= 3 and norm in self.blocked_texts_ge3:
+            return True
+        return False
+
+FLEURS_TEST_URL = (
+    "https://huggingface.co/datasets/google/fleurs/resolve/"
+    "fdd74f7cdf01fc7641ab3072b6a38d364b3667f6/gu_in/test-00000-of-00001.parquet"
+)
+
+
+def build_eval_firewall() -> EvalFirewall:
+    """Scan all 3 gujarati-asr-bench eval splits (text/IDs only, no audio decoding)."""
+    from datasets import Audio, load_dataset
+
+    blocked_speakers: set[str] = set()
+    blocked_fleurs_ids: set[int] = set()
+    blocked_texts_ge3: set[str] = set()
+
+    eval_sources = [
+        ("fleurs", "transcription", lambda: load_dataset(
+            "parquet", data_files={"test": FLEURS_TEST_URL}, split="test",
+            streaming=True, columns=["id", "transcription"],
+        )),
+        ("indicvoices", "text", lambda: load_dataset(
+            "ai4bharat/IndicVoices", "gujarati", split="valid",
+            streaming=True, columns=["text", "speaker_id"],
+        )),
+        ("kathbath", "text", lambda: load_dataset(
+            "ai4bharat/Kathbath", "gujarati", split="valid",
+            streaming=True, columns=["text", "speaker_id"],
+        )),
+    ]
+
+    for source, text_col, make_ds in eval_sources:
+        print(f"Scanning eval firewall: {source} ...", flush=True)
+        for row in make_ds():
+            norm = normalize_for_firewall(row.get(text_col))
+            if len(norm.split()) >= 3:
+                blocked_texts_ge3.add(norm)
+            if row.get("speaker_id") is not None:
+                blocked_speakers.add(f"{source}:{row['speaker_id']}")
+            if source == "fleurs" and row.get("id") is not None:
+                blocked_fleurs_ids.add(int(row["id"]))
+
+    return EvalFirewall(blocked_speakers, blocked_fleurs_ids, blocked_texts_ge3)
 
 # testy time!!!!!!!!!!!!!! 
 
@@ -100,16 +170,22 @@ if __name__ == "__main__":
     from datasets import Audio, load_dataset
     from guj_asr.hygiene import is_my_audio_sane
 
-    for repo, config, audio_col in [
-        ("ai4bharat/Kathbath", "gujarati", "audio_filepath"),
-        ("ai4bharat/IndicVoices", "gujarati", "audio_filepath"),
-    ]:
-        ds = load_dataset(repo, config, split="train", streaming=True).cast_column(audio_col, Audio(decode=False))
-        row = next(iter(ds))
-        audio, sr = decode_audio(row[audio_col])
-        ok, reason = is_my_audio_sane(audio, sr)
+    fw = build_eval_firewall()
+    print("Blocked speakers  :", len(fw.blocked_speakers))
+    print("Blocked FLEURS ids:", len(fw.blocked_fleurs_ids))
+    print("Blocked >=3w texts:", len(fw.blocked_texts_ge3))
 
-        print(f"\n=== {repo} ===")
-        print("suffix:", os.path.splitext(str(row[audio_col].get("path") or ""))[1] or "none")
-        print("shape :", audio.shape, "| sr:", sr, "| min/max:", round(float(audio.min()), 3), round(float(audio.max()), 3))
-        print("sane? :", ok, "|", reason)
+    # for repo, config, audio_col in [
+    #     ("ai4bharat/Kathbath", "gujarati", "audio_filepath"),
+    #     ("ai4bharat/IndicVoices", "gujarati", "audio_filepath"),
+    # ]:
+    #     ds = load_dataset(repo, config, split="train", streaming=True).cast_column(audio_col, Audio(decode=False))
+    #     row = next(iter(ds))
+    #     audio, sr = decode_audio(row[audio_col])
+    #     ok, reason = is_my_audio_sane(audio, sr)
+
+    #     print(f"\n=== {repo} ===")
+    #     print("suffix:", os.path.splitext(str(row[audio_col].get("path") or ""))[1] or "none")
+    #     print("shape :", audio.shape, "| sr:", sr, "| min/max:", round(float(audio.min()), 3), round(float(audio.max()), 3))
+    #     print("sane? :", ok, "|", reason)
+
