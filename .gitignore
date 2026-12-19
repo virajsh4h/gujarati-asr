@@ -1,0 +1,4 @@
+asr-mac/
+data/
+*.egg-info/
+__pycache__/
