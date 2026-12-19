@@ -10,3 +10,4 @@
 
 8. we are using manifest to run filters on the valid / test splits and checking which speakers are in both, what exactsentences / audio clips are in both... and removing that from train.... I think this will be a good test of true generalisation and not overfitting + reading NeMo and some other ASR blogs, looks like this is what top labs do.
 
+9. running a small check on the eval file using for loop, 32 speakers from indic voices valid are also in train... checking what that is now.
