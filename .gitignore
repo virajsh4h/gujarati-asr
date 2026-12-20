@@ -2,3 +2,8 @@ asr-mac/
 data/
 *.egg-info/
 __pycache__/
+.venv/
+checkpoints/
+*.nemo
+*.ckpt
+.pytest_cache/
