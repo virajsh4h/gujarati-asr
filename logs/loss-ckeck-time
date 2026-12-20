@@ -1,0 +1,21 @@
+## first log
+
+    
+----- SHAPES & STEP 0 LOSS -----
+audio samples:  torch.Size([1, 82477]) , duration:  5.15 s
+encoded (T) :  torch.Size([1, 1024, 65]) , frames/sec:  0 2
+tokens (U) / transcript shape:  torch.Size([1, 44])
+TDT loss : 0.6361
+CTC loss : 0.6528
+Total loss : 0.6411
+
+
+## accurate output lmao
+
+----- SHAPES & STEP 0 LOSS -----
+audio samples:  torch.Size([1, 82477]) , duration:  5.15 s
+encoded (T) :  torch.Size([1, 1024, 65]) , frames/sec:  12.61
+tokens (U) / transcript shape:  torch.Size([1, 44])
+TDT loss : 1.5628
+CTC loss : 0.6528
+Total loss : 1.2898
