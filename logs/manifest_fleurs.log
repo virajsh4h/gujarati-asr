@@ -1,0 +1,14 @@
+Loaded cached firewall from data/eval_firewall.json
+
+Exporting fleurs [train] ...
+  [fleurs] seen=1,000 | train=777 | dev=0 | fw_drop=0
+  [fleurs] seen=2,000 | train=1,535 | dev=0 | fw_drop=0
+  [fleurs] seen=3,000 | train=2,277 | dev=0 | fw_drop=0
+  [fleurs/train] {'kept:train': 2387, 'drop:pair:unk_token': 742, 'drop:audio:too long!': 16}
+Exporting fleurs [validation -> dev] ...
+  [fleurs/validation] {'kept:dev': 370, 'drop:pair:unk_token': 60, 'drop:audio:too long!': 2}
+
+Done.
+train.jsonl 46be68fbb9f3d6016dbbd9f30a1d84e2bf982020f2d99eb333021cc3befc0fc1
+dev.jsonl d18c96e6c23b82c0914e54a5b70f810a1f813da6d96823c7c3a3732a5ea6ed05
+

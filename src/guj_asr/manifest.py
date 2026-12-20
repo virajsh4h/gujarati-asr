@@ -283,6 +283,7 @@ def export_rows(
     forced_split: str | None = None,
     file_prefix: str | None = None,
     max_rows: int = 0,
+    progress_every: int = 1000,
 ) -> Counter[str]:
     """Filter, decode, save FLAC, and append NeMo JSONL records for one dataset stream."""
     stats: Counter[str] = Counter()
@@ -291,6 +292,14 @@ def export_rows(
     for idx, row in enumerate(rows):
         if max_rows > 0 and idx >= max_rows:
             break
+
+
+        if progress_every > 0 and (idx + 1) % progress_every == 0:
+            print(
+                f"  [{prefix}] seen={idx + 1:,} | train={stats['kept:train']:,}"
+                f" | dev={stats['kept:dev']:,} | fw_drop={stats['drop:firewall']:,}",
+                flush=True,
+            )
 
         raw_text = row.get(text_col)
         speaker_id = row.get("speaker_id")
@@ -407,11 +416,20 @@ def main() -> None:
 
     router = SpeakerSplitRouter(dev_cap=args.dev_cap)
 
-    with (
-        train_path.open("w", encoding="utf-8") as train_handle,
-        dev_path.open("w", encoding="utf-8") as dev_handle,
-    ):
-        for source in args.datasets:
+    for source in args.datasets:
+        src_train = manifest_dir / f"train_{source}.jsonl"
+        src_dev = manifest_dir / f"dev_{source}.jsonl"
+        done_flag = manifest_dir / f".done_{source}"
+        if done_flag.exists():
+            print(f"\nSkipping {source} (already finished: {done_flag.name})", flush=True)
+            continue
+
+        tmp_train = manifest_dir / f"train_{source}.jsonl.tmp"
+        tmp_dev = manifest_dir / f"dev_{source}.jsonl.tmp"
+        with (
+            tmp_train.open("w", encoding="utf-8") as train_handle,
+            tmp_dev.open("w", encoding="utf-8") as dev_handle,
+        ):
             print(f"\nExporting {source} [train] ...", flush=True)
             dataset, audio_col, text_col = _open_hf_stream(source, "train")
             stats = export_rows(
@@ -448,6 +466,16 @@ def main() -> None:
                     max_rows=args.max_per_dataset,
                 )
                 print(f"  [fleurs/validation] {dict(val_stats)}", flush=True)
+
+        os.replace(tmp_train, src_train)
+        os.replace(tmp_dev, src_dev)
+        done_flag.write_text("ok\n", encoding="utf-8")
+
+    # Merge all finished per-source manifests into train.jsonl and dev.jsonl
+    for split_name, out_path in [("train", train_path), ("dev", dev_path)]:
+        with out_path.open("w", encoding="utf-8") as merged:
+            for part_path in sorted(manifest_dir.glob(f"{split_name}_*.jsonl")):
+                merged.write(part_path.read_text(encoding="utf-8"))
 
     hash_text = f"train.jsonl {sha256_file(train_path)}\ndev.jsonl {sha256_file(dev_path)}\n"
     (args.out_dir / "MANIFEST_HASH").write_text(hash_text, encoding="utf-8")
