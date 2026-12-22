@@ -1,0 +1,970 @@
+[NeMo W 2026-12-20 22:06:46 megatron_init:62] Megatron num_microbatches_calculator not found, using Apex version.
+OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with OneLogger disabled. To override: explicitly set error_handling_strategy parameter.
+No exporters were provided. This means that no telemetry data will be collected.
+[NeMo I 2026-12-20 22:06:56 mixins:184] Tokenizer SentencePieceTokenizer initialized with 5000 tokens
+[NeMo W 2026-12-20 22:07:00 modelPT:188] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/filtermanifests/manifest_train_combined_all_clean_with_additional_nopunct_nocs_nodigit_singlescript_lower.jsonl
+    sample_rate: 16000
+    use_start_end_token: false
+    batch_size: 48
+    shuffle: true
+    num_workers: 8
+    pin_memory: true
+    max_duration: 40
+    min_duration: 0.1
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shuffle_n: 2048
+    bucketing_strategy: synced_randomized
+    bucketing_batch_size: null
+    
+[NeMo W 2026-12-20 22:07:00 modelPT:195] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/finetuningDataset/manifest_valid_combined_all.json
+    sample_rate: 16000
+    max_duration: 20
+    min_duration: 0.1
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo W 2026-12-20 22:07:00 modelPT:202] Please call the ModelPT.setup_test_data() or ModelPT.setup_multiple_test_data() method and provide a valid configuration file to setup the test data loader(s).
+    Test config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo I 2026-12-20 22:07:04 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-20 22:07:04 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-20 22:07:05 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-20 22:07:07 save_restore_connector:285] Model EncDecHybridRNNTCTCBPEModel was successfully restored from /home/meghm/guj-asr/checkpoints/SraVaani-nemo-checkpoint.nemo.
+Train mode: frozen | trainable: 15.88M / 448.75M
+[NeMo I 2026-12-20 22:07:08 collections:201] Dataset loaded with 2366 files totalling 6.44 hours
+[NeMo I 2026-12-20 22:07:08 collections:202] 21 files were filtered totalling 0.13 hours
+[NeMo I 2026-12-20 22:07:08 collections:201] Dataset loaded with 370 files totalling 0.98 hours
+[NeMo I 2026-12-20 22:07:08 collections:202] 0 files were filtered totalling 0.00 hours
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+You are using a CUDA device ('NVIDIA GeForce RTX 5070 Laptop GPU') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+[NeMo I 2026-12-20 22:07:11 modelPT:830] Optimizer config = AdamW (
+    Parameter Group 0
+        amsgrad: False
+        betas: (0.9, 0.98)
+        capturable: False
+        decoupled_weight_decay: True
+        differentiable: False
+        eps: 1e-08
+        foreach: None
+        fused: None
+        lr: 0.0001
+        maximize: False
+        weight_decay: 0.001
+    )
+[NeMo I 2026-12-20 22:07:11 lr_scheduler:995] Scheduler "<nemo.core.optim.lr_scheduler.CosineAnnealing object at 0x7770297a1370>" 
+    will be used during training (effective maximum steps = 40) - 
+    Parameters : 
+    (warmup_ratio: 0.05
+    min_lr: 1.0e-06
+    max_steps: 40
+    )
+
+  | Name         | Type                              | Params | Mode 
+---------------------------------------------------------------------------
+0 | preprocessor | AudioToMelSpectrogramPreprocessor | 0      | train
+1 | encoder      | ConformerEncoder                  | 432 M  | eval 
+2 | decoder      | RNNTDecoder                       | 6.5 M  | train
+3 | joint        | RNNTJoint                         | 4.3 M  | train
+4 | loss         | RNNTLoss                          | 0      | train
+5 | wer          | WER                               | 0      | train
+6 | ctc_decoder  | ConvASRDecoder                    | 5.1 M  | train
+7 | ctc_loss     | CTCLoss                           | 0      | train
+8 | ctc_wer      | WER                               | 0      | train
+---------------------------------------------------------------------------
+15.9 M    Trainable params
+432 M     Non-trainable params
+448 M     Total params
+1,795.004 Total estimated model params size (MB)
+23        Modules in train mode
+490       Modules in eval mode
+Training: |          | 0/? [00:00<?, ?it/s]Training:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/2 [00:00<?, ?it/s] [NeMo I 2026-12-20 22:07:12 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo W 2026-12-20 22:07:20 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 4 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo W 2026-12-20 22:07:23 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 4 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo W 2026-12-20 22:07:29 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo I 2026-12-20 22:07:29 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:29 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:29 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી દહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo W 2026-12-20 22:07:30 ctc_greedy_decoding:280] CTC decoding strategy 'greedy' is slower than 'greedy_batch', which implements the same exact interface. Consider changing your strategy to 'greedy_batch' for a free performance improvement.
+[NeMo I 2026-12-20 22:07:30 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:30 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:30 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી દહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 0:  50%|█████     | 1/2 [00:18<00:18,  0.05it/s]Epoch 0:  50%|█████     | 1/2 [00:18<00:18,  0.05it/s, v_num=0][NeMo W 2026-12-20 22:07:30 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 4 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo W 2026-12-20 22:07:30 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo I 2026-12-20 22:07:31 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:31 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:31 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:31 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:31 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:31 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 0: 100%|██████████| 2/2 [00:18<00:00,  0.11it/s, v_num=0]Epoch 0: 100%|██████████| 2/2 [00:18<00:00,  0.11it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:07:31 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:07:31 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:31 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:31 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:31 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:31 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:31 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s][A[NeMo I 2026-12-20 22:07:31 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:31 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:31 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:31 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:31 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:31 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  3.72it/s][A[NeMo I 2026-12-20 22:07:31 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 0: 100%|██████████| 2/2 [00:19<00:00,  0.10it/s, v_num=0]Epoch 0: 100%|██████████| 2/2 [00:19<00:00,  0.10it/s, v_num=0][NeMo I 2026-12-20 22:07:31 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 0:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 1:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:07:40 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo W 2026-12-20 22:07:43 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 4 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo W 2026-12-20 22:07:46 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo I 2026-12-20 22:07:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:47 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:47 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:47 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:47 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી દહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 1:  50%|█████     | 1/2 [00:06<00:06,  0.15it/s, v_num=0]Epoch 1:  50%|█████     | 1/2 [00:06<00:06,  0.15it/s, v_num=0][NeMo W 2026-12-20 22:07:47 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 4 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo I 2026-12-20 22:07:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:47 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:47 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:47 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:47 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 1: 100%|██████████| 2/2 [00:06<00:00,  0.29it/s, v_num=0]Epoch 1: 100%|██████████| 2/2 [00:06<00:00,  0.29it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:07:47 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:07:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:48 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:48 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:48 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:48 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  3.66it/s][A[NeMo I 2026-12-20 22:07:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:48 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:48 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:48 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:48 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  5.02it/s][A[NeMo I 2026-12-20 22:07:48 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 1: 100%|██████████| 2/2 [00:07<00:00,  0.26it/s, v_num=0]Epoch 1: 100%|██████████| 2/2 [00:07<00:00,  0.26it/s, v_num=0][NeMo I 2026-12-20 22:07:48 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 1:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 2:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:07:56 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:07:58 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:58 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:58 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:58 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:58 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:07:58 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 2:  50%|█████     | 1/2 [00:01<00:01,  0.54it/s, v_num=0]Epoch 2:  50%|█████     | 1/2 [00:01<00:01,  0.54it/s, v_num=0][NeMo I 2026-12-20 22:07:58 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:58 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:58 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:58 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:58 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:07:58 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 2: 100%|██████████| 2/2 [00:02<00:00,  0.90it/s, v_num=0]Epoch 2: 100%|██████████| 2/2 [00:02<00:00,  0.90it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:07:59 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:07:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:59 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:59 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:59 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:07:59 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  3.87it/s][A[NeMo I 2026-12-20 22:07:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:59 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:59 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:07:59 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:07:59 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  5.57it/s][A[NeMo I 2026-12-20 22:07:59 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 2: 100%|██████████| 2/2 [00:02<00:00,  0.67it/s, v_num=0]Epoch 2: 100%|██████████| 2/2 [00:02<00:00,  0.67it/s, v_num=0][NeMo I 2026-12-20 22:07:59 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 2:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 3:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:08:09 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:08:10 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:10 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:10 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:10 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:10 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:10 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 3:  50%|█████     | 1/2 [00:01<00:01,  0.99it/s, v_num=0]Epoch 3:  50%|█████     | 1/2 [00:01<00:01,  0.99it/s, v_num=0][NeMo I 2026-12-20 22:08:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:11 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:11 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:11 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:11 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 3: 100%|██████████| 2/2 [00:01<00:00,  1.53it/s, v_num=0]Epoch 3: 100%|██████████| 2/2 [00:01<00:00,  1.53it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:11 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:11 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:11 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:11 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:11 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  4.48it/s][A[NeMo I 2026-12-20 22:08:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:11 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:11 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:11 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:11 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  6.30it/s][A[NeMo I 2026-12-20 22:08:11 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 3: 100%|██████████| 2/2 [00:01<00:00,  1.01it/s, v_num=0]Epoch 3: 100%|██████████| 2/2 [00:01<00:00,  1.00it/s, v_num=0][NeMo I 2026-12-20 22:08:11 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 3:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 4:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:08:21 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:08:22 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:22 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:22 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:22 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:22 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:22 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 4:  50%|█████     | 1/2 [00:01<00:01,  0.70it/s, v_num=0]Epoch 4:  50%|█████     | 1/2 [00:01<00:01,  0.70it/s, v_num=0][NeMo I 2026-12-20 22:08:22 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:22 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:22 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:22 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:22 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:22 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 4: 100%|██████████| 2/2 [00:00<00:00,  2.02it/s, v_num=0]Epoch 4: 100%|██████████| 2/2 [00:00<00:00,  2.02it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:22 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:22 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:22 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:22 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:22 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:22 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:22 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s][A[NeMo I 2026-12-20 22:08:23 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:23 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:23 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:23 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:23 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:23 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.99it/s][A[NeMo I 2026-12-20 22:08:23 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 4: 100%|██████████| 2/2 [00:02<00:00,  0.99it/s, v_num=0]Epoch 4: 100%|██████████| 2/2 [00:02<00:00,  0.99it/s, v_num=0][NeMo I 2026-12-20 22:08:23 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 4:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 5:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:08:32 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:08:33 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:33 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:33 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:33 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:33 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:33 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 5:  50%|█████     | 1/2 [00:01<00:01,  0.78it/s, v_num=0]Epoch 5:  50%|█████     | 1/2 [00:01<00:01,  0.78it/s, v_num=0][NeMo I 2026-12-20 22:08:34 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:34 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:34 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:34 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:34 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:34 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 5: 100%|██████████| 2/2 [00:02<00:00,  0.99it/s, v_num=0]Epoch 5: 100%|██████████| 2/2 [00:02<00:00,  0.99it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:34 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:34 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:34 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:34 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:34 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:34 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:34 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.42it/s][A[NeMo I 2026-12-20 22:08:35 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:35 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:35 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:35 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:35 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:35 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.87it/s][A[NeMo I 2026-12-20 22:08:35 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 5: 100%|██████████| 2/2 [00:03<00:00,  0.62it/s, v_num=0]Epoch 5: 100%|██████████| 2/2 [00:03<00:00,  0.62it/s, v_num=0][NeMo I 2026-12-20 22:08:35 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 5:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 6:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:08:45 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:08:46 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:46 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:46 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:46 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:46 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:46 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 6:  50%|█████     | 1/2 [00:01<00:01,  0.76it/s, v_num=0]Epoch 6:  50%|█████     | 1/2 [00:01<00:01,  0.76it/s, v_num=0][NeMo I 2026-12-20 22:08:46 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:46 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:46 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:46 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:46 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:46 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 6: 100%|██████████| 2/2 [00:01<00:00,  1.07it/s, v_num=0]Epoch 6: 100%|██████████| 2/2 [00:01<00:00,  1.07it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:47 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:47 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:47 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:47 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:47 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.64it/s][A[NeMo I 2026-12-20 22:08:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:47 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:47 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:47 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:47 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  3.17it/s][A[NeMo I 2026-12-20 22:08:47 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 6: 100%|██████████| 2/2 [00:02<00:00,  0.70it/s, v_num=0]Epoch 6: 100%|██████████| 2/2 [00:02<00:00,  0.70it/s, v_num=0][NeMo I 2026-12-20 22:08:47 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 6:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 7:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:08:54 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:08:55 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:55 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:55 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:55 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:55 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:08:55 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 7:  50%|█████     | 1/2 [00:01<00:01,  0.51it/s, v_num=0]Epoch 7:  50%|█████     | 1/2 [00:01<00:01,  0.51it/s, v_num=0][NeMo I 2026-12-20 22:08:56 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:56 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:56 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:56 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:56 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:08:56 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 7: 100%|██████████| 2/2 [00:02<00:00,  0.79it/s, v_num=0]Epoch 7: 100%|██████████| 2/2 [00:02<00:00,  0.79it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:57 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:08:57 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:57 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:57 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:57 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:57 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:08:57 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  1.84it/s][A[NeMo I 2026-12-20 22:08:57 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:57 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:57 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:57 wer:336] 
+    
+[NeMo I 2026-12-20 22:08:57 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:08:57 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.34it/s][A[NeMo I 2026-12-20 22:08:57 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 7: 100%|██████████| 2/2 [00:03<00:00,  0.52it/s, v_num=0]Epoch 7: 100%|██████████| 2/2 [00:03<00:00,  0.52it/s, v_num=0][NeMo I 2026-12-20 22:08:57 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 7:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 8:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:09:05 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:09:09 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:09 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:09 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:09 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:09 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:09 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 8:  50%|█████     | 1/2 [00:03<00:03,  0.27it/s, v_num=0]Epoch 8:  50%|█████     | 1/2 [00:03<00:03,  0.27it/s, v_num=0][NeMo I 2026-12-20 22:09:10 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:10 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:10 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:10 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:10 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:10 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 8: 100%|██████████| 2/2 [00:04<00:00,  0.48it/s, v_num=0]Epoch 8: 100%|██████████| 2/2 [00:04<00:00,  0.48it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:10 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:10 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:10 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:10 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:10 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:10 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:10 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  1.91it/s][A[NeMo I 2026-12-20 22:09:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:11 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:11 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:11 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:11 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:11 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.53it/s][A[NeMo I 2026-12-20 22:09:11 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 8: 100%|██████████| 2/2 [00:05<00:00,  0.38it/s, v_num=0]Epoch 8: 100%|██████████| 2/2 [00:05<00:00,  0.37it/s, v_num=0][NeMo I 2026-12-20 22:09:11 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 8:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 9:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:09:22 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:09:23 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:23 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:23 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:23 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:23 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:23 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 9:  50%|█████     | 1/2 [00:01<00:01,  0.83it/s, v_num=0]Epoch 9:  50%|█████     | 1/2 [00:01<00:01,  0.83it/s, v_num=0][NeMo I 2026-12-20 22:09:24 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:24 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:24 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:24 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:24 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:24 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 9: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s, v_num=0]Epoch 9: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:25 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:24 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:24 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:24 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:24 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:24 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:24 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [-00:00<-00:00, -2.11it/s][A[NeMo I 2026-12-20 22:09:24 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:24 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:24 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:24 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:24 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:24 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [-00:00<00:00, -9.57it/s] [A[NeMo I 2026-12-20 22:09:24 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                       [AEpoch 9: 100%|██████████| 2/2 [00:02<00:00,  0.94it/s, v_num=0]Epoch 9: 100%|██████████| 2/2 [00:02<00:00,  0.94it/s, v_num=0][NeMo I 2026-12-20 22:09:24 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 9:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 10:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:09:33 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:09:35 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:35 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:35 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:35 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:35 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:35 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 10:  50%|█████     | 1/2 [00:02<00:02,  0.44it/s, v_num=0]Epoch 10:  50%|█████     | 1/2 [00:02<00:02,  0.44it/s, v_num=0][NeMo I 2026-12-20 22:09:36 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:36 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:36 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:36 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:36 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:36 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 10: 100%|██████████| 2/2 [00:02<00:00,  0.73it/s, v_num=0]Epoch 10: 100%|██████████| 2/2 [00:02<00:00,  0.73it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:36 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:37 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:37 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:37 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:37 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:37 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:37 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.55it/s][A[NeMo I 2026-12-20 22:09:37 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:37 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:37 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:37 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:37 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:37 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  3.02it/s][A[NeMo I 2026-12-20 22:09:37 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 10: 100%|██████████| 2/2 [00:03<00:00,  0.53it/s, v_num=0]Epoch 10: 100%|██████████| 2/2 [00:03<00:00,  0.53it/s, v_num=0][NeMo I 2026-12-20 22:09:37 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 10:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 11:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:09:46 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:09:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:47 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:47 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:47 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:47 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:47 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 11:  50%|█████     | 1/2 [00:00<00:00,  1.09it/s, v_num=0]Epoch 11:  50%|█████     | 1/2 [00:00<00:00,  1.09it/s, v_num=0][NeMo I 2026-12-20 22:09:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:48 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:48 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:48 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:48 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 11: 100%|██████████| 2/2 [00:01<00:00,  1.55it/s, v_num=0]Epoch 11: 100%|██████████| 2/2 [00:01<00:00,  1.55it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:48 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:48 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:48 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:48 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:48 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  5.28it/s][A[NeMo I 2026-12-20 22:09:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:48 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:48 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:48 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:48 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:48 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  7.36it/s][A[NeMo I 2026-12-20 22:09:48 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 11: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s, v_num=0]Epoch 11: 100%|██████████| 2/2 [00:01<00:00,  1.03it/s, v_num=0][NeMo I 2026-12-20 22:09:48 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 11:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 12:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:09:57 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:09:58 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:58 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:58 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:58 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:58 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:09:58 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 12:  50%|█████     | 1/2 [00:01<00:01,  0.99it/s, v_num=0]Epoch 12:  50%|█████     | 1/2 [00:01<00:01,  0.99it/s, v_num=0][NeMo I 2026-12-20 22:09:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:59 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:59 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:59 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:09:59 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 12: 100%|██████████| 2/2 [00:01<00:00,  1.52it/s, v_num=0]Epoch 12: 100%|██████████| 2/2 [00:01<00:00,  1.52it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:59 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:09:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:59 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:59 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:59 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:09:59 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  5.01it/s][A[NeMo I 2026-12-20 22:09:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:59 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:59 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:59 wer:336] 
+    
+[NeMo I 2026-12-20 22:09:59 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:09:59 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  6.95it/s][A[NeMo I 2026-12-20 22:09:59 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 12: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s, v_num=0]Epoch 12: 100%|██████████| 2/2 [00:01<00:00,  1.03it/s, v_num=0][NeMo I 2026-12-20 22:09:59 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 12:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 13:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:10:06 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:10:07 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:07 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:07 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:07 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:07 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:07 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 13:  50%|█████     | 1/2 [00:01<00:01,  0.91it/s, v_num=0]Epoch 13:  50%|█████     | 1/2 [00:01<00:01,  0.91it/s, v_num=0][NeMo I 2026-12-20 22:10:08 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:08 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:08 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:08 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:08 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:08 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 13: 100%|██████████| 2/2 [00:01<00:00,  1.41it/s, v_num=0]Epoch 13: 100%|██████████| 2/2 [00:01<00:00,  1.41it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:08 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:08 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:08 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:08 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:08 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:08 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:08 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  5.44it/s][A[NeMo I 2026-12-20 22:10:08 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:08 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:08 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:08 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:08 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:08 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  6.46it/s][A[NeMo I 2026-12-20 22:10:08 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 13: 100%|██████████| 2/2 [00:02<00:00,  0.96it/s, v_num=0]Epoch 13: 100%|██████████| 2/2 [00:02<00:00,  0.96it/s, v_num=0][NeMo I 2026-12-20 22:10:08 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 13:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 14:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:10:18 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:10:20 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:20 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:20 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:20 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:20 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:20 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 14:  50%|█████     | 1/2 [00:01<00:01,  0.69it/s, v_num=0]Epoch 14:  50%|█████     | 1/2 [00:01<00:01,  0.69it/s, v_num=0][NeMo I 2026-12-20 22:10:20 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:20 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:20 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:20 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:20 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:20 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 14: 100%|██████████| 2/2 [00:01<00:00,  1.15it/s, v_num=0]Epoch 14: 100%|██████████| 2/2 [00:01<00:00,  1.15it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:20 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:21 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:21 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:21 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:21 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:21 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:21 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  5.20it/s][A[NeMo I 2026-12-20 22:10:21 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:21 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:21 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:21 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:21 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:21 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  7.16it/s][A[NeMo I 2026-12-20 22:10:21 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 14: 100%|██████████| 2/2 [00:02<00:00,  0.85it/s, v_num=0]Epoch 14: 100%|██████████| 2/2 [00:02<00:00,  0.85it/s, v_num=0][NeMo I 2026-12-20 22:10:21 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 14:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 15:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:10:27 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:10:27 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:27 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:27 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:27 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:27 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:27 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 15:  50%|█████     | 1/2 [00:00<00:00,  3.90it/s, v_num=0]Epoch 15:  50%|█████     | 1/2 [00:00<00:00,  3.89it/s, v_num=0][NeMo I 2026-12-20 22:10:28 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:28 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:28 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:28 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:28 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:28 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 15: 100%|██████████| 2/2 [00:00<00:00,  2.72it/s, v_num=0]Epoch 15: 100%|██████████| 2/2 [00:00<00:00,  2.72it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:28 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:28 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:28 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:28 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:28 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:28 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:28 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.00it/s][A[NeMo I 2026-12-20 22:10:29 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:29 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:29 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:29 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:29 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:29 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.33it/s][A[NeMo I 2026-12-20 22:10:29 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 15: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s, v_num=0]Epoch 15: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s, v_num=0][NeMo I 2026-12-20 22:10:29 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 15:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 16:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:10:36 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:10:37 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:37 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:37 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:37 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:37 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:37 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 16:  50%|█████     | 1/2 [00:01<00:01,  0.94it/s, v_num=0]Epoch 16:  50%|█████     | 1/2 [00:01<00:01,  0.94it/s, v_num=0][NeMo I 2026-12-20 22:10:38 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:38 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:38 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:38 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:38 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:38 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 16: 100%|██████████| 2/2 [00:01<00:00,  1.19it/s, v_num=0]Epoch 16: 100%|██████████| 2/2 [00:01<00:00,  1.19it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:38 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:39 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:39 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:39 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:39 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:39 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:39 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s][A[NeMo I 2026-12-20 22:10:39 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:39 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:39 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:39 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:39 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:39 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.91it/s][A[NeMo I 2026-12-20 22:10:39 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 16: 100%|██████████| 2/2 [00:02<00:00,  0.72it/s, v_num=0]Epoch 16: 100%|██████████| 2/2 [00:02<00:00,  0.72it/s, v_num=0][NeMo I 2026-12-20 22:10:39 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 16:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 17:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:10:49 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:10:50 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:50 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:50 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:50 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:50 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:10:50 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 17:  50%|█████     | 1/2 [00:01<00:01,  0.86it/s, v_num=0]Epoch 17:  50%|█████     | 1/2 [00:01<00:01,  0.86it/s, v_num=0][NeMo I 2026-12-20 22:10:51 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:51 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:51 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:51 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:51 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:10:51 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 17: 100%|██████████| 2/2 [00:01<00:00,  1.21it/s, v_num=0]Epoch 17: 100%|██████████| 2/2 [00:01<00:00,  1.21it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:51 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:10:51 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:51 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:51 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:51 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:51 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:10:51 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.32it/s][A[NeMo I 2026-12-20 22:10:52 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:52 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:52 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:52 wer:336] 
+    
+[NeMo I 2026-12-20 22:10:52 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:10:52 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.81it/s][A[NeMo I 2026-12-20 22:10:52 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 17: 100%|██████████| 2/2 [00:02<00:00,  0.71it/s, v_num=0]Epoch 17: 100%|██████████| 2/2 [00:02<00:00,  0.71it/s, v_num=0][NeMo I 2026-12-20 22:10:52 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 17:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 18:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:10:58 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:11:00 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:00 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:11:00 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:11:00 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:00 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:11:00 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 18:  50%|█████     | 1/2 [00:01<00:01,  0.51it/s, v_num=0]Epoch 18:  50%|█████     | 1/2 [00:01<00:01,  0.51it/s, v_num=0][NeMo I 2026-12-20 22:11:01 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:01 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:11:01 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:11:01 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:01 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:11:01 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 18: 100%|██████████| 2/2 [00:02<00:00,  0.82it/s, v_num=0]Epoch 18: 100%|██████████| 2/2 [00:02<00:00,  0.82it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:11:01 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:11:01 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:01 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:11:01 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:11:01 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:01 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:11:01 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  2.52it/s][A[NeMo I 2026-12-20 22:11:02 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:02 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:11:02 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:11:02 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:02 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:11:02 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  2.94it/s][A[NeMo I 2026-12-20 22:11:02 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 18: 100%|██████████| 2/2 [00:03<00:00,  0.56it/s, v_num=0]Epoch 18: 100%|██████████| 2/2 [00:03<00:00,  0.56it/s, v_num=0][NeMo I 2026-12-20 22:11:02 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 18:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 19:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-20 22:11:13 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-20 22:11:14 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:14 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:11:14 wer:338] WER predicted:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:11:14 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:14 wer:337] WER reference:ક્રાઉન ઑફિસ જે ફરિયાદની કાર્યવાહીની એકંદર નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+[NeMo I 2026-12-20 22:11:14 wer:338] WER predicted:ક્રાઉન ઓફિસ જે ફરિયાદની કાર્યવાહીની એકંદરે નિયંત્રણકર્તા છે તેણે પત્રકારોને જણાવ્યું છે કે જ્યાં સુધી તહોમતનામું નહીં બને ત્યાં સુધી કોઈ ટિપ્પણી કરવામાં નહીં આવે
+Epoch 19:  50%|█████     | 1/2 [00:00<00:00,  1.15it/s, v_num=0]Epoch 19:  50%|█████     | 1/2 [00:00<00:00,  1.15it/s, v_num=0][NeMo I 2026-12-20 22:11:14 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:14 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:11:14 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:11:14 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:14 wer:337] WER reference:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણ ને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+[NeMo I 2026-12-20 22:11:14 wer:338] WER predicted:જ્યારે પ્રોજેક્ટ આધારિત શિક્ષણને કારણે શીખવાનું સરળ અને રસપ્રદ બને સ્કેફોલ્ડિંગ એક ડગલું આગળ છે
+Epoch 19: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s, v_num=0]Epoch 19: 100%|██████████| 2/2 [00:01<00:00,  1.70it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:11:14 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-20 22:11:15 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:15 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:11:15 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:11:15 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:15 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-20 22:11:15 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  4.87it/s][A[NeMo I 2026-12-20 22:11:15 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:15 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:11:15 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલર કહ્યું માઇક ને સંભાળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:11:15 wer:336] 
+    
+[NeMo I 2026-12-20 22:11:15 wer:337] WER reference:ટિપ્પણી કરવા કહેવામાં આવ્યુ ત્યરે મિલરે કહ્યું માઇક ને સાંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઈ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+[NeMo I 2026-12-20 22:11:15 wer:338] WER predicted:ટિપ્પણી કરવા કહેવામાં આવ્યું ત્યારે મિલરે કહ્યું માઇકને સંભળવામાં બહુ વાર લાગે છે હું તૈયાર થઇ રહ્યો હતો તેથી તે શું કહી રહ્યો હતો તે હું નહોતો સાંભળી રહ્યો
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  6.95it/s][A[NeMo I 2026-12-20 22:11:15 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 19: 100%|██████████| 2/2 [00:01<00:00,  1.10it/s, v_num=0]Epoch 19: 100%|██████████| 2/2 [00:01<00:00,  1.10it/s, v_num=0][NeMo I 2026-12-20 22:11:15 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+`Trainer.fit` stopped: `max_epochs=20` reached.
+Epoch 19: 100%|██████████| 2/2 [00:09<00:00,  0.22it/s, v_num=0]
