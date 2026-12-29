@@ -545,12 +545,16 @@ Private staging bundle for Run 5 training on Vast.ai.
 
 - **Included audio sources:** `fleurs`, `fleurs_val`, `kathbath`, `indicvoices`
   (only the `.flac` clips referenced by the 6 manifests below).
-- **Excluded:** `shrutilipi` (dropped from clean training), plus any unreferenced
-  `.flac` clips not present in the 6 manifests.
+- **Excluded:** `shrutilipi` (dropped from clean training), any unreferenced
+  `.flac` clips not present in the 6 manifests, and `data/lm/guj_bpe8_mega.{{arpa,nemo}}`
+  (`330 MB` / `308 MB`, kept local on RazerM for free post-training evaluation).
 - **Shard format:** Uncompressed PAX `.tar` archives (`audio/<source>/...` paths)
   because `.flac` files are already compressed.
 - **Portable manifest placeholder:** `__DATA_ROOT__` (replaces
   `/home/meghm/guj-asr/data/full_manifest`).
+- **Total staged bundle:** `~29.95 GB / 27.90 GiB` (6 tar shards `24.49 GB / 22.81 GiB`
+  wrapping `24.13 GB / 22.48 GiB` raw `.flac` + 3 `.nemo` checkpoints `5.39 GB / 5.02 GiB`
+  + 6 manifests `74.8 MB` + `eval_firewall.json` `1.29 MB`).
 
 ## Manifest Summary
 
@@ -561,13 +565,17 @@ Private staging bundle for Run 5 training on Vast.ai.
 
 ## Audio Shards
 
-Total tar payload: **{total_tar_bytes:,} bytes ({total_tar_bytes / (1000**3):.2f} GB)**.
+Total tar archive size: **{total_tar_bytes:,} bytes ({total_tar_bytes / (1000**3):.2f} GB / {total_tar_bytes / (1024**3):.2f} GiB)**.
 
 | Shard | Clips | Bytes | Size (GB) |
 | --- | ---: | ---: | ---: |
 {shard_rows}
 
 ## Checkpoints
+
+- `checkpoints/run3_best.nemo` is the **Run 5 starting checkpoint**.
+- `checkpoints/ep0_half.nemo` is the clean 0-drift backup init.
+- `checkpoints/SraVaani-nemo-checkpoint.nemo` is kept for WiSE-FT vs Run 0.
 
 | Path | Bytes | Size (GB) | SHA-256 (prefix) |
 | --- | ---: | ---: | --- |
@@ -578,15 +586,19 @@ checkpoint are recorded in `SHA256SUMS.txt`.
 
 ## Vast.ai Download, Verification, and Extraction
 
+Prefer running `bash scripts/run_vast.sh` (handles all steps below automatically).
+Manual equivalent (requires `hf auth login` for this private repo):
+
 ```bash
 export HF_HUB_DISABLE_XET=1
-export STAGE_DIR=/workspace/guj-asr/data/vast_stage
-export DATA_ROOT=/workspace/guj-asr/data/full_manifest
+export STAGE_DIR=/workspace/guj_data/hf_stage
+export DATA_ROOT=/workspace/guj_data/extracted
 
 mkdir -p "$STAGE_DIR" "$DATA_ROOT/manifests"
 
-huggingface-cli download {repo_id} \\
+hf download {repo_id} \\
   --repo-type dataset \\
+  --exclude "outputs/**" \\
   --local-dir "$STAGE_DIR"
 
 cd "$STAGE_DIR" && sha256sum -c SHA256SUMS.txt
@@ -597,7 +609,7 @@ done
 
 for m in "$STAGE_DIR"/manifests/*.jsonl; do
   name=$(basename "$m")
-  sed "s|__DATA_ROOT__|$DATA_ROOT|g" "$m" > "$DATA_ROOT/manifests/$name"
+  python3 -c 'import sys; src, dst, root = sys.argv[1:4]; open(dst, "w", encoding="utf-8").write(open(src, encoding="utf-8").read().replace("__DATA_ROOT__", root))' "$m" "$DATA_ROOT/manifests/$name" "$DATA_ROOT"
 done
 ```
 """
