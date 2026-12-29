@@ -199,3 +199,11 @@ Single pre-committed winner (`runs/run4_ngpu_lm/winner_config.json`: `best_wisef
 | `bpe8_mega` | `0.50` | `3.09%` | `4.05%` (`4.07%`) | `2.81%` | `3.318%` (`3.322%`) | `253 / 80` | `0.0045` |
 
 - New internal dev best: **`3.215%` (`-0.042 pp` vs `bpe8_clean`, `-0.548 pp` vs Run 0, `0` drift, `RTF=0.0045`)**. *(Stays local on RazerM for Run 5 post-eval — no need to upload to Vast.ai!)*
+
+### Private HF Dataset Staging (`Critic 3: PASS`)
+- **Repo:** `virajsh4h/gujarati-asr-run5-stage` (`private=True` verified pre-upload AND post-upload)
+- **Bundle:** **`18/18` files matched exact remote byte sizes** (`29,954,685,571 B` / **`29.95 GB / 27.90 GiB`**):
+  - `6` uncompressed PAX `.tar` shards (`24.49 GB / 22.81 GiB` wrapping `24.13 GB` raw `.flac`, `199,000` unique clips = `375.68h` train + `2.76h` dev, `0` missing, `0` duplicates, `0` `shrutilipi`, `649` unreferenced dirty clips skipped).
+  - `6` portable `__DATA_ROOT__/audio/...` manifests (`0` fw hits, `0` speaker overlap) + `eval_firewall.json` + `SHA256SUMS.txt` (`16` entries) + refreshed `README.md` (`3,762 B`, `hf download --exclude "outputs/**"`, notes LM stays local).
+  - `3` `.nemo` checkpoints (`run3_best.nemo`, `ep0_half.nemo`, `SraVaani-nemo-checkpoint.nemo`).
+- **Guide:** `docs/vast_launch_guide.txt` (`scripts/run_vast.sh`).
