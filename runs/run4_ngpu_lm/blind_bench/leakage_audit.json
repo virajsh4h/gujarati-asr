@@ -1,0 +1,373 @@
+{
+  "bench_counts": {
+    "fleurs": 1000,
+    "indicvoices": 2968,
+    "kathbath": 2905
+  },
+  "bench_speaker_stats": {
+    "fleurs": {
+      "unique_all": 0,
+      "unique_nonzero": 0,
+      "rows_speaker_zero": 0,
+      "rows_speaker_empty": 1000
+    },
+    "indicvoices": {
+      "unique_all": 307,
+      "unique_nonzero": 307,
+      "rows_speaker_zero": 0,
+      "rows_speaker_empty": 0
+    },
+    "kathbath": {
+      "unique_all": 20,
+      "unique_nonzero": 20,
+      "rows_speaker_zero": 0,
+      "rows_speaker_empty": 0
+    }
+  },
+  "fleurs_prompt_id_overlap": {
+    "test_unique_ids": 349,
+    "train_parquet_unique_ids": 1497,
+    "val_parquet_unique_ids": 150,
+    "overlap_train_vs_test": 0,
+    "overlap_val_vs_test": 0,
+    "text_norm_overlap_train_vs_test": 0,
+    "text_norm_overlap_val_vs_test": 0
+  },
+  "groups": {
+    "train_clean": {
+      "manifest_files": [
+        "/home/meghm/guj-asr/data/full_manifest/manifests/train_fleurs_clean.jsonl",
+        "/home/meghm/guj-asr/data/full_manifest/manifests/train_kathbath_clean.jsonl",
+        "/home/meghm/guj-asr/data/full_manifest/manifests/train_indicvoices_clean.jsonl"
+      ],
+      "total_manifest_rows": 197430,
+      "per_source_rows": {
+        "fleurs": 2304,
+        "kathbath": 32624,
+        "indicvoices": 162502
+      },
+      "speaker_id_overlap_same_ds_all": {},
+      "speaker_id_overlap_same_ds_nonzero_count": {
+        "fleurs": 0,
+        "indicvoices": 0,
+        "kathbath": 0
+      },
+      "speaker_id_overlap_same_ds_nonzero_ids": {
+        "fleurs": [],
+        "indicvoices": [],
+        "kathbath": []
+      },
+      "speaker_id_overlap_nonzero_bench_rows": {
+        "fleurs": 0,
+        "indicvoices": 0,
+        "kathbath": 0
+      },
+      "speaker_id_zero_rows_in_manifest": {},
+      "cross_dataset_speaker_id_coincidences": {},
+      "text_ge3_norm_unique_overlapping_texts": 0,
+      "text_ge3_norm_bench_rows_affected": 0,
+      "text_ge3_norm_samples": [],
+      "text_ge3_clean_unique_overlapping_texts": 0,
+      "text_ge3_clean_bench_rows_affected": 0,
+      "text_ge3_clean_samples": [],
+      "text_lt3_norm_unique_overlapping_texts": 126,
+      "text_lt3_norm_bench_rows_affected": 449,
+      "text_lt3_norm_top15": [
+        [
+          "હા",
+          4027
+        ],
+        [
+          "હલો",
+          1410
+        ],
+        [
+          "ઓકે",
+          1064
+        ],
+        [
+          "બરાબર",
+          899
+        ],
+        [
+          "હમ",
+          881
+        ],
+        [
+          "હા હા",
+          874
+        ],
+        [
+          "હં",
+          677
+        ],
+        [
+          "હં હં",
+          465
+        ],
+        [
+          "હ",
+          390
+        ],
+        [
+          "અચ્છા",
+          369
+        ],
+        [
+          "હેલો",
+          319
+        ],
+        [
+          "હમ હમ",
+          317
+        ],
+        [
+          "હમ્મ",
+          234
+        ],
+        [
+          "હા બોલો",
+          227
+        ],
+        [
+          "અને",
+          195
+        ]
+      ],
+      "text_lt3_clean_unique_overlapping_texts": 126,
+      "text_lt3_clean_bench_rows_affected": 449,
+      "audio_sha_checked_count": 15600,
+      "audio_sha_exact_hits_count": 0,
+      "audio_sha_exact_hits_samples": [],
+      "orig_audio_basename_overlap_count": 0,
+      "fleurs_manifest_text_matched_to_test_ids": []
+    },
+    "train_raw_run1": {
+      "manifest_files": [
+        "/home/meghm/guj-asr/data/full_manifest/manifests/train_fleurs.jsonl",
+        "/home/meghm/guj-asr/data/full_manifest/manifests/train_kathbath.jsonl",
+        "/home/meghm/guj-asr/data/full_manifest/manifests/train_indicvoices.jsonl"
+      ],
+      "total_manifest_rows": 198079,
+      "per_source_rows": {
+        "fleurs": 2387,
+        "kathbath": 32624,
+        "indicvoices": 163068
+      },
+      "speaker_id_overlap_same_ds_all": {},
+      "speaker_id_overlap_same_ds_nonzero_count": {
+        "fleurs": 0,
+        "indicvoices": 0,
+        "kathbath": 0
+      },
+      "speaker_id_overlap_same_ds_nonzero_ids": {
+        "fleurs": [],
+        "indicvoices": [],
+        "kathbath": []
+      },
+      "speaker_id_overlap_nonzero_bench_rows": {
+        "fleurs": 0,
+        "indicvoices": 0,
+        "kathbath": 0
+      },
+      "speaker_id_zero_rows_in_manifest": {},
+      "cross_dataset_speaker_id_coincidences": {},
+      "text_ge3_norm_unique_overlapping_texts": 0,
+      "text_ge3_norm_bench_rows_affected": 0,
+      "text_ge3_norm_samples": [],
+      "text_ge3_clean_unique_overlapping_texts": 0,
+      "text_ge3_clean_bench_rows_affected": 0,
+      "text_ge3_clean_samples": [],
+      "text_lt3_norm_unique_overlapping_texts": 126,
+      "text_lt3_norm_bench_rows_affected": 449,
+      "text_lt3_norm_top15": [
+        [
+          "હા",
+          4027
+        ],
+        [
+          "હલો",
+          1410
+        ],
+        [
+          "ઓકે",
+          1064
+        ],
+        [
+          "બરાબર",
+          899
+        ],
+        [
+          "હમ",
+          881
+        ],
+        [
+          "હા હા",
+          874
+        ],
+        [
+          "હં",
+          677
+        ],
+        [
+          "હં હં",
+          465
+        ],
+        [
+          "હ",
+          390
+        ],
+        [
+          "અચ્છા",
+          369
+        ],
+        [
+          "હેલો",
+          319
+        ],
+        [
+          "હમ હમ",
+          317
+        ],
+        [
+          "હમ્મ",
+          234
+        ],
+        [
+          "હા બોલો",
+          227
+        ],
+        [
+          "અને",
+          195
+        ]
+      ],
+      "text_lt3_clean_unique_overlapping_texts": 126,
+      "text_lt3_clean_bench_rows_affected": 449,
+      "audio_sha_checked_count": 15683,
+      "audio_sha_exact_hits_count": 0,
+      "audio_sha_exact_hits_samples": [],
+      "orig_audio_basename_overlap_count": 0,
+      "fleurs_manifest_text_matched_to_test_ids": []
+    },
+    "dev_internal": {
+      "manifest_files": [
+        "/home/meghm/guj-asr/data/full_manifest/manifests/dev_fleurs.jsonl",
+        "/home/meghm/guj-asr/data/full_manifest/manifests/dev_indicvoices.jsonl",
+        "/home/meghm/guj-asr/data/full_manifest/manifests/dev_kathbath.jsonl"
+      ],
+      "total_manifest_rows": 1570,
+      "per_source_rows": {
+        "fleurs": 370,
+        "indicvoices": 600,
+        "kathbath": 600
+      },
+      "speaker_id_overlap_same_ds_all": {},
+      "speaker_id_overlap_same_ds_nonzero_count": {
+        "fleurs": 0,
+        "indicvoices": 0,
+        "kathbath": 0
+      },
+      "speaker_id_overlap_same_ds_nonzero_ids": {
+        "fleurs": [],
+        "indicvoices": [],
+        "kathbath": []
+      },
+      "speaker_id_overlap_nonzero_bench_rows": {
+        "fleurs": 0,
+        "indicvoices": 0,
+        "kathbath": 0
+      },
+      "speaker_id_zero_rows_in_manifest": {},
+      "cross_dataset_speaker_id_coincidences": {},
+      "text_ge3_norm_unique_overlapping_texts": 0,
+      "text_ge3_norm_bench_rows_affected": 0,
+      "text_ge3_norm_samples": [],
+      "text_ge3_clean_unique_overlapping_texts": 0,
+      "text_ge3_clean_bench_rows_affected": 0,
+      "text_ge3_clean_samples": [],
+      "text_lt3_norm_unique_overlapping_texts": 22,
+      "text_lt3_norm_bench_rows_affected": 218,
+      "text_lt3_norm_top15": [
+        [
+          "હલો",
+          5
+        ],
+        [
+          "હા",
+          5
+        ],
+        [
+          "ચાલુ",
+          2
+        ],
+        [
+          "નીચે",
+          2
+        ],
+        [
+          "ના",
+          2
+        ],
+        [
+          "હં",
+          2
+        ],
+        [
+          "બિલાડી",
+          2
+        ],
+        [
+          "છોડી દેવું",
+          1
+        ],
+        [
+          "જી",
+          1
+        ],
+        [
+          "શૂન્ય",
+          1
+        ],
+        [
+          "ચાર",
+          1
+        ],
+        [
+          "વૃક્ષ",
+          1
+        ],
+        [
+          "પચીસ",
+          1
+        ],
+        [
+          "ડાબું",
+          1
+        ],
+        [
+          "નવ",
+          1
+        ]
+      ],
+      "text_lt3_clean_unique_overlapping_texts": 22,
+      "text_lt3_clean_bench_rows_affected": 218,
+      "audio_sha_checked_count": 1570,
+      "audio_sha_exact_hits_count": 0,
+      "audio_sha_exact_hits_samples": [],
+      "orig_audio_basename_overlap_count": 0,
+      "fleurs_manifest_text_matched_to_test_ids": []
+    }
+  },
+  "lm_corpus_dedup": {
+    "unique_clean_texts": 171346,
+    "text_ge3_norm_hits": 0,
+    "text_ge3_clean_hits": 0,
+    "text_lt3_norm_hits": 126,
+    "text_ge3_norm_samples": [],
+    "text_ge3_clean_samples": []
+  },
+  "leaked_bench_sample_ids_train_clean": [],
+  "leaked_bench_sample_ids_train_raw": [],
+  "elapsed_s": 26.05
+}

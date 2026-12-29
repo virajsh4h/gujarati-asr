@@ -1,0 +1,39 @@
+{
+  "model_name": "sravaani-run4-wiseft-bpe8",
+  "checkpoint": "/home/meghm/guj-asr/runs/run3_wiseft/best_wiseft.nemo",
+  "lm_path": "/home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "batch_size": 8,
+  "bucketing": "sorted by audio_duration_s within each dataset",
+  "oom_splits": 0,
+  "total_n": 6873,
+  "total_audio_s": 46527.91,
+  "total_decode_s": 169.973,
+  "overall_rtf": 0.00365,
+  "per_dataset": {
+    "fleurs": {
+      "n": 1000,
+      "audio_s": 10493.58,
+      "decode_s": 35.488,
+      "rtf": 0.00338,
+      "utt_per_s": 28.179,
+      "peak_vram_gb": 3.203
+    },
+    "indicvoices": {
+      "n": 2968,
+      "audio_s": 19444.94,
+      "decode_s": 73.391,
+      "rtf": 0.00377,
+      "utt_per_s": 40.441,
+      "peak_vram_gb": 3.253
+    },
+    "kathbath": {
+      "n": 2905,
+      "audio_s": 16589.39,
+      "decode_s": 61.094,
+      "rtf": 0.00368,
+      "utt_per_s": 47.55,
+      "peak_vram_gb": 3.253
+    }
+  }
+}

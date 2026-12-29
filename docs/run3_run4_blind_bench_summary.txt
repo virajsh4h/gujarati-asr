@@ -1,0 +1,384 @@
+================================================================================
+GUJARATI ASR (SraVaani-1.0) — RUN 3, WiSE-FT, 8-GRAM NGPU-LM & BLIND BENCH SUMMARY
+================================================================================
+
+Branch      : run3-wiseft-ngpu-lm-blind-bench
+Base commit : 74d625a (main, ahead of origin/main 8929f66 by 3 commits)
+Repository  : https://github.com/virajsh4h/gujarati-asr.git
+Benchmark   : https://github.com/virajsh4h/gujarati-asr-bench (6,873 utterances)
+Hardware    : WSL2 Ubuntu 24.04 | RTX 5070 Laptop GPU (sm_120, 8,151 MiB VRAM)
+Software    : Python 3.12.3 | torch 2.15.0+cu132 | nemo-toolkit 2.7.1 |
+              numba 0.68.1 | numba-cuda 0.30.4 | bitsandbytes 0.51.0 | triton 3.9.0
+Base model  : ARTPARK-IISc/SraVaani-1.0 (448.75M FastConformer Hybrid TDT-CTC,
+              17 encoder layers, 5,000 multilingual BPE vocab, durations [0..4])
+Date        : 2026-12-29
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+- Goal: Fine-tune SraVaani-1.0 on clean Gujarati speech to beat
+  indic-transcribe-core ("bodhan": 4.26% Macro CER / 14.58% Macro WER) on
+  virajsh4h/gujarati-asr-bench (fleurs/test, indicvoices/valid, kathbath/valid).
+- Pre-committed Run 4 winner evaluated ONCE, blind, with 0 leakage and 0 tuning:
+    Model   : runs/run3_wiseft/best_wiseft.nemo  (0.25 * Run0 + 0.75 * Run3)
+    LM      : data/lm/guj_bpe8_clean.nemo        (MKN 8-gram BPE, 4.44M n-grams)
+    Decoder : malsd_batch, beam_size=8, ngram_lm_alpha=0.10,
+              blank_lm_score_mode=lm_weighted_full, pruning_mode=late,
+              score_norm=true, max_symbols=10, allow_cuda_graphs=true
+- Blind 6,873-clip results (repo gu_normalizer.py rescore, all 3 models matched):
+    sravaani-1.0 zero-shot      : 5.12% Macro CER (5.1160%) | 17.02% Macro WER (17.0229%) | 514 drift
+    sravaani-run4-wiseft-bpe8   : 4.49% Macro CER (4.4901%) | 15.09% Macro WER (15.0862%) |   0 drift
+    indic-transcribe-core (#1)  : 4.26% Macro CER (4.2616%) | 14.59% Macro WER (14.5924%) |   0 drift
+- Gap closed (zero-shot SraVaani -> bodhan):
+    73.26% of Macro CER gap (-0.6259 pp vs zero-shot, p < 0.0002)
+    79.68% of Macro WER gap (-1.9367 pp vs zero-shot, p < 0.0002)
+- Script drift eliminated completely: 514/6,873 -> 0/6,873 (0.00% non-Gujarati).
+- Hardest slice win: On the 512 IndicVoices utterances where zero-shot SraVaani
+  drifted (93.30% CER), Run 4 scored 20.95% CER / 38.51% WER — BEATING
+  indic-transcribe-core (23.03% CER / 40.45% WER) by -2.08 pp CER / -1.94 pp WER.
+- Kathbath WER: Run 4 scored 11.91% vs bodhan 12.00% (-0.09 pp, p=0.565, stat. tie).
+- Speed on RTX 5070 Laptop GPU (bs=8, length-sorted): RTF = 0.00365
+  (169.97s total decode for 46,527.91s = 12.92h audio; peak VRAM 3.253 GB).
+  (Leaderboard baseline RTFs were measured on an A100 80GB, not hardware-matched.)
+- Remaining distance to #1: +0.2285 pp Macro CER / +0.4938 pp Macro WER (p < 0.0002),
+  concentrated mostly in IndicVoices non-drift (5.49% vs 5.06%) and FLEURS
+  digit-free (3.10% vs 2.80%).
+
+--------------------------------------------------------------------------------
+2. DATA & FIREWALL (data/full_manifest)
+--------------------------------------------------------------------------------
+Eval firewall (data/eval_firewall.json):
+  - Blocked speakers        : 327 (indicvoices: 307, kathbath: 20)
+  - Blocked FLEURS IDs      : 349
+  - Blocked >=3-word texts  : 5,691
+
+Raw hygiene-filtered manifests:
+  - fleurs/train            : 2,387 kept (742 unk_token, 16 too long, 0 fw; 3,145 total)
+  - fleurs/val -> dev       :   370 kept (60 unk_token, 2 too long; 432 total)
+  - indicvoices/train       : 163,068 kept | dev: 600 | dev_overflow: 221 |
+                              drop:firewall: 51,573 (23.84%) | hygiene: 869 (0.40%) | 216,331 total
+  - kathbath/train          : 32,624 kept | dev: 600 | dev_overflow: 7,139 |
+                              drop:firewall: 26,501 (39.63%) | hygiene: 1 | 66,865 total
+
+Clean Gujarati-only train manifests created for Run 3 (originals kept untouched):
+  - train_fleurs_clean.jsonl      :   2,304 kept (83 Latin/non-Guj dropped, e.g. riseંચાઇવાળા, npws)
+  - train_kathbath_clean.jsonl    :  32,624 kept (0 dropped)
+  - train_indicvoices_clean.jsonl : 162,502 kept (566 Latin dropped — "[unintelligible]" -> "unintelligible")
+  - TOTAL clean train             : 197,430 clips (171,346 unique texts; 9,497,970 BPE tokens; 0 non-Guj; 0 <unk>)
+  - Run 3 upsampled <=12.0s mix   : 3x FLEURS (5,343, 2.6%) + 2x Kathbath (65,118, 31.8%)
+                                    + 1x IndicVoices (134,215, 65.6%) = 204,676 clips (312.96 hrs)
+  - Internal dev (speaker-disjoint): 370 FLEURS + 600 IndicVoices + 600 Kathbath = 1,570 clips
+  - Note: train_clean uses only 146 unique Gujarati SentencePiece token IDs out of 5,000.
+    Dev unseen tokens: kathbath=0, fleurs=33 (Latin acronyms), indicvoices=16 ([unintelligible]).
+  - Note: shrutilipi was stopped/skipped for Runs 0-4.
+
+--------------------------------------------------------------------------------
+3. TRAINING CODE UPDATE (src/guj_asr/train_sravaani.py)
+--------------------------------------------------------------------------------
+Key changes on this branch:
+  1. Added --resume-ckpt (passes ckpt_path to trainer.fit) with existence check.
+  2. Verified KeepFrozenEvalCallback in top8 mode:
+     - Locks pre_encode, pos_enc, and encoder.layers[:-8] to .eval().
+     - Explicitly sets trainable encoder.layers[-8:] to .train() so all 32 Dropout
+       layers stay active (fixes Lightning 2.4.0 PR #18951 leaving them in eval()).
+     - Locks all 8 BatchNorm1d layers inside layers[-8:] to .eval() so bs=2 never
+       corrupts 31k-hr pretrained running mean/variance.
+     - Calls torch.cuda.empty_cache() every training batch to prevent WSL2 WDDM
+       allocator reservation ballooning (14.86 GB) and Numba CUDA OOM.
+  3. Unit tests: pytest 9/9 passed (tests/test_hygiene.py, tests/test_manifest.py).
+
+--------------------------------------------------------------------------------
+4. RUN 3 TRAINING & RESUME DETAILS (runs/run3_clean_top8)
+--------------------------------------------------------------------------------
+Config:
+  - Init checkpoint : runs/run1_frozen/ep0_half.nemo
+  - Mode            : top8 (layers 9-16 + decoder/joint/ctc = 217.55M / 448.75M trainable)
+  - Optimizer       : AdamW8bit, lr=1.5e-5, betas=[0.9, 0.98], weight_decay=0.001
+  - Schedule        : CosineAnnealing (warmup_ratio=0.05, min_lr=7.5e-7, max_steps=6397)
+  - Batching        : batch_size=2, grad_accum=16 (eff=32), fused_batch_size=1, max_duration=12.0s
+  - Precision       : bf16-mixed, gradient_clip_val=1.0, val_check_interval=0.25
+  - Logs            : logs/run3_clean_top8.log (0->96%), logs/run3_clean_top8_resume.log (75%->100%)
+  - Eval log        : logs/run3_best_eval.log
+
+Validation curve (full 785 batches):
+  - 25% (step 1598): val_wer=14.46% | val_wer_ctc=15.75%  (NO LR shock! Run 2 spiked to 16.03%)
+  - 50% (step 3197): val_wer=14.14% | val_wer_ctc=15.50%
+  - 75% (step 4796): val_wer=14.07% | val_wer_ctc=15.33%  (stopped silently at 98,029/102,338 = 96%)
+  - 100% (step 6395): val_wer=13.90% | val_wer_ctc=15.24% (resumed from last.ckpt: 1h 28m 21s,
+                                                           lr 3.05e-6 -> 7.5e-7)
+
+Resume bookkeeping catch:
+  - On mid-epoch resume, Lightning 2.4.0 ran 1 single validation batch before exiting
+    the resumed val loop, logging a bogus val_wer=0.1000 and saving 0.1000.ckpt.
+  - Training weights/LR/optimizer were unaffected. We manually re-exported
+    runs/run3_clean_top8/best.nemo from the true 100% winner
+    (sravaani-epoch=00-val_wer=0.1390.ckpt) and deleted the bogus 0.1000.ckpt.
+
+--------------------------------------------------------------------------------
+5. WEIGHT-DELTA AUDIT & WiSE-FT SWEEP (scripts/sweep_wiseft*.py)
+--------------------------------------------------------------------------------
+Exact weight-delta audit (Run 0 vs Run 1 vs Run 3):
+  - encoder layers 0..8 + pre_encode + pos_enc : bit-exact equal (R0 == R1 == R3)
+  - encoder layers 9..16                       : bit-exact equal (R0 == R1); |R3-R1| L2 = 9.5930 (max 0.010849)
+  - All 51 BatchNorm buffers                   : bit-exact equal (R0 == R1 == R3)
+  - Head L2 deltas:
+      decoder     : |R1-R0|=16.0200 | |R3-R1|=1.8183 | |R3-R0|=16.0119
+      joint       : |R1-R0|=41.8512 | |R3-R1|=2.6690 | |R3-R0|=43.9777
+      ctc_decoder : |R1-R0|=46.6841 | |R3-R1|=1.5907 | |R3-R0|=46.9944
+
+Internal dev_*.jsonl (1,570 clips) WiSE-FT sweep (greedy_batch, no LM):
+  Logs: logs/wiseft_sweep.log, logs/wiseft_fine.log
+  JSON: runs/run3_wiseft/results.json, runs/run3_wiseft/results_fine.json
+
+  top8_vs_r1 (keeps Run 3 heads intact; 0% Run 0 head weight):
+    alpha=1.00 : F=3.15% | IV=3.85% | KB=3.06% | MACRO=3.353% | drift=0  (Run 3 anchor)
+    alpha=0.95 : F=3.14% | IV=3.83% | KB=3.06% | MACRO=3.341% | drift=0
+    alpha=0.90 : F=3.15% | IV=3.78% | KB=3.05% | MACRO=3.325% | drift=0
+    alpha=0.85 : F=3.17% | IV=3.77% | KB=3.05% | MACRO=3.330% | drift=0
+    alpha=0.80 : F=3.15% | IV=3.81% | KB=3.04% | MACRO=3.335% | drift=0
+    alpha=0.75 : F=3.13% | IV=3.82% | KB=3.02% | MACRO=3.322% | drift=0  (saved: top8_a075.nemo)
+    alpha=0.70 : F=3.13% | IV=3.82% | KB=3.04% | MACRO=3.327% | drift=0
+    alpha=0.65 : F=3.16% | IV=3.83% | KB=3.05% | MACRO=3.345% | drift=0
+    alpha=0.60 : F=3.13% | IV=3.83% | KB=3.05% | MACRO=3.340% | drift=0
+    alpha=0.50 : F=3.14% | IV=3.87% | KB=3.07% | MACRO=3.360% | drift=0
+    alpha=0.00 : F=3.28% | IV=4.02% | KB=3.17% | MACRO=3.488% | drift=0  (R1/R0 enc + R3 heads)
+
+  full_vs_r1 (0.90 / 0.85 / 0.75):
+    3.339% / 3.339% / 3.352% (all drift=0)
+
+  full_vs_r0 (0.25*R0 + 0.75*R3, etc.):
+    alpha=0.90 : F=3.14% | IV=3.77% | KB=3.07% | MACRO=3.324% | drift=0
+    alpha=0.85 : F=3.16% | IV=3.77% | KB=3.05% | MACRO=3.328% | drift=0
+    alpha=0.75 : F=3.15% | IV=3.80% | KB=3.00% | MACRO=3.318% | drift=0  (saved: best_wiseft.nemo)
+    alpha=0.70 : F=3.16% | IV=3.80% | KB=3.01% | MACRO=3.321% | drift=0
+    alpha=0.65 : F=3.16% | IV=3.80% | KB=3.04% | MACRO=3.330% | drift=0
+    alpha=0.60 : F=3.15% | IV=3.81% | KB=3.04% | MACRO=3.331% | drift=0
+    alpha=0.50 : F=3.16% | IV=3.77% | KB=3.01% | MACRO=3.313% | drift=0  (skipped: too close to cliff)
+    alpha=0.40 : F=3.17% | IV=3.80% | KB=3.00% | MACRO=3.326% | drift=0
+    alpha=0.30 : F=3.24% | IV=3.85% | KB=3.02% | MACRO=3.369% | drift=4  (IV DRIFT CLIFF!)
+
+--------------------------------------------------------------------------------
+6. GUJARATI BPE MODIFIED KNESER-NEY NGPU-LM (scripts/build_bpe_lm.py)
+--------------------------------------------------------------------------------
+Why custom pure-Python MKN ARPA builder:
+  - No kenlm/lmplz binary installed; NeMo 2.7.1 NGramGPULanguageModel parses
+    standard ARPA natively with Triton GPU acceleration (TRITON_CACHE_DIR=/tmp/triton_cache).
+  - Exact Interpolated Modified Kneser-Ney (Chen & Goodman 1998), 13-bit integer
+    packing, monotone min_counts pruning for guaranteed prefix/suffix closure,
+    renormalized backoff weights, NeMo DEFAULT_TOKEN_OFFSET=100, unk_mass=1e-6.
+  - Synthetic unit test verified prob_sum=1.000000 across all contexts inside NeMo.
+
+Corpus:
+  - Deduped train_{fleurs,kathbath,indicvoices}_clean.jsonl
+  - 171,346 unique utterances (skipped: dup=26,084, fw=0, script=0, unk=0)
+  - 9,497,970 BPE tokens; 146 unique Gujarati tokens (~3.1 BPE tokens/word)
+  - Internal dev_indicvoices has 7/600 >=3-word prompt repeats in train_clean;
+    all LM sweeps track "strict" IV (593/600) excluding those 7 clips.
+
+Built models (data/lm/, gitignored binaries):
+  - guj_bpe6_clean.nemo (91M, 80.9s build + 22.3s compile):
+      min_counts=[1,1,1,2,2,2], 2,980,414 n-grams
+      {1: 149, 2: 14414, 3: 317651, 4: 704355, 5: 972223, 6: 971622}
+      Discounts: o2=(0.4584,0.9880,1.6276), o3=(0.5543,1.0588,1.5228),
+                 o4=(0.6908,1.1558,1.5391), o5=(0.8001,1.2103,1.4827),
+                 o6=(0.7995,1.1430,1.4033)
+  - guj_bpe8_clean.nemo (153M, 148.3s build + 36.9s compile):
+      min_counts=[1,1,1,2,2,2,2,2], 4,440,573 n-grams
+      {1: 149, 2: 14414, 3: 317651, 4: 704355, 5: 972223, 6: 971622, 7: 822501, 8: 637658}
+      Extra discounts: o7=(0.9087,1.2876,1.4371), o8=(0.8916,1.2173,1.3926)
+
+--------------------------------------------------------------------------------
+7. NGPU-LM SWEEP ON INTERNAL DEV (scripts/sweep_ngpu_lm.py)
+--------------------------------------------------------------------------------
+Logs: logs/ngpu_lm6_sweep.log, logs/ngpu_lm8_sweep.log, logs/ngpu_lm8_crosscheck.log
+JSON: runs/run4_ngpu_lm/bpe*.json
+
+Progression on internal dev_*.jsonl (1,570 clips, ALL drift=0 except Run 0):
+  Run 0 zero-shot (greedy, no LM)              : F=3.27% | IV=4.99% (d=76) | KB=3.03% | MACRO=3.763%
+  Run 1 frozen 0.5ep (greedy, no LM)           : F=3.53% | IV=4.09%        | KB=3.30% | MACRO=3.64%
+  Run 2 top8 uncleaned 5e-5 (greedy, no LM)    : F=3.32% (d=17) | IV=4.10% | KB=3.22% | MACRO=3.55%
+  Run 3 top8 clean 1.5e-5 BN eval (greedy)     : F=3.15% | IV=3.85%        | KB=3.06% | MACRO=3.353%
+  + WiSE-FT full_vs_r0 a=0.75 (greedy, no LM)  : F=3.15% | IV=3.80%        | KB=3.00% | MACRO=3.318%
+  + bpe6 greedy a=0.10                         : F=3.12% | IV=3.78% (3.79) | KB=2.99% | MACRO=3.298% | RTF=0.0036
+  + bpe6 greedy a=0.15                         : F=3.10% | IV=3.78% (3.80) | KB=2.99% | MACRO=3.292% | RTF=0.0036
+  + bpe6 malsd_batch b=4 a=0.00 (beam alone)   : F=3.13% | IV=3.77% (3.79) | KB=3.05% | MACRO=3.317% | RTF=0.0042
+  + bpe6 malsd_batch b=4 a=0.10                : F=3.04% | IV=3.76% (3.77) | KB=3.00% | MACRO=3.269% | RTF=0.0043
+  + bpe6 malsd_batch b=4 a=0.15                : F=3.01% | IV=3.81% (3.82) | KB=2.98% | MACRO=3.265% | RTF=0.0043
+  + bpe6 malsd_batch b=8 a=0.12                : F=3.01% | IV=3.82% (3.83) | KB=2.95% | MACRO=3.261% | RTF=0.0046
+  + bpe8 malsd_batch b=4 a=0.10                : F=3.04% | IV=3.76% (3.77) | KB=3.00% | MACRO=3.268% | RTF=0.0044
+  + bpe8 malsd_batch b=8 a=0.10 (no_score)     : F=3.02% | IV=3.78% (3.79) | KB=2.98% | MACRO=3.259% | RTF=0.0046
+  + bpe8 malsd_batch b=8 a=0.10 (WINNER)       : F=3.02% | IV=3.78% (3.79) | KB=2.96% | MACRO=3.257% (strict=3.260%) | RTF=0.0046
+
+Space-only errors dropped 78 -> 69 (-11.5%); matra-only stayed ~262 (fixed
+consonant/space errors leaving 1 matra enter the matra-only bucket).
+
+3-checkpoint cross-check (bpe8, malsd_batch b=8, a=0.10, lm_weighted_full):
+  - Pure Run 3 (best.nemo)           : F=3.06% | IV=3.84% | KB=2.99% | MACRO=3.299% | matra=274 | space=70
+  - top8_a075.nemo (0% R0 head wt)   : F=3.05% | IV=3.83% | KB=3.00% | MACRO=3.294% | matra=265 | space=75
+  - best_wiseft.nemo (full_vs_r0 .75): F=3.02% | IV=3.78% | KB=2.96% | MACRO=3.257% | matra=262 | space=69
+
+Pathology check on winner (dev_*.jsonl):
+  - fleurs      : N=370 | CER=3.02% | drift=0 | empty=0 | len_ratio=[0.93, 1.13]
+  - indicvoices : N=600 | CER=3.78% | drift=0 | empty=0 | len_ratio=[0.40, 1.50]
+  - kathbath    : N=600 | CER=2.96% | drift=0 | empty=0 | len_ratio=[0.88, 1.10]
+
+Winner config file: runs/run4_ngpu_lm/winner_config.json
+
+--------------------------------------------------------------------------------
+8. BLIND FINAL EXAM — virajsh4h/gujarati-asr-bench (6,873 UTTERANCES)
+--------------------------------------------------------------------------------
+Executed ONCE with single pre-committed winner_config.json; 0 tuning, 0 alternates.
+Artifacts:
+  - runs/run4_ngpu_lm/blind_bench/sravaani_run4_wiseft_bpe8.csv (6.3M, per-utterance)
+  - runs/run4_ngpu_lm/blind_bench/leakage_audit.json
+  - runs/run4_ngpu_lm/blind_bench/summary.json
+  - runs/run4_ngpu_lm/blind_bench/timing.json
+  - logs/blind_bench_run4.log
+  - bench_eval/*.py (reproducible download/audit/eval/scoring scripts; caches/wavs gitignored)
+
+A. Alignment & Official Harness Parity:
+  - Exact match: 6,873/6,873 (fleurs/test=1,000, indicvoices/valid=2,968, kathbath/valid=2,905)
+    0 missing, 0 extra, 0 reference_raw diffs, max_duration_diff=0.000000s.
+  - Stored-CSV norm parity:
+      bodhan   : 4.2611% Macro CER / 14.5836% Macro WER (matches 4.26% / 14.58% PASS)
+      sravaani : 5.1155% Macro CER / 17.0143% Macro WER (matches 5.12% / 17.01% PASS)
+      run4     : 4.4896% Macro CER / 15.0759% Macro WER
+  - Repo gu_normalizer.py rescore (identical across all 3 models; 9 minor snapshot
+    diffs: 8 FLEURS ':'->visarga vs space, 1 Kathbath nukta જ઼ vs જ):
+      bodhan   : 4.2616% Macro CER / 14.5924% Macro WER (loop=13)
+      sravaani : 5.1160% Macro CER / 17.0229% Macro WER (loop=14)
+      run4     : 4.4901% Macro CER / 15.0862% Macro WER (loop=13)
+
+B. Exhaustive 0-Leakage Audit:
+  - Bench speakers: fleurs=0, indicvoices=307 unique nonzero, kathbath=20 unique nonzero (0 "0"/empty).
+  - FLEURS parquet prompt IDs: test=349, train=1,497, val=150
+      overlap(train,test)=0 | overlap(val,test)=0 | text_norm_overlap=0
+  - Audited groups vs 6,873 bench rows:
+      train_clean (197,430)    : spk_ov=0/0/0 | >=3w_norm=0 | >=3w_clean=0 | <3w=126 uniq (449 rows) | sha=15,600/0 hits | orig_name=0
+      train_raw_run1 (198,079) : spk_ov=0/0/0 | >=3w_norm=0 | >=3w_clean=0 | <3w=126 uniq (449 rows) | sha=15,683/0 hits | orig_name=0
+      dev_internal (1,570)     : spk_ov=0/0/0 | >=3w_norm=0 | >=3w_clean=0 | <3w=22 uniq (218 rows)  | sha=1,570/0 hits  | orig_name=0
+      lm_corpus_dedup (171,346): >=3w_norm=0 | >=3w_clean=0 | <3w=126 uniq
+    Top <3-word overlaps are generic backchannels (હા, હલો, ઓકે, બરાબર, હમ, હા હા, હં).
+    Result: ZERO leakage on every vector.
+
+C. Official Per-Dataset & Macro Results (gu_normalizer.py rescore, 2,000-rep seed=0 CIs):
+  MACRO (6,873):
+    bodhan      : CER 4.26% (4.09-4.44) | WER 14.59% | drift   0 (0.00%) | non-Guj   0 | loop 13
+    run4_winner : CER 4.49% (4.32-4.66) | WER 15.09% | drift   0 (0.00%) | non-Guj   0 | loop 13
+    sravaani    : CER 5.12% (4.94-5.30) | WER 17.02% | drift 514 (7.48%) | non-Guj 514 | loop 14
+
+  FLEURS (1,000):
+    bodhan      : CER 5.01% (4.58-5.49) | WER 15.90% (15.05-16.77) | drift 0 | RTF 0.07755 (A100)
+    run4_winner : CER 5.23% (4.82-5.68) | WER 16.55% (15.79-17.37) | drift 0 | RTF 0.00338 (5070)
+    sravaani    : CER 5.37% (4.96-5.83) | WER 17.39% (16.61-18.26) | drift 0 | RTF 0.00783 (A100)
+
+  INDICVOICES (2,968):
+    bodhan      : CER 5.36% (5.12-5.62) | WER 15.88% (15.34-16.44) | drift   0 | loop 13 | RTF 0.07596 (A100)
+    run4_winner : CER 5.74% (5.48-6.01) | WER 16.80% (16.21-17.38) | drift   0 | loop 13 | RTF 0.00377 (5070)
+    sravaani    : CER 7.31% (6.98-7.66) | WER 20.95% (20.20-21.69) | drift 512 | loop 14 | RTF 0.00650 (A100)
+
+  KATHBATH (2,905):
+    bodhan      : CER 2.41% (2.30-2.51) | WER 12.00% (11.56-12.46) | drift 0 | RTF 0.08105 (A100)
+    run4_winner : CER 2.50% (2.39-2.60) | WER 11.91% (11.46-12.36) | drift 0 | RTF 0.00368 (5070)
+    sravaani    : CER 2.67% (2.55-2.78) | WER 12.73% (12.26-13.22) | drift 2 | RTF 0.00633 (A100)
+
+D. Paired Bootstrap (10,000 resamples, seed=42; delta = run4 - baseline):
+  run4 vs sravaani CER : Macro -0.6259 pp [-0.6996, -0.5542] p<0.0002
+                         F=-0.1370 | IV=-1.5679 | KB=-0.1729  (all p<0.0002)
+  run4 vs sravaani WER : Macro -1.9367 pp [-2.1384, -1.7333] p<0.0002
+                         F=-0.8363 | IV=-4.1536 | KB=-0.8202  (all p<0.0002)
+  run4 vs bodhan CER   : Macro +0.2285 pp [+0.1680, +0.2875] p<0.0002
+                         F=+0.2160 (p=0.0002) | IV=+0.3827 (p<0.0002) | KB=+0.0867 (p=0.0190)
+  run4 vs bodhan WER   : Macro +0.4938 pp [+0.2907, +0.6939] p<0.0002
+                         F=+0.6558 (p=0.0032) | IV=+0.9165 (p<0.0002) | KB=-0.0908 (p=0.5654, tie)
+
+E. Script-Drift, Digit, Latin & Error-Type Diagnostics:
+  - IndicVoices 512 drift rows (where zero-shot SraVaani drifted):
+      sravaani    : CER 93.30% | WER 162.75% | drift 512/512
+      bodhan      : CER 23.03% | WER  40.45% | drift   0 | matra_only 57 | space_only 5
+      run4_winner : CER 20.95% | WER  38.51% | drift   0 | matra_only 53 | space_only 2
+      -> Run 4 beats bodhan by -2.08 pp CER / -1.94 pp WER on these 512 hard clips.
+  - IndicVoices 2,456 non-drift rows:
+      sravaani    : CER 5.87% | WER 17.69% | matra_only 239 | space_only 63
+      bodhan      : CER 5.06% | WER 15.31% | matra_only 267 | space_only 66
+      run4_winner : CER 5.49% | WER 16.30% | matra_only 235 | space_only 66
+  - Kathbath 2 drift rows:
+      sravaani 82.72% | bodhan 1.23% | run4 3.70% (0 drift)
+  - Kathbath 2,905 error buckets:
+      run4_winner : matra_only 515 | space_only 145
+      bodhan      : matra_only 543 | space_only 213
+      sravaani    : matra_only 504 | space_only 172
+  - Digits & Latin (all 214 digit refs are in FLEURS; 0 of 3 models emit digits):
+      FLEURS digit rows (n=214)      : run4 12.46% | bodhan 12.53% | sravaani 12.64%
+      FLEURS digit-free rows (n=786) : run4  3.10% | bodhan  2.80% | sravaani  3.23%
+      FLEURS Latin rows (n=51)       : run4 18.34% | bodhan 18.47% | sravaani 18.62%
+  - Run 4 <unk>=0, digits=0, Latin=0, empty=3 (all <1s IV backchannels: 'અ', 'હં', 'બરાબર').
+
+F. Runtime (RTX 5070 Laptop GPU, bs=8, length-sorted, 0 OOM splits):
+  - fleurs      : 1,000 clips | 10,493.58s audio | 35.488s decode | RTF 0.00338 | peak VRAM 3.203 GB
+  - indicvoices : 2,968 clips | 19,444.94s audio | 73.391s decode | RTF 0.00377 | peak VRAM 3.253 GB
+  - kathbath    : 2,905 clips | 16,589.39s audio | 61.094s decode | RTF 0.00368 | peak VRAM 3.253 GB
+  - TOTAL       : 6,873 clips | 46,527.91s audio | 169.973s decode | RTF 0.00365
+
+--------------------------------------------------------------------------------
+9. HONEST CAVEATS & NEXT STEPS TO BEAT 4.26%
+--------------------------------------------------------------------------------
+Caveats:
+  1. Run 4 is #2 overall (4.49% vs 4.26%, +0.23 pp behind indic-transcribe-core).
+  2. RTFs are not hardware-matched (RTX 5070 Laptop vs A100 80GB for baselines).
+  3. Large binary artifacts (.nemo, .ckpt, .arpa, WAVs, HF parquets) are gitignored
+     and remain only on the local machine.
+  4. Stored-CSV vs cloned-repo gu_normalizer.py differs on 9 reference_norm rows
+     (<= 0.01 pp impact); both sets of scores are documented transparently.
+
+Highest-leverage next push toward < 4.26%:
+  1. Rent a 24GB/80GB GPU to keep the 29,986 dropped >12s clips (130.86 hrs — ~30%
+     of clean audio!) and run Epoch 2 / unfreeze more (or all 17) encoder layers.
+  2. Scale the 8-gram NGPU-LM text corpus far beyond 3.04M words using clean external
+     Gujarati corpora (still passing through eval_firewall.json!).
+  3. Explore Gujarati-only 1,024-token BPE once compute allows 5-10+ epochs (also
+     shrinks the TDT joint tensor ~5x).
+
+--------------------------------------------------------------------------------
+10. REPRODUCTION COMMANDS
+--------------------------------------------------------------------------------
+# Resume Run 3 (from 75% checkpoint):
+.venv/bin/python -u -m guj_asr.train_sravaani \
+  --checkpoint runs/run1_frozen/ep0_half.nemo \
+  --resume-ckpt runs/run3_clean_top8/last.ckpt \
+  --train-manifest \
+    data/full_manifest/manifests/train_fleurs_clean.jsonl \
+    data/full_manifest/manifests/train_fleurs_clean.jsonl \
+    data/full_manifest/manifests/train_fleurs_clean.jsonl \
+    data/full_manifest/manifests/train_kathbath_clean.jsonl \
+    data/full_manifest/manifests/train_kathbath_clean.jsonl \
+    data/full_manifest/manifests/train_indicvoices_clean.jsonl \
+  --dev-manifest \
+    data/full_manifest/manifests/dev_fleurs.jsonl \
+    data/full_manifest/manifests/dev_indicvoices.jsonl \
+    data/full_manifest/manifests/dev_kathbath.jsonl \
+  --out-dir runs/run3_clean_top8 \
+  --mode top8 --lr 1.5e-5 --batch-size 2 --grad-accum 16 \
+  --fused-batch-size 1 --max-duration 12.0 --epochs 1
+
+# WiSE-FT sweeps:
+.venv/bin/python -u scripts/sweep_wiseft.py
+.venv/bin/python -u scripts/sweep_wiseft_fine.py
+
+# Build Modified Kneser-Ney BPE LMs (6-gram & 8-gram):
+.venv/bin/python -u scripts/build_bpe_lm.py --order 6 --min-counts 1 1 1 2 2 2 \
+  --out-arpa data/lm/guj_bpe6_clean.arpa --out-nemo data/lm/guj_bpe6_clean.nemo
+.venv/bin/python -u scripts/build_bpe_lm.py --order 8 --min-counts 1 1 1 2 2 2 2 2 \
+  --out-arpa data/lm/guj_bpe8_clean.arpa --out-nemo data/lm/guj_bpe8_clean.nemo
+
+# NGPU-LM shallow fusion sweep:
+TRITON_CACHE_DIR=/tmp/triton_cache .venv/bin/python -u scripts/sweep_ngpu_lm.py \
+  --checkpoint runs/run3_wiseft/best_wiseft.nemo \
+  --lm-path data/lm/guj_bpe8_clean.nemo \
+  --tag bpe8_wiseft --alphas 0.05 0.08 0.10 0.12 0.15 0.20 --beam-sizes 4 8 \
+  --skip-greedy --out-json runs/run4_ngpu_lm/bpe8_wiseft_results.json
+
+# Blind bench scripts (under bench_eval/):
+#   download_valid_only.py -> prepare_and_audit.py -> run_leakage_audit.py
+#   -> run_blind_eval.py -> score_and_compare.py
+================================================================================

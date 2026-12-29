@@ -1,0 +1,62 @@
+{
+  "checkpoint": "runs/run3_wiseft/best_wiseft.nemo",
+  "wiseft_recipe": {
+    "scope": "full",
+    "base": "checkpoints/SraVaani-nemo-checkpoint.nemo",
+    "finetuned": "runs/run3_clean_top8/best.nemo",
+    "alpha": 0.75,
+    "formula": "0.25 * Run0 + 0.75 * Run3"
+  },
+  "lm_path": "data/lm/guj_bpe8_clean.nemo",
+  "lm_arpa": "data/lm/guj_bpe8_clean.arpa",
+  "lm_recipe": {
+    "smoothing": "Modified Kneser-Ney (Chen & Goodman 1998)",
+    "order": 8,
+    "min_counts": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "corpus": "deduped clean train_{fleurs,kathbath,indicvoices}_clean.jsonl (171,346 unique utts, 9.50M BPE tokens, 0 firewall hits)",
+    "unk_mass": 1e-06
+  },
+  "decoding_cfg": {
+    "strategy": "malsd_batch",
+    "model_type": "tdt",
+    "durations": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "beam": {
+      "beam_size": 8,
+      "max_symbols": 10,
+      "score_norm": true,
+      "return_best_hypothesis": true,
+      "ngram_lm_model": "data/lm/guj_bpe8_clean.nemo",
+      "ngram_lm_alpha": 0.1,
+      "blank_lm_score_mode": "lm_weighted_full",
+      "pruning_mode": "late",
+      "allow_cuda_graphs": true
+    }
+  },
+  "dev_metrics": {
+    "fleurs_cer_pct": 3.02,
+    "indicvoices_cer_pct": 3.78,
+    "indicvoices_strict_cer_pct": 3.79,
+    "kathbath_cer_pct": 2.96,
+    "macro_cer_pct": 3.257,
+    "strict_macro_cer_pct": 3.26,
+    "total_drift": 0,
+    "avg_rtf": 0.0046
+  },
+  "backup_zero_r0_head_checkpoint": "runs/run3_wiseft/top8_a075.nemo",
+  "env_note": "Set TRITON_CACHE_DIR=/tmp/triton_cache if ~/.triton is read-only"
+}

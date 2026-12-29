@@ -7,3 +7,7 @@ checkpoints/
 *.nemo
 *.ckpt
 .pytest_cache/
+bench_eval/hf_cache/
+bench_eval/wavs/
+bench_eval/data/
+bench_eval/gujarati-asr-bench/

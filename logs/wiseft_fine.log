@@ -1,0 +1,225 @@
+/home/meghm/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-96yy3hf1 because there was an issue with the default path (/home/meghm/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+WARNING:root:We couldn't create lhotse utilities directory: /home/meghm/.lhotse/tools (not enough space/no permissions?)
+[NeMo W 2026-12-23 17:37:44 megatron_init:62] Megatron num_microbatches_calculator not found, using Apex version.
+WARNING:nv_one_logger.api.config:OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with OneLogger disabled. To override: explicitly set error_handling_strategy parameter.
+WARNING:nv_one_logger.training_telemetry.api.training_telemetry_provider:No exporters were provided. This means that no telemetry data will be collected.
+[NeMo I 2026-12-23 17:37:52 mixins:184] Tokenizer SentencePieceTokenizer initialized with 5000 tokens
+[NeMo W 2026-12-23 17:37:55 modelPT:188] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/filtermanifests/manifest_train_combined_all_clean_with_additional_nopunct_nocs_nodigit_singlescript_lower.jsonl
+    sample_rate: 16000
+    use_start_end_token: false
+    batch_size: 48
+    shuffle: true
+    num_workers: 8
+    pin_memory: true
+    max_duration: 40
+    min_duration: 0.1
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shuffle_n: 2048
+    bucketing_strategy: synced_randomized
+    bucketing_batch_size: null
+    
+[NeMo W 2026-12-23 17:37:55 modelPT:195] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/finetuningDataset/manifest_valid_combined_all.json
+    sample_rate: 16000
+    max_duration: 20
+    min_duration: 0.1
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo W 2026-12-23 17:37:55 modelPT:202] Please call the ModelPT.setup_test_data() or ModelPT.setup_multiple_test_data() method and provide a valid configuration file to setup the test data loader(s).
+    Test config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo I 2026-12-23 17:37:57 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:37:57 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:37:58 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:00 save_restore_connector:285] Model EncDecHybridRNNTCTCBPEModel was successfully restored from /home/meghm/guj-asr/runs/run3_clean_top8/best.nemo.
+[NeMo I 2026-12-23 17:38:05 mixins:184] Tokenizer SentencePieceTokenizer initialized with 5000 tokens
+[NeMo W 2026-12-23 17:38:08 modelPT:188] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/filtermanifests/manifest_train_combined_all_clean_with_additional_nopunct_nocs_nodigit_singlescript_lower.jsonl
+    sample_rate: 16000
+    use_start_end_token: false
+    batch_size: 48
+    shuffle: true
+    num_workers: 8
+    pin_memory: true
+    max_duration: 40
+    min_duration: 0.1
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shuffle_n: 2048
+    bucketing_strategy: synced_randomized
+    bucketing_batch_size: null
+    
+[NeMo W 2026-12-23 17:38:08 modelPT:195] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/finetuningDataset/manifest_valid_combined_all.json
+    sample_rate: 16000
+    max_duration: 20
+    min_duration: 0.1
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo W 2026-12-23 17:38:08 modelPT:202] Please call the ModelPT.setup_test_data() or ModelPT.setup_multiple_test_data() method and provide a valid configuration file to setup the test data loader(s).
+    Test config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo I 2026-12-23 17:38:09 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:09 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:10 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:12 save_restore_connector:285] Model EncDecHybridRNNTCTCBPEModel was successfully restored from /home/meghm/guj-asr/runs/run1_frozen/ep0_half.nemo.
+[NeMo I 2026-12-23 17:38:17 mixins:184] Tokenizer SentencePieceTokenizer initialized with 5000 tokens
+[NeMo W 2026-12-23 17:38:19 modelPT:188] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/filtermanifests/manifest_train_combined_all_clean_with_additional_nopunct_nocs_nodigit_singlescript_lower.jsonl
+    sample_rate: 16000
+    use_start_end_token: false
+    batch_size: 48
+    shuffle: true
+    num_workers: 8
+    pin_memory: true
+    max_duration: 40
+    min_duration: 0.1
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shuffle_n: 2048
+    bucketing_strategy: synced_randomized
+    bucketing_batch_size: null
+    
+[NeMo W 2026-12-23 17:38:19 modelPT:195] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/finetuningDataset/manifest_valid_combined_all.json
+    sample_rate: 16000
+    max_duration: 20
+    min_duration: 0.1
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo W 2026-12-23 17:38:19 modelPT:202] Please call the ModelPT.setup_test_data() or ModelPT.setup_multiple_test_data() method and provide a valid configuration file to setup the test data loader(s).
+    Test config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo I 2026-12-23 17:38:20 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:20 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:21 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 17:38:22 save_restore_connector:285] Model EncDecHybridRNNTCTCBPEModel was successfully restored from /home/meghm/guj-asr/checkpoints/SraVaani-nemo-checkpoint.nemo.
+---- WISE-FT FINE GRID & DRIFT CLIFF ----
+[NeMo W 2026-12-23 17:38:23 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:38:23 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:38:35 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:38:35 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:38:52 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:38:52 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+top8_vs_r1 alpha=0.80 | F=3.15% (d=0) | IV=3.81% (d=0) | KB=3.04% (d=0) | MACRO=3.335% | drift=0 | 39.7s
+[NeMo W 2026-12-23 17:39:02 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:39:02 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:39:13 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:39:13 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:39:28 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:39:28 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+top8_vs_r1 alpha=0.70 | F=3.13% (d=0) | IV=3.82% (d=0) | KB=3.04% (d=0) | MACRO=3.327% | drift=0 | 35.2s
+[NeMo W 2026-12-23 17:39:38 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:39:38 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:39:48 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:39:48 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:40:04 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:40:04 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+top8_vs_r1 alpha=0.65 | F=3.16% (d=0) | IV=3.83% (d=0) | KB=3.05% (d=0) | MACRO=3.345% | drift=0 | 35.2s
+[NeMo W 2026-12-23 17:40:13 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:40:13 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:40:24 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:40:24 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:40:39 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:40:39 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+top8_vs_r1 alpha=0.60 | F=3.13% (d=0) | IV=3.83% (d=0) | KB=3.05% (d=0) | MACRO=3.340% | drift=0 | 35.3s
+[NeMo W 2026-12-23 17:40:48 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:40:48 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:40:59 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:40:59 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:41:14 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:41:14 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+full_vs_r0 alpha=0.70 | F=3.16% (d=0) | IV=3.80% (d=0) | KB=3.01% (d=0) | MACRO=3.321% | drift=0 | 35.1s
+[NeMo W 2026-12-23 17:41:23 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:41:23 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:41:34 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:41:34 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:41:49 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:41:49 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+full_vs_r0 alpha=0.65 | F=3.16% (d=0) | IV=3.80% (d=0) | KB=3.04% (d=0) | MACRO=3.330% | drift=0 | 35.2s
+[NeMo W 2026-12-23 17:41:58 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:41:58 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:42:09 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:42:09 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:42:25 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:42:25 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+full_vs_r0 alpha=0.60 | F=3.15% (d=0) | IV=3.81% (d=0) | KB=3.04% (d=0) | MACRO=3.331% | drift=0 | 35.4s
+[NeMo W 2026-12-23 17:42:34 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:42:34 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:42:45 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:42:45 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:43:00 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:43:00 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+full_vs_r0 alpha=0.50 | F=3.16% (d=0) | IV=3.77% (d=0) | KB=3.01% (d=0) | MACRO=3.313% | drift=0 | 35.5s
+[NeMo W 2026-12-23 17:43:09 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:43:09 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:43:20 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:43:20 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:43:35 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:43:35 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+full_vs_r0 alpha=0.40 | F=3.17% (d=0) | IV=3.80% (d=0) | KB=3.00% (d=0) | MACRO=3.326% | drift=0 | 35.6s
+[NeMo W 2026-12-23 17:43:45 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:43:45 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:43:56 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:43:56 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+[NeMo W 2026-12-23 17:44:12 dataloader:826] The following configuration keys are ignored by Lhotse dataloader: use_start_end_token
+[NeMo W 2026-12-23 17:44:12 dataloader:523] You are using a non-tarred dataset and requested tokenization during data sampling (pretokenize=True). This will cause the tokenization to happen in the main (GPU) process,possibly impacting the training speed if your tokenizer is very large.If the impact is noticable, set pretokenize=False in dataloader config.(note: that will disable token-per-second filtering and 2D bucketing features)
+full_vs_r0 alpha=0.30 | F=3.24% (d=0) | IV=3.85% (d=4) | KB=3.02% (d=0) | MACRO=3.369% | drift=4 | 36.4s
+Saved fine grid to runs/run3_wiseft/results_fine.json

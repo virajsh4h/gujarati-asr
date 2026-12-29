@@ -1,0 +1,1214 @@
+{
+  "timing": {
+    "model_name": "sravaani-run4-wiseft-bpe8",
+    "checkpoint": "/home/meghm/guj-asr/runs/run3_wiseft/best_wiseft.nemo",
+    "lm_path": "/home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "batch_size": 8,
+    "bucketing": "sorted by audio_duration_s within each dataset",
+    "oom_splits": 0,
+    "total_n": 6873,
+    "total_audio_s": 46527.91,
+    "total_decode_s": 169.973,
+    "overall_rtf": 0.00365,
+    "per_dataset": {
+      "fleurs": {
+        "n": 1000,
+        "audio_s": 10493.58,
+        "decode_s": 35.488,
+        "rtf": 0.00338,
+        "utt_per_s": 28.179,
+        "peak_vram_gb": 3.203
+      },
+      "indicvoices": {
+        "n": 2968,
+        "audio_s": 19444.94,
+        "decode_s": 73.391,
+        "rtf": 0.00377,
+        "utt_per_s": 40.441,
+        "peak_vram_gb": 3.253
+      },
+      "kathbath": {
+        "n": 2905,
+        "audio_s": 16589.39,
+        "decode_s": 61.094,
+        "rtf": 0.00368,
+        "utt_per_s": 47.55,
+        "peak_vram_gb": 3.253
+      }
+    }
+  },
+  "harness_parity_checks": {
+    "bodhan_macro_cer_pct": {
+      "got": 4.2616,
+      "expected": 4.26,
+      "match_2dp": true
+    },
+    "bodhan_macro_wer_pct": {
+      "got": 14.5924,
+      "expected": 14.58,
+      "match_2dp": false
+    },
+    "sravaani_macro_cer_pct": {
+      "got": 5.116,
+      "expected": 5.12,
+      "match_2dp": true
+    },
+    "sravaani_macro_wer_pct": {
+      "got": 17.0229,
+      "expected": 17.01,
+      "match_2dp": false
+    }
+  },
+  "scores_official_2000_seed0": {
+    "bodhan": {
+      "total_n": 6873,
+      "macro_cer_pct": 4.2616,
+      "macro_cer_ci95": [
+        4.0944,
+        4.4393
+      ],
+      "macro_wer_pct": 14.5924,
+      "macro_wer_ci95": [
+        14.2299,
+        14.9692
+      ],
+      "total_script_drift_count": 0,
+      "total_any_non_guj_script_count": 0,
+      "total_loop_count": 13,
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "char_n": 1000,
+          "word_n": 1000,
+          "cer_pct": 5.0146,
+          "cer_ci95": [
+            4.5794,
+            5.485
+          ],
+          "wer_pct": 15.8953,
+          "wer_ci95": [
+            15.0527,
+            16.77
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 0,
+          "loop_pct": 0.0,
+          "audio_s": 10493.58,
+          "latency_s": 813.81,
+          "rtf": 0.07755
+        },
+        "indicvoices": {
+          "n": 2968,
+          "char_n": 2968,
+          "word_n": 2968,
+          "cer_pct": 5.3616,
+          "cer_ci95": [
+            5.1231,
+            5.6158
+          ],
+          "wer_pct": 15.8786,
+          "wer_ci95": [
+            15.3405,
+            16.4438
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 13,
+          "loop_pct": 0.438,
+          "audio_s": 19444.94,
+          "latency_s": 1477.02,
+          "rtf": 0.07596
+        },
+        "kathbath": {
+          "n": 2905,
+          "char_n": 2905,
+          "word_n": 2905,
+          "cer_pct": 2.4085,
+          "cer_ci95": [
+            2.304,
+            2.5064
+          ],
+          "wer_pct": 12.0033,
+          "wer_ci95": [
+            11.5625,
+            12.4574
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 0,
+          "loop_pct": 0.0,
+          "audio_s": 16589.39,
+          "latency_s": 1344.56,
+          "rtf": 0.08105
+        }
+      }
+    },
+    "sravaani": {
+      "total_n": 6873,
+      "macro_cer_pct": 5.116,
+      "macro_cer_ci95": [
+        4.939,
+        5.3047
+      ],
+      "macro_wer_pct": 17.0229,
+      "macro_wer_ci95": [
+        16.6264,
+        17.4331
+      ],
+      "total_script_drift_count": 514,
+      "total_any_non_guj_script_count": 514,
+      "total_loop_count": 14,
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "char_n": 1000,
+          "word_n": 1000,
+          "cer_pct": 5.3676,
+          "cer_ci95": [
+            4.9588,
+            5.8298
+          ],
+          "wer_pct": 17.3874,
+          "wer_ci95": [
+            16.6149,
+            18.2576
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 0,
+          "loop_pct": 0.0,
+          "audio_s": 10493.58,
+          "latency_s": 82.11,
+          "rtf": 0.00783
+        },
+        "indicvoices": {
+          "n": 2968,
+          "char_n": 2968,
+          "word_n": 2968,
+          "cer_pct": 7.3123,
+          "cer_ci95": [
+            6.984,
+            7.6557
+          ],
+          "wer_pct": 20.9487,
+          "wer_ci95": [
+            20.2005,
+            21.692
+          ],
+          "script_drift_count": 512,
+          "script_drift_pct": 17.251,
+          "any_non_guj_script_count": 512,
+          "any_non_guj_script_pct": 17.251,
+          "wrong_scripts_by_row": {
+            "DEVANAGARI": 278,
+            "TAMIL": 141,
+            "BENGALI": 34,
+            "MEETEI": 16,
+            "ORIYA": 14,
+            "GURMUKHI": 10,
+            "MALAYALAM": 8,
+            "KANNADA": 6,
+            "TELUGU": 2,
+            "OL": 2,
+            "LATIN": 1
+          },
+          "loop_count": 14,
+          "loop_pct": 0.472,
+          "audio_s": 19444.94,
+          "latency_s": 126.32,
+          "rtf": 0.0065
+        },
+        "kathbath": {
+          "n": 2905,
+          "char_n": 2905,
+          "word_n": 2905,
+          "cer_pct": 2.6681,
+          "cer_ci95": [
+            2.5546,
+            2.7848
+          ],
+          "wer_pct": 12.7327,
+          "wer_ci95": [
+            12.2571,
+            13.2183
+          ],
+          "script_drift_count": 2,
+          "script_drift_pct": 0.069,
+          "any_non_guj_script_count": 2,
+          "any_non_guj_script_pct": 0.069,
+          "wrong_scripts_by_row": {
+            "DEVANAGARI": 1,
+            "GURMUKHI": 1
+          },
+          "loop_count": 0,
+          "loop_pct": 0.0,
+          "audio_s": 16589.39,
+          "latency_s": 105.02,
+          "rtf": 0.00633
+        }
+      }
+    },
+    "run4_winner": {
+      "total_n": 6873,
+      "macro_cer_pct": 4.4901,
+      "macro_cer_ci95": [
+        4.3246,
+        4.6628
+      ],
+      "macro_wer_pct": 15.0862,
+      "macro_wer_ci95": [
+        14.74,
+        15.449
+      ],
+      "total_script_drift_count": 0,
+      "total_any_non_guj_script_count": 0,
+      "total_loop_count": 13,
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "char_n": 1000,
+          "word_n": 1000,
+          "cer_pct": 5.2307,
+          "cer_ci95": [
+            4.8212,
+            5.6806
+          ],
+          "wer_pct": 16.551,
+          "wer_ci95": [
+            15.7907,
+            17.3706
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 0,
+          "loop_pct": 0.0,
+          "audio_s": 10493.58,
+          "latency_s": 35.48,
+          "rtf": 0.00338
+        },
+        "indicvoices": {
+          "n": 2968,
+          "char_n": 2968,
+          "word_n": 2968,
+          "cer_pct": 5.7444,
+          "cer_ci95": [
+            5.4811,
+            6.0066
+          ],
+          "wer_pct": 16.7951,
+          "wer_ci95": [
+            16.2103,
+            17.3807
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 13,
+          "loop_pct": 0.438,
+          "audio_s": 19444.94,
+          "latency_s": 73.38,
+          "rtf": 0.00377
+        },
+        "kathbath": {
+          "n": 2905,
+          "char_n": 2905,
+          "word_n": 2905,
+          "cer_pct": 2.4952,
+          "cer_ci95": [
+            2.393,
+            2.5954
+          ],
+          "wer_pct": 11.9125,
+          "wer_ci95": [
+            11.465,
+            12.3647
+          ],
+          "script_drift_count": 0,
+          "script_drift_pct": 0.0,
+          "any_non_guj_script_count": 0,
+          "any_non_guj_script_pct": 0.0,
+          "wrong_scripts_by_row": {},
+          "loop_count": 0,
+          "loop_pct": 0.0,
+          "audio_s": 16589.39,
+          "latency_s": 61.08,
+          "rtf": 0.00368
+        }
+      }
+    }
+  },
+  "run4_ci_10000_seed42": {
+    "total_n": 6873,
+    "macro_cer_pct": 4.4901,
+    "macro_cer_ci95": [
+      4.3336,
+      4.6566
+    ],
+    "macro_wer_pct": 15.0862,
+    "macro_wer_ci95": [
+      14.7423,
+      15.4389
+    ],
+    "total_script_drift_count": 0,
+    "total_any_non_guj_script_count": 0,
+    "total_loop_count": 13,
+    "per_dataset": {
+      "fleurs": {
+        "n": 1000,
+        "char_n": 1000,
+        "word_n": 1000,
+        "cer_pct": 5.2307,
+        "cer_ci95": [
+          4.8426,
+          5.6595
+        ],
+        "wer_pct": 16.551,
+        "wer_ci95": [
+          15.7892,
+          17.3644
+        ],
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "any_non_guj_script_pct": 0.0,
+        "wrong_scripts_by_row": {},
+        "loop_count": 0,
+        "loop_pct": 0.0,
+        "audio_s": 10493.58,
+        "latency_s": 35.48,
+        "rtf": 0.00338
+      },
+      "indicvoices": {
+        "n": 2968,
+        "char_n": 2968,
+        "word_n": 2968,
+        "cer_pct": 5.7444,
+        "cer_ci95": [
+          5.5008,
+          6.0007
+        ],
+        "wer_pct": 16.7951,
+        "wer_ci95": [
+          16.247,
+          17.3552
+        ],
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "any_non_guj_script_pct": 0.0,
+        "wrong_scripts_by_row": {},
+        "loop_count": 13,
+        "loop_pct": 0.438,
+        "audio_s": 19444.94,
+        "latency_s": 73.38,
+        "rtf": 0.00377
+      },
+      "kathbath": {
+        "n": 2905,
+        "char_n": 2905,
+        "word_n": 2905,
+        "cer_pct": 2.4952,
+        "cer_ci95": [
+          2.3923,
+          2.5976
+        ],
+        "wer_pct": 11.9125,
+        "wer_ci95": [
+          11.4762,
+          12.3589
+        ],
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "any_non_guj_script_pct": 0.0,
+        "wrong_scripts_by_row": {},
+        "loop_count": 0,
+        "loop_pct": 0.0,
+        "audio_s": 16589.39,
+        "latency_s": 61.08,
+        "rtf": 0.00368
+      }
+    }
+  },
+  "paired_bootstrap_10000_seed42": {
+    "run4_vs_bodhan_cer": {
+      "unit": "char",
+      "reps": 10000,
+      "seed": 42,
+      "sign_convention": "delta = run4 - baseline (negative means run4 is BETTER / lower error)",
+      "macro": {
+        "left_rate": 4.4901,
+        "right_rate": 4.2616,
+        "delta": 0.2285,
+        "ci95": [
+          0.168,
+          0.2875
+        ],
+        "p_value": 0.0,
+        "p_bound": "<0.0002",
+        "frac_left_better_or_equal": 0.0
+      },
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "left_rate": 5.2307,
+          "right_rate": 5.0146,
+          "delta": 0.216,
+          "ci95": [
+            0.1038,
+            0.325
+          ],
+          "p_value": 0.0002,
+          "p_bound": "0.000200",
+          "frac_left_better_or_equal": 0.0001
+        },
+        "indicvoices": {
+          "n": 2968,
+          "left_rate": 5.7444,
+          "right_rate": 5.3616,
+          "delta": 0.3827,
+          "ci95": [
+            0.2603,
+            0.5065
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 0.0
+        },
+        "kathbath": {
+          "n": 2905,
+          "left_rate": 2.4952,
+          "right_rate": 2.4085,
+          "delta": 0.0867,
+          "ci95": [
+            0.0145,
+            0.1601
+          ],
+          "p_value": 0.019,
+          "p_bound": "0.019000",
+          "frac_left_better_or_equal": 0.0095
+        }
+      }
+    },
+    "run4_vs_bodhan_wer": {
+      "unit": "word",
+      "reps": 10000,
+      "seed": 42,
+      "sign_convention": "delta = run4 - baseline (negative means run4 is BETTER / lower error)",
+      "macro": {
+        "left_rate": 15.0862,
+        "right_rate": 14.5924,
+        "delta": 0.4938,
+        "ci95": [
+          0.2907,
+          0.6939
+        ],
+        "p_value": 0.0,
+        "p_bound": "<0.0002",
+        "frac_left_better_or_equal": 0.0
+      },
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "left_rate": 16.551,
+          "right_rate": 15.8953,
+          "delta": 0.6558,
+          "ci95": [
+            0.2117,
+            1.0883
+          ],
+          "p_value": 0.0032,
+          "p_bound": "0.003200",
+          "frac_left_better_or_equal": 0.0016
+        },
+        "indicvoices": {
+          "n": 2968,
+          "left_rate": 16.7951,
+          "right_rate": 15.8786,
+          "delta": 0.9165,
+          "ci95": [
+            0.6244,
+            1.2127
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 0.0
+        },
+        "kathbath": {
+          "n": 2905,
+          "left_rate": 11.9125,
+          "right_rate": 12.0033,
+          "delta": -0.0908,
+          "ci95": [
+            -0.4019,
+            0.2188
+          ],
+          "p_value": 0.5654,
+          "p_bound": "0.565400",
+          "frac_left_better_or_equal": 0.7237
+        }
+      }
+    },
+    "run4_vs_sravaani_cer": {
+      "unit": "char",
+      "reps": 10000,
+      "seed": 42,
+      "sign_convention": "delta = run4 - baseline (negative means run4 is BETTER / lower error)",
+      "macro": {
+        "left_rate": 4.4901,
+        "right_rate": 5.116,
+        "delta": -0.6259,
+        "ci95": [
+          -0.6996,
+          -0.5542
+        ],
+        "p_value": 0.0,
+        "p_bound": "<0.0002",
+        "frac_left_better_or_equal": 1.0
+      },
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "left_rate": 5.2307,
+          "right_rate": 5.3676,
+          "delta": -0.137,
+          "ci95": [
+            -0.2065,
+            -0.0704
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 1.0
+        },
+        "indicvoices": {
+          "n": 2968,
+          "left_rate": 5.7444,
+          "right_rate": 7.3123,
+          "delta": -1.5679,
+          "ci95": [
+            -1.7682,
+            -1.3787
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 1.0
+        },
+        "kathbath": {
+          "n": 2905,
+          "left_rate": 2.4952,
+          "right_rate": 2.6681,
+          "delta": -0.1729,
+          "ci95": [
+            -0.241,
+            -0.1116
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 1.0
+        }
+      }
+    },
+    "run4_vs_sravaani_wer": {
+      "unit": "word",
+      "reps": 10000,
+      "seed": 42,
+      "sign_convention": "delta = run4 - baseline (negative means run4 is BETTER / lower error)",
+      "macro": {
+        "left_rate": 15.0862,
+        "right_rate": 17.0229,
+        "delta": -1.9367,
+        "ci95": [
+          -2.1384,
+          -1.7333
+        ],
+        "p_value": 0.0,
+        "p_bound": "<0.0002",
+        "frac_left_better_or_equal": 1.0
+      },
+      "per_dataset": {
+        "fleurs": {
+          "n": 1000,
+          "left_rate": 16.551,
+          "right_rate": 17.3874,
+          "delta": -0.8363,
+          "ci95": [
+            -1.1342,
+            -0.5312
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 1.0
+        },
+        "indicvoices": {
+          "n": 2968,
+          "left_rate": 16.7951,
+          "right_rate": 20.9487,
+          "delta": -4.1536,
+          "ci95": [
+            -4.6292,
+            -3.6939
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 1.0
+        },
+        "kathbath": {
+          "n": 2905,
+          "left_rate": 11.9125,
+          "right_rate": 12.7327,
+          "delta": -0.8202,
+          "ci95": [
+            -1.0604,
+            -0.5874
+          ],
+          "p_value": 0.0,
+          "p_bound": "<0.0002",
+          "frac_left_better_or_equal": 1.0
+        }
+      }
+    }
+  },
+  "drift_breakdown": {
+    "indicvoices_sravaani_drift": {
+      "count": 512,
+      "sravaani": {
+        "n": 512,
+        "cer_pct": 93.2982,
+        "wer_pct": 162.7546,
+        "char_edits": 3536,
+        "char_total": 3790,
+        "script_drift_count": 512,
+        "script_drift_pct": 100.0,
+        "any_non_guj_script_count": 512,
+        "imperfect": 512,
+        "matra_only": 0,
+        "space_only": 0
+      },
+      "bodhan": {
+        "n": 512,
+        "cer_pct": 23.0343,
+        "wer_pct": 40.4462,
+        "char_edits": 873,
+        "char_total": 3790,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 243,
+        "matra_only": 57,
+        "space_only": 5
+      },
+      "run4_winner": {
+        "n": 512,
+        "cer_pct": 20.9499,
+        "wer_pct": 38.5063,
+        "char_edits": 794,
+        "char_total": 3790,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 226,
+        "matra_only": 53,
+        "space_only": 2
+      }
+    },
+    "indicvoices_sravaani_nondrift": {
+      "count": 2456,
+      "sravaani": {
+        "n": 2456,
+        "cer_pct": 5.8679,
+        "wer_pct": 17.6929,
+        "char_edits": 13239,
+        "char_total": 225618,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 1997,
+        "matra_only": 239,
+        "space_only": 63
+      },
+      "bodhan": {
+        "n": 2456,
+        "cer_pct": 5.0648,
+        "wer_pct": 15.3146,
+        "char_edits": 11427,
+        "char_total": 225618,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 1905,
+        "matra_only": 267,
+        "space_only": 66
+      },
+      "run4_winner": {
+        "n": 2456,
+        "cer_pct": 5.4889,
+        "wer_pct": 16.2966,
+        "char_edits": 12384,
+        "char_total": 225618,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 1930,
+        "matra_only": 235,
+        "space_only": 66
+      }
+    },
+    "kathbath_sravaani_drift": {
+      "count": 2,
+      "sravaani": {
+        "n": 2,
+        "cer_pct": 82.716,
+        "wer_pct": 187.5,
+        "char_edits": 67,
+        "char_total": 81,
+        "script_drift_count": 2,
+        "script_drift_pct": 100.0,
+        "any_non_guj_script_count": 2,
+        "imperfect": 2,
+        "matra_only": 0,
+        "space_only": 0
+      },
+      "bodhan": {
+        "n": 2,
+        "cer_pct": 1.2346,
+        "wer_pct": 6.25,
+        "char_edits": 1,
+        "char_total": 81,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 1,
+        "matra_only": 1,
+        "space_only": 0
+      },
+      "run4_winner": {
+        "n": 2,
+        "cer_pct": 3.7037,
+        "wer_pct": 25.0,
+        "char_edits": 3,
+        "char_total": 81,
+        "script_drift_count": 0,
+        "script_drift_pct": 0.0,
+        "any_non_guj_script_count": 0,
+        "imperfect": 2,
+        "matra_only": 1,
+        "space_only": 0
+      }
+    }
+  },
+  "digit_latin_unk_diagnostic": {
+    "counts": {
+      "refs_with_ascii_digits": 211,
+      "refs_with_guj_digits": 3,
+      "refs_with_any_digit": 214,
+      "refs_with_latin": 54,
+      "refs_with_other_non_guj": 54,
+      "run4_hyps_with_unk": 0,
+      "run4_hyps_empty": 3,
+      "run4_hyps_with_digits": 0,
+      "run4_hyps_with_latin": 0,
+      "bodhan_hyps_with_digits": 0,
+      "sravaani_hyps_with_digits": 0
+    },
+    "per_dataset": {
+      "fleurs": {
+        "digit_rows": {
+          "n": 214,
+          "run4_winner": {
+            "n": 214,
+            "cer_pct": 12.4588,
+            "wer_pct": 25.8628,
+            "char_edits": 3475,
+            "char_total": 27892,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 214,
+            "matra_only": 0,
+            "space_only": 0
+          },
+          "bodhan": {
+            "n": 214,
+            "cer_pct": 12.5269,
+            "wer_pct": 26.1298,
+            "char_edits": 3494,
+            "char_total": 27892,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 214,
+            "matra_only": 0,
+            "space_only": 0
+          },
+          "sravaani": {
+            "n": 214,
+            "cer_pct": 12.638,
+            "wer_pct": 26.7256,
+            "char_edits": 3525,
+            "char_total": 27892,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 214,
+            "matra_only": 0,
+            "space_only": 0
+          }
+        },
+        "digit_free_rows": {
+          "n": 786,
+          "run4_winner": {
+            "n": 786,
+            "cer_pct": 3.1033,
+            "wer_pct": 13.7488,
+            "char_edits": 2941,
+            "char_total": 94769,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 648,
+            "matra_only": 89,
+            "space_only": 44
+          },
+          "bodhan": {
+            "n": 786,
+            "cer_pct": 2.8037,
+            "wer_pct": 12.8153,
+            "char_edits": 2657,
+            "char_total": 94769,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 627,
+            "matra_only": 109,
+            "space_only": 70
+          },
+          "sravaani": {
+            "n": 786,
+            "cer_pct": 3.2278,
+            "wer_pct": 14.5772,
+            "char_edits": 3059,
+            "char_total": 94769,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 662,
+            "matra_only": 88,
+            "space_only": 48
+          }
+        },
+        "latin_rows": {
+          "n": 51,
+          "run4_winner": {
+            "n": 51,
+            "cer_pct": 18.3408,
+            "wer_pct": 29.7952,
+            "char_edits": 1112,
+            "char_total": 6063,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 51,
+            "matra_only": 0,
+            "space_only": 0
+          },
+          "bodhan": {
+            "n": 51,
+            "cer_pct": 18.4727,
+            "wer_pct": 32.216,
+            "char_edits": 1120,
+            "char_total": 6063,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 51,
+            "matra_only": 0,
+            "space_only": 0
+          },
+          "sravaani": {
+            "n": 51,
+            "cer_pct": 18.6211,
+            "wer_pct": 29.9814,
+            "char_edits": 1129,
+            "char_total": 6063,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 51,
+            "matra_only": 0,
+            "space_only": 0
+          }
+        }
+      },
+      "indicvoices": {
+        "digit_rows": {
+          "n": 0,
+          "run4_winner": {
+            "n": 0
+          },
+          "bodhan": {
+            "n": 0
+          },
+          "sravaani": {
+            "n": 0
+          }
+        },
+        "digit_free_rows": {
+          "n": 2968,
+          "run4_winner": {
+            "n": 2968,
+            "cer_pct": 5.7444,
+            "wer_pct": 16.7951,
+            "char_edits": 13178,
+            "char_total": 229408,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 2156,
+            "matra_only": 288,
+            "space_only": 68
+          },
+          "bodhan": {
+            "n": 2968,
+            "cer_pct": 5.3616,
+            "wer_pct": 15.8786,
+            "char_edits": 12300,
+            "char_total": 229408,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 2148,
+            "matra_only": 324,
+            "space_only": 71
+          },
+          "sravaani": {
+            "n": 2968,
+            "cer_pct": 7.3123,
+            "wer_pct": 20.9487,
+            "char_edits": 16775,
+            "char_total": 229408,
+            "script_drift_count": 512,
+            "script_drift_pct": 17.251,
+            "any_non_guj_script_count": 512,
+            "imperfect": 2509,
+            "matra_only": 239,
+            "space_only": 63
+          }
+        },
+        "latin_rows": {
+          "n": 3,
+          "run4_winner": {
+            "n": 3,
+            "cer_pct": 34.7594,
+            "wer_pct": 67.8571,
+            "char_edits": 65,
+            "char_total": 187,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 3,
+            "matra_only": 0,
+            "space_only": 0
+          },
+          "bodhan": {
+            "n": 3,
+            "cer_pct": 34.7594,
+            "wer_pct": 60.7143,
+            "char_edits": 65,
+            "char_total": 187,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 3,
+            "matra_only": 0,
+            "space_only": 0
+          },
+          "sravaani": {
+            "n": 3,
+            "cer_pct": 33.1551,
+            "wer_pct": 50.0,
+            "char_edits": 62,
+            "char_total": 187,
+            "script_drift_count": 1,
+            "script_drift_pct": 33.333,
+            "any_non_guj_script_count": 1,
+            "imperfect": 3,
+            "matra_only": 0,
+            "space_only": 0
+          }
+        }
+      },
+      "kathbath": {
+        "digit_rows": {
+          "n": 0,
+          "run4_winner": {
+            "n": 0
+          },
+          "bodhan": {
+            "n": 0
+          },
+          "sravaani": {
+            "n": 0
+          }
+        },
+        "digit_free_rows": {
+          "n": 2905,
+          "run4_winner": {
+            "n": 2905,
+            "cer_pct": 2.4952,
+            "wer_pct": 11.9125,
+            "char_edits": 4778,
+            "char_total": 191485,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 1889,
+            "matra_only": 515,
+            "space_only": 145
+          },
+          "bodhan": {
+            "n": 2905,
+            "cer_pct": 2.4085,
+            "wer_pct": 12.0033,
+            "char_edits": 4612,
+            "char_total": 191485,
+            "script_drift_count": 0,
+            "script_drift_pct": 0.0,
+            "any_non_guj_script_count": 0,
+            "imperfect": 1890,
+            "matra_only": 543,
+            "space_only": 213
+          },
+          "sravaani": {
+            "n": 2905,
+            "cer_pct": 2.6681,
+            "wer_pct": 12.7327,
+            "char_edits": 5109,
+            "char_total": 191485,
+            "script_drift_count": 2,
+            "script_drift_pct": 0.069,
+            "any_non_guj_script_count": 2,
+            "imperfect": 1946,
+            "matra_only": 504,
+            "space_only": 172
+          }
+        },
+        "latin_rows": {
+          "n": 0,
+          "run4_winner": {
+            "n": 0
+          },
+          "bodhan": {
+            "n": 0
+          },
+          "sravaani": {
+            "n": 0
+          }
+        }
+      }
+    }
+  },
+  "leak_free_subset": {
+    "excluded_union_count": 0,
+    "note": "0 leaked rows found across train_clean and train_raw"
+  },
+  "run4_drift_examples": [],
+  "run4_loop_examples": [
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_000019",
+      "ref": "અને નવું વિતરણ સરનામું પાંચ છ સાત આઠ એલ્મ એવન્યુ મુંબઈ મહારાષ્ટ્ર પિનકોડ ચાર ઝીરો ઝીરો ઝીરો ઝીરો એક છે",
+      "hyp": "અને નવું વિતરણ સરનામું પાંચ છ સાત આઠ એલ્મ એવન્યુ મુંબઈ મહારાષ્ટ્ર પિનકોડ ચાર ઝીરો ઝીરો ઝીરો ઝીરો એક છે"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_000239",
+      "ref": "હં હં હા તો વાંધો નહીં જમી લ્યો હા હા ને નિરાંતે પાછો ફોન કરજો મને હોને હા તે સારું",
+      "hyp": "હા હા હા હા તે વાંધો નહીં જમી લ્યો હા હા અને નિરાતા પાછો ફોન કરજો મને હો ને હા હા તે હા"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_000480",
+      "ref": "જેમકે બૌદ્ધ ધર્મ હોય છે જૈન ધર્મ હોય છે શિવ પંથ હોય છે આ બધાય અલગ અલગ ધર્મનું હોય છે હોય છે એમાં અલગ અલગ રિવાજ આવે છે",
+      "hyp": "જેમ કે બૌદ્ધ ધર્મ હોય છે જૈન ધર્મ હોય છે શિવ પંથ હોય છે આ બધાય અલગ અલગ ધર્મોનું હોય છે બોલ હોય છે એમાં અલગ અલગ રિવાજ આવે છે"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_000976",
+      "ref": "એટલે પિતાને પણ તુંકારે બોલાવતા હોય અને બાપ ને તુંકારે બોલાવતા હોય દાદાને પણ તુંકારે બોલાવતા હોય દાદીને પણ તુંકારે બોલાવતા હોય અને શિક્ષકને પણ તુંકારે બોલાવતા હોય તો ત્યાં",
+      "hyp": "એટલે પિતાને પણ તુકારે બોલાવતા હોય અને બાપને પણ તુકારે બોલાવતા હોય દાદાને પણ તુંકારે બોલાવતા હોય દાદીને પણ તુકારે બોલાવતા હોય શિક્ષકને પણ તુકારે બોલાવતા હોય તો ત્યાં"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_001327",
+      "ref": "છ સાત બે એક છે અને મારે ત્રણ ચાર પાંચ છ મેપલ ડ્રાઈવ કોલકાતા પશ્ચિમ બંગાળ પિનકોડ સાત ઝીરો ઝીરો ઝીરો ઝીરો એક પર મહાનગર ગેસ ગેસ સીલિન્ડર બુક કરાવવાની જરૂર છે",
+      "hyp": "છ સાત બે એક છે અને મારે ત્રણ ચાર પાંચ છ મેપલ ડ્રાઈવ કોલકત્તા પશ્ચિમ બંગાળ પિનકોડ સાત જીરો જીરો જીરો જીરો એક પર મહાનગર ગેસ ગેસ સિલિન્ડર બુક કરાવવાની જરૂર છે"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_001532",
+      "ref": "હા એે હા હા હા હા",
+      "hyp": "હા એ હા હા હા હા"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_001694",
+      "ref": "કે ભાષા દ્વારા જ એ સંબંધ જીવંત રહે છે જ્યાં ભાષા ટકતી નથી ત્યાં સંસ્કૃતિ ધીમે ધીમે ધીમે ધીમે વિલુપ્ત થવા લાગે છે ઘણા વિદેશી ગુજરાતીઓએ",
+      "hyp": "કે ભાષા દ્વારા જ એ સંબંધ જીવંત રહે છે જ્યાં ભાષા ટકતી નથી ત્યાં સંસ્કૃતિ ધીમે ધીમે ધીમે ધીમે વિલુપ્ત થવા લાગે છે ઘણા વિદેશી ગુજરાતીઓએ"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_001735",
+      "ref": "પશ્ચિમ બંગાળ પિનકોડ સાત શૂન્ય શૂન્ય શૂન્ય શૂન્ય એક છે",
+      "hyp": "પશ્ચિમ બંગાળ પિનકોડ સાત શૂન્ય શૂન્ય શૂન્ય શૂન્ય એક છે"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_001761",
+      "ref": "વિજ્ઞાન વિજ્ઞાનનું બી બહુ સરસ છોકરાઓ ભણવામાં હોય છે ડોકટરો બનતા હોય છે એમબીબીએસ ડોક્ટર એમડી કરતા હોય છે વકીલ વકીલ બનતા હોય છે છોકરાઓ એ એમએ એમએડ બીએસસી થતાં હોય છે બધું શિક્ષણ તો ઘણું ઊંચું છે આપણાં છોકરા ભણવામાં હોશિયાર નિરમા યુનિવર્સિટી બધી યુનિવર્સિટીઓમાં કેટની પરીક્ષાઓ બા છોકરાઓ પાસ કરતા હોય છે",
+      "hyp": "વિજ્ઞાન વિજ્ઞાનનું બી બહુ સરસ છોકરાઓ ભણવામાં હોય છે ડોક્ટરો બનતા હોય છે એમબીબીએસ ડોક્ટર એમડી કરતા હોય છે વકીલ વકીલ બનતા હોય છે છોકરાઓ એ એમએ એમએ બીએસસી થતા હોય છે બધું શિક્ષણ તો ઘણું ઊંચું છે આપણે છોકરા ભણવામાં હોય છે નિરમા યુનિવર્સિટી બધી યુનિવર્સિટીમાં કેટની પરીક્ષાઓ છોકરાઓ પાસ કરતા હોય છે"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_002130",
+      "ref": "જ્યાં જ્યાં જ્યાં જ્યાં ગુજરાતી જ્યાં સદાકાળ ગુજરાત કે જ્યાં એક એક ગુજરાતી વસ્તુઓ હોય છે ત્યાં હંમેશા ગુજરાત અમારું ધબકતું રહેે છે હંમેશા આગળ વધે છે",
+      "hyp": "જ્યાં જ્યાં જ્યાં જ્યાં ગુજરાતી સાથે સુદાકાળ ગુજરાત કે જ્યાં એક એક ગુજરાતી વસ્તુ હોય છે ત્યાં હંમેશા ગુજરાત અમારું તબકતું રહે છે હંમેશા આગળ વધે છે"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_002321",
+      "ref": "હા હા હા હા બસ આ કોલ પર જ સંપર્ક કરજો",
+      "hyp": "હા હા હા હા બસ આ કોલ પર જ સંપર્ક કરજો"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_002664",
+      "ref": "નહીં નહીં નહીં નહીં નહીં સૉરી સર આપને જે કંઈ મુશ્કેલી થઈ છે એના માટે અમે માફી માગીએ છીએ પરંતુ આપ જીઓમાંથી અન્ય કોઈ કંપનીમાં ન જાવ",
+      "hyp": "નહીં નહીં નહીં નહીં નહીં સોરી સર આપને જે કંઈ મુશ્કેલી થઈ છે એના માટે અમે માફી માંગીએ છીએ પરંતુ આપ જીઓમાંથી અન્ય કોઈ કંપનીમાં ન જાઓ"
+    },
+    {
+      "dataset": "indicvoices",
+      "sample_id": "indicvoices_002876",
+      "ref": "એક પાંચ બે હજાર અઢાર ઓગણીસ ચાર બે હજાર ઓગણીસ વીસ નવ બે હજાર છ અઠ્ઠાવીસ ત્રણ બે હજાર પાંચ ઓગણત્રીસ અગિયાર બે હજાર ત્રેવીસ",
+      "hyp": "એક પાંચ બે હજાર અઢાર ઓગણીસ ચાર બે હજાર ઓગણીસ વીસ નવ બે હજાર છ અઠ્ઠાવીસ ત્રણ બે હજાર પાંચ ઓગણત્રીસ અગિયાર બે હજાર ત્રેવીસ"
+    }
+  ]
+}

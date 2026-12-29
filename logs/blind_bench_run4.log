@@ -1,0 +1,398 @@
+Loaded official CSVs: 6873 rows total.
+Official counts: {'fleurs': 1000, 'indicvoices': 2968, 'kathbath': 2905}
+
+Processing fleurs/test: raw_rows=1000, audio_col=audio, text_col=transcription
+  [MISMATCH norm] fleurs_000072: ours='ટેકનોલોજીકલ નિર્ધારણના મોટા ભાગના અર્થઘટનો બે સામાન્ય વિચારો ને વહેંચે કે ટેકનોલોજીનો વિકાસ મોટા ભાગે સાંસ્કૃતિક કે રાજકીય પ્રભાવથી પર અને એ ટેકનોલોજી સામાજિક સ્થિતિને બદલે આંતરિક હોય તેવા સમાજો પર અસરો કરે છે' vs csv='ટેકનોલોજીકલ નિર્ધારણના મોટા ભાગના અર્થઘટનો બે સામાન્ય વિચારો ને વહેંચેઃકે ટેકનોલોજીનો વિકાસ મોટા ભાગે સાંસ્કૃતિક કે રાજકીય પ્રભાવથી પર અને એ ટેકનોલોજી સામાજિક સ્થિતિને બદલે આંતરિક હોય તેવા સમાજો પર અસરો કરે છે'
+  [MISMATCH norm] fleurs_000230: ours='બ્લોગનો યોગ્ય ઉપયોગ વિદ્યાર્થીઓને વધુ વિશ્લેષનાત્મક અને ગંભીર બનવા માટે સક્ષમ બનાવી શકે છે ઇન્ટરનેટ સામગ્રીને સક્રિય પ્રતિસાદ આપતા વિચારો વિદ્યાર્થીઓ અન્યોના લખાણોના સંદર્ભમાં તેમની સ્થિતિ વ્યાખ્યાયિત કરી શકે છે તેમજ ચોક્કસ મુદ્દાઓ પર તેમના પોતાના દ્રષ્ટિકોણની રૂપરેખા આપી શકે છે ઓરેવેક 2002' vs csv='બ્લોગનો યોગ્ય ઉપયોગ વિદ્યાર્થીઓને વધુ વિશ્લેષનાત્મક અને ગંભીર બનવા માટે સક્ષમ બનાવી શકે છેઃ ઇન્ટરનેટ સામગ્રીને સક્રિય પ્રતિસાદ આપતા વિચારો વિદ્યાર્થીઓ અન્યોના લખાણોના સંદર્ભમાં તેમની સ્થિતિ વ્યાખ્યાયિત કરી શકે છે તેમજ ચોક્કસ મુદ્દાઓ પર તેમના પોતાના દ્રષ્ટિકોણની રૂપરેખા આપી શકે છે ઓરેવેક 2002'
+  [MISMATCH norm] fleurs_000474: ours='બ્લોગનો યોગ્ય ઉપયોગ વિદ્યાર્થીઓને વધુ વિશ્લેષનાત્મક અને ગંભીર બનવા માટે સક્ષમ બનાવી શકે છે ઇન્ટરનેટ સામગ્રીને સક્રિય પ્રતિસાદ આપતા વિચારો વિદ્યાર્થીઓ અન્યોના લખાણોના સંદર્ભમાં તેમની સ્થિતિ વ્યાખ્યાયિત કરી શકે છે તેમજ ચોક્કસ મુદ્દાઓ પર તેમના પોતાના દ્રષ્ટિકોણની રૂપરેખા આપી શકે છે ઓરેવેક 2002' vs csv='બ્લોગનો યોગ્ય ઉપયોગ વિદ્યાર્થીઓને વધુ વિશ્લેષનાત્મક અને ગંભીર બનવા માટે સક્ષમ બનાવી શકે છેઃ ઇન્ટરનેટ સામગ્રીને સક્રિય પ્રતિસાદ આપતા વિચારો વિદ્યાર્થીઓ અન્યોના લખાણોના સંદર્ભમાં તેમની સ્થિતિ વ્યાખ્યાયિત કરી શકે છે તેમજ ચોક્કસ મુદ્દાઓ પર તેમના પોતાના દ્રષ્ટિકોણની રૂપરેખા આપી શકે છે ઓરેવેક 2002'
+  [MISMATCH norm] fleurs_000632: ours='ટેકનોલોજીકલ નિર્ધારણના મોટા ભાગના અર્થઘટનો બે સામાન્ય વિચારો ને વહેંચે કે ટેકનોલોજીનો વિકાસ મોટા ભાગે સાંસ્કૃતિક કે રાજકીય પ્રભાવથી પર અને એ ટેકનોલોજી સામાજિક સ્થિતિને બદલે આંતરિક હોય તેવા સમાજો પર અસરો કરે છે' vs csv='ટેકનોલોજીકલ નિર્ધારણના મોટા ભાગના અર્થઘટનો બે સામાન્ય વિચારો ને વહેંચેઃકે ટેકનોલોજીનો વિકાસ મોટા ભાગે સાંસ્કૃતિક કે રાજકીય પ્રભાવથી પર અને એ ટેકનોલોજી સામાજિક સ્થિતિને બદલે આંતરિક હોય તેવા સમાજો પર અસરો કરે છે'
+  [MISMATCH norm] fleurs_000668: ours='ટેકનોલોજીકલ નિર્ધારણના મોટા ભાગના અર્થઘટનો બે સામાન્ય વિચારો ને વહેંચે કે ટેકનોલોજીનો વિકાસ મોટા ભાગે સાંસ્કૃતિક કે રાજકીય પ્રભાવથી પર અને એ ટેકનોલોજી સામાજિક સ્થિતિને બદલે આંતરિક હોય તેવા સમાજો પર અસરો કરે છે' vs csv='ટેકનોલોજીકલ નિર્ધારણના મોટા ભાગના અર્થઘટનો બે સામાન્ય વિચારો ને વહેંચેઃકે ટેકનોલોજીનો વિકાસ મોટા ભાગે સાંસ્કૃતિક કે રાજકીય પ્રભાવથી પર અને એ ટેકનોલોજી સામાજિક સ્થિતિને બદલે આંતરિક હોય તેવા સમાજો પર અસરો કરે છે'
+  [MISMATCH norm] fleurs_000840: ours='1976 સુધીમાં માચુ પીછુના 30 ટકા ને પુન સ્થાપિત કરવામાં આવ્યા હતા અને પુન સ્થાપન આજ દિન સુધી ચાલે છે' vs csv='1976 સુધીમાં માચુ પીછુના 30 ટકા ને પુનઃસ્થાપિત કરવામાં આવ્યા હતા અને પુનઃસ્થાપન આજ દિન સુધી ચાલે છે'
+  [MISMATCH norm] fleurs_000950: ours='1976 સુધીમાં માચુ પીછુના 30 ટકા ને પુન સ્થાપિત કરવામાં આવ્યા હતા અને પુન સ્થાપન આજ દિન સુધી ચાલે છે' vs csv='1976 સુધીમાં માચુ પીછુના 30 ટકા ને પુનઃસ્થાપિત કરવામાં આવ્યા હતા અને પુનઃસ્થાપન આજ દિન સુધી ચાલે છે'
+  [MISMATCH norm] fleurs_000957: ours='1976 સુધીમાં માચુ પીછુના 30 ટકા ને પુન સ્થાપિત કરવામાં આવ્યા હતા અને પુન સ્થાપન આજ દિન સુધી ચાલે છે' vs csv='1976 સુધીમાં માચુ પીછુના 30 ટકા ને પુનઃસ્થાપિત કરવામાં આવ્યા હતા અને પુનઃસ્થાપન આજ દિન સુધી ચાલે છે'
+  ... fleurs: 1000 clips ready
+  -> fleurs: kept=1000, skipped=0
+
+Processing indicvoices/valid: raw_rows=2970, audio_col=audio_filepath, text_col=text
+  ... indicvoices: 1000 clips ready
+  ... indicvoices: 2000 clips ready
+  -> indicvoices: kept=2968, skipped=2
+
+Processing kathbath/valid: raw_rows=2905, audio_col=audio_filepath, text_col=text
+  ... kathbath: 1000 clips ready
+  ... kathbath: 2000 clips ready
+  [MISMATCH norm] kathbath_002535: ours='નેતાજી આજ઼ાદ હિન્દ ફૌજના પ્રધાન સેનાપતિ પણ બની ગયા' vs csv='નેતાજી આજાદ હિન્દ ફૌજના પ્રધાન સેનાપતિ પણ બની ગયા'
+  -> kathbath: kept=2905, skipped=0
+
+ALIGNMENT CHECK: total=6873, missing=0, extra=0, ref_norm_mismatches=9, ref_raw_mismatches=0, max_dur_diff=0.000000s
+Wrote /home/meghm/guj-asr/bench_eval/data/bench_manifest.jsonl (6873 rows).
+
+================ RUNNING EXHAUSTIVE 0-LEAKAGE AUDIT ================
+FLEURS prompt IDs: test=349, train=1497, val=150 | overlap(train,test)=0, overlap(val,test)=0
+Bench speaker_id=='0' counts: {'fleurs': 0, 'indicvoices': 0, 'kathbath': 0}, empty counts: {'fleurs': 1000, 'indicvoices': 0, 'kathbath': 0}
+FLEURS prompt IDs: test=349, train=1497, val=150 | overlap(train,test)=0, overlap(val,test)=0 | text_norm_overlap(train,test)=0, text_norm_overlap(val,test)=0
+[train_clean] rows=197430 {'fleurs': 2304, 'kathbath': 32624, 'indicvoices': 162502} | spk_nonzero={'fleurs': 0, 'indicvoices': 0, 'kathbath': 0} | spk_zero_manifest={} | text>=3_norm=0 (0 bench rows) | text>=3_clean=0 (0 bench rows) | text<3_norm=126 (449 bench rows) | audio_sha_checked=15600 exact_hits=0 | orig_basename=0
+[train_raw_run1] rows=198079 {'fleurs': 2387, 'kathbath': 32624, 'indicvoices': 163068} | spk_nonzero={'fleurs': 0, 'indicvoices': 0, 'kathbath': 0} | spk_zero_manifest={} | text>=3_norm=0 (0 bench rows) | text>=3_clean=0 (0 bench rows) | text<3_norm=126 (449 bench rows) | audio_sha_checked=15683 exact_hits=0 | orig_basename=0
+[dev_internal] rows=1570 {'fleurs': 370, 'indicvoices': 600, 'kathbath': 600} | spk_nonzero={'fleurs': 0, 'indicvoices': 0, 'kathbath': 0} | spk_zero_manifest={} | text>=3_norm=0 (0 bench rows) | text>=3_clean=0 (0 bench rows) | text<3_norm=22 (218 bench rows) | audio_sha_checked=1570 exact_hits=0 | orig_basename=0
+[lm_corpus_dedup] unique_clean=171346 | text>=3_norm=0 | text>=3_clean=0 | text<3_norm=126
+Saved /home/meghm/guj-asr/runs/run4_ngpu_lm/blind_bench/leakage_audit.json in 26.05s
+=== WINNER CONFIG (VERBATIM) ===
+Checkpoint : /home/meghm/guj-asr/runs/run3_wiseft/best_wiseft.nemo
+LM path    : /home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo
+TRITON_CACHE_DIR : /tmp/triton_cache
+strategy: malsd_batch
+model_type: tdt
+durations:
+- 0
+- 1
+- 2
+- 3
+- 4
+beam:
+  beam_size: 8
+  max_symbols: 10
+  score_norm: true
+  return_best_hypothesis: true
+  ngram_lm_model: /home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo
+  ngram_lm_alpha: 0.1
+  blank_lm_score_mode: lm_weighted_full
+  pruning_mode: late
+  allow_cuda_graphs: true
+
+Loaded benchmark manifest: {'fleurs': 1000, 'indicvoices': 2968, 'kathbath': 2905} (total=6873)
+[NeMo I 2026-12-23 18:40:40 mixins:184] Tokenizer SentencePieceTokenizer initialized with 5000 tokens
+[NeMo I 2026-12-23 18:40:45 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 18:40:45 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 18:40:46 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 18:40:47 save_restore_connector:285] Model EncDecHybridRNNTCTCBPEModel was successfully restored from /home/meghm/guj-asr/runs/run3_wiseft/best_wiseft.nemo.
+[NeMo I 2026-12-23 18:40:49 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-23 18:40:49 save_restore_connector:285] Model NGramGPULanguageModel was successfully restored from /home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo.
+[NeMo I 2026-12-23 18:40:49 hybrid_rnnt_ctc_bpe_models:479] Changed decoding strategy of the RNNT decoder to 
+    model_type: tdt
+    strategy: malsd_batch
+    compute_hypothesis_token_set: false
+    preserve_alignments: null
+    tdt_include_token_duration: null
+    confidence_cfg:
+      preserve_frame_confidence: false
+      preserve_token_confidence: false
+      preserve_word_confidence: false
+      exclude_blank: true
+      aggregation: min
+      tdt_include_duration: false
+      method_cfg:
+        name: entropy
+        entropy_type: tsallis
+        alpha: 0.33
+        entropy_norm: exp
+        temperature: DEPRECATED
+    fused_batch_size: null
+    compute_timestamps: null
+    compute_langs: false
+    word_seperator: ' '
+    segment_seperators:
+    - .
+    - '!'
+    - '?'
+    segment_gap_threshold: null
+    rnnt_timestamp_type: all
+    greedy:
+      max_symbols_per_step: 10
+      preserve_alignments: false
+      preserve_frame_confidence: false
+      tdt_include_token_duration: false
+      tdt_include_duration_confidence: false
+      confidence_method_cfg:
+        name: entropy
+        entropy_type: tsallis
+        alpha: 0.33
+        entropy_norm: exp
+        temperature: DEPRECATED
+      loop_labels: true
+      use_cuda_graph_decoder: true
+      ngram_lm_model: null
+      ngram_lm_alpha: 0.0
+      boosting_tree:
+        model_path: null
+        key_phrases_file: null
+        key_phrases_list: null
+        key_phrase_items_list: null
+        context_score: 1.0
+        depth_scaling: 2.0
+        unk_score: 0.0
+        final_eos_score: 1.0
+        score_per_phrase: 0.0
+        source_lang: en
+        use_triton: true
+        uniform_weights: false
+        use_bpe_dropout: false
+        num_of_transcriptions: 5
+        bpe_alpha: 0.3
+      boosting_tree_alpha: 0.0
+      enable_per_stream_biasing: false
+    beam:
+      beam_size: 8
+      search_type: default
+      score_norm: true
+      return_best_hypothesis: true
+      tsd_max_sym_exp_per_step: 50
+      alsd_max_target_len: 1.0
+      nsc_max_timesteps_expansion: 1
+      nsc_prefix_alpha: 1
+      maes_num_steps: 2
+      maes_prefix_alpha: 1
+      maes_expansion_gamma: 2.3
+      maes_expansion_beta: 2
+      language_model: null
+      softmax_temperature: 1.0
+      preserve_alignments: false
+      ngram_lm_model: /home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo
+      ngram_lm_alpha: 0.1
+      boosting_tree:
+        model_path: null
+        key_phrases_file: null
+        key_phrases_list: null
+        key_phrase_items_list: null
+        context_score: 1.0
+        depth_scaling: 2.0
+        unk_score: 0.0
+        final_eos_score: 1.0
+        score_per_phrase: 0.0
+        source_lang: en
+        use_triton: true
+        uniform_weights: false
+        use_bpe_dropout: false
+        num_of_transcriptions: 5
+        bpe_alpha: 0.3
+      boosting_tree_alpha: 0.0
+      hat_subtract_ilm: false
+      hat_ilm_weight: 0.0
+      max_symbols_per_step: 10
+      blank_lm_score_mode: lm_weighted_full
+      pruning_mode: late
+      allow_cuda_graphs: true
+      max_symbols: 10
+    temperature: 1.0
+    durations:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    big_blank_durations: []
+    
+=== RESOLVED model.cfg.decoding ===
+model_type: tdt
+strategy: malsd_batch
+compute_hypothesis_token_set: false
+preserve_alignments: null
+tdt_include_token_duration: null
+confidence_cfg:
+  preserve_frame_confidence: false
+  preserve_token_confidence: false
+  preserve_word_confidence: false
+  exclude_blank: true
+  aggregation: min
+  tdt_include_duration: false
+  method_cfg:
+    name: entropy
+    entropy_type: tsallis
+    alpha: 0.33
+    entropy_norm: exp
+    temperature: DEPRECATED
+fused_batch_size: null
+compute_timestamps: null
+compute_langs: false
+word_seperator: ' '
+segment_seperators:
+- .
+- '!'
+- '?'
+segment_gap_threshold: null
+rnnt_timestamp_type: all
+greedy:
+  max_symbols_per_step: 10
+  preserve_alignments: false
+  preserve_frame_confidence: false
+  tdt_include_token_duration: false
+  tdt_include_duration_confidence: false
+  confidence_method_cfg:
+    name: entropy
+    entropy_type: tsallis
+    alpha: 0.33
+    entropy_norm: exp
+    temperature: DEPRECATED
+  loop_labels: true
+  use_cuda_graph_decoder: true
+  ngram_lm_model: null
+  ngram_lm_alpha: 0.0
+  boosting_tree:
+    model_path: null
+    key_phrases_file: null
+    key_phrases_list: null
+    key_phrase_items_list: null
+    context_score: 1.0
+    depth_scaling: 2.0
+    unk_score: 0.0
+    final_eos_score: 1.0
+    score_per_phrase: 0.0
+    source_lang: en
+    use_triton: true
+    uniform_weights: false
+    use_bpe_dropout: false
+    num_of_transcriptions: 5
+    bpe_alpha: 0.3
+  boosting_tree_alpha: 0.0
+  enable_per_stream_biasing: false
+beam:
+  beam_size: 8
+  search_type: default
+  score_norm: true
+  return_best_hypothesis: true
+  tsd_max_sym_exp_per_step: 50
+  alsd_max_target_len: 1.0
+  nsc_max_timesteps_expansion: 1
+  nsc_prefix_alpha: 1
+  maes_num_steps: 2
+  maes_prefix_alpha: 1
+  maes_expansion_gamma: 2.3
+  maes_expansion_beta: 2
+  language_model: null
+  softmax_temperature: 1.0
+  preserve_alignments: false
+  ngram_lm_model: /home/meghm/guj-asr/data/lm/guj_bpe8_clean.nemo
+  ngram_lm_alpha: 0.1
+  boosting_tree:
+    model_path: null
+    key_phrases_file: null
+    key_phrases_list: null
+    key_phrase_items_list: null
+    context_score: 1.0
+    depth_scaling: 2.0
+    unk_score: 0.0
+    final_eos_score: 1.0
+    score_per_phrase: 0.0
+    source_lang: en
+    use_triton: true
+    uniform_weights: false
+    use_bpe_dropout: false
+    num_of_transcriptions: 5
+    bpe_alpha: 0.3
+  boosting_tree_alpha: 0.0
+  hat_subtract_ilm: false
+  hat_ilm_weight: 0.0
+  max_symbols_per_step: 10
+  blank_lm_score_mode: lm_weighted_full
+  pruning_mode: late
+  allow_cuda_graphs: true
+  max_symbols: 10
+temperature: 1.0
+durations:
+- 0
+- 1
+- 2
+- 3
+- 4
+big_blank_durations: []
+
+Model load + decoding setup time: 14.30s
+GPU: NVIDIA GeForce RTX 5070 Laptop GPU
+  [fleurs] 400/1000 | elapsed=11.78s | peak_vram=2.34GB | last_bs=8
+  [fleurs] 800/1000 | elapsed=25.87s | peak_vram=2.53GB | last_bs=8
+  [fleurs] 1000/1000 | elapsed=35.49s | peak_vram=3.20GB | last_bs=8
+[fleurs] DONE: n=1000, audio=10493.6s, decode=35.49s, RTF=0.00338, peak_vram=3.20GB
+  [indicvoices] 400/2968 | elapsed=4.23s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 800/2968 | elapsed=9.35s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 1200/2968 | elapsed=15.92s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 1600/2968 | elapsed=24.73s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 2000/2968 | elapsed=34.97s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 2400/2968 | elapsed=47.50s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 2800/2968 | elapsed=63.77s | peak_vram=3.20GB | last_bs=8
+  [indicvoices] 2968/2968 | elapsed=73.39s | peak_vram=3.25GB | last_bs=8
+[indicvoices] DONE: n=2968, audio=19444.9s, decode=73.39s, RTF=0.00377, peak_vram=3.25GB
+  [kathbath] 400/2905 | elapsed=6.90s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 800/2905 | elapsed=14.03s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 1200/2905 | elapsed=21.44s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 1600/2905 | elapsed=29.55s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 2000/2905 | elapsed=38.24s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 2400/2905 | elapsed=47.51s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 2800/2905 | elapsed=57.81s | peak_vram=3.25GB | last_bs=8
+  [kathbath] 2905/2905 | elapsed=61.09s | peak_vram=3.25GB | last_bs=1
+[kathbath] DONE: n=2905, audio=16589.4s, decode=61.09s, RTF=0.00368, peak_vram=3.25GB
+
+Saved 6873 predictions to /home/meghm/guj-asr/runs/run4_ngpu_lm/blind_bench/sravaani_run4_wiseft_bpe8.csv
+Saved timing summary to /home/meghm/guj-asr/runs/run4_ngpu_lm/blind_bench/timing.json
+OVERALL: audio=46527.9s, decode=169.97s, RTF=0.00365, oom_splits=0
+Alignment verified across bodhan, sravaani, run4: 6,873/6,873 identical reference_norm!
+Rescore consistency [bodhan]: ref_norm_diff=9, hyp_norm_diff=0, drift_diff=0
+Rescore consistency [sravaani]: ref_norm_diff=9, hyp_norm_diff=0, drift_diff=0
+Rescore consistency [run4]: ref_norm_diff=0, hyp_norm_diff=0, drift_diff=0
+
+=== OFFICIAL HARNESS PARITY & LEADERBOARD (2000 resamples, seed=0) ===
+bodhan       | MACRO CER=4.2616% (CI 4.09-4.44) | MACRO WER=14.5924% | F=5.01/15.90 IV=5.36/15.88 KB=2.41/12.00 | drift=0 loop=13
+sravaani     | MACRO CER=5.1160% (CI 4.94-5.30) | MACRO WER=17.0229% | F=5.37/17.39 IV=7.31/20.95 KB=2.67/12.73 | drift=514 loop=14
+run4_winner  | MACRO CER=4.4901% (CI 4.32-4.66) | MACRO WER=15.0862% | F=5.23/16.55 IV=5.74/16.80 KB=2.50/11.91 | drift=0 loop=13
+
+--- Checking official CSV stored-norm parity (should match leaderboard.md) ---
+  stored-norm bodhan   | MACRO CER=4.2611% | MACRO WER=14.5836% | F=5.0137 IV=5.3616 KB=2.4080
+  stored-norm sravaani | MACRO CER=5.1155% | MACRO WER=17.0143% | F=5.3667 IV=7.3123 KB=2.6676
+  PARITY bodhan_macro_cer_pct: got=4.2616 (round2=4.26) expected=4.26 -> PASS
+  PARITY bodhan_macro_wer_pct: got=14.5924 (round2=14.59) expected=14.58 -> DIFF!
+  PARITY sravaani_macro_cer_pct: got=5.1160 (round2=5.12) expected=5.12 -> PASS
+  PARITY sravaani_macro_wer_pct: got=17.0229 (round2=17.02) expected=17.01 -> DIFF!
+
+=== PAIRED BOOTSTRAP (10,000 resamples, seed=42; delta = run4 - baseline) ===
+run4_vs_bodhan_cer     | MACRO Δ=+0.2285 pp | 95% CI [+0.1680, +0.2875] | p=<0.0002
+    fleurs      : Δ=+0.2160 pp | 95% CI [+0.1038, +0.3250] | p=0.000200
+    indicvoices : Δ=+0.3827 pp | 95% CI [+0.2603, +0.5065] | p=<0.0002
+    kathbath    : Δ=+0.0867 pp | 95% CI [+0.0145, +0.1601] | p=0.019000
+run4_vs_bodhan_wer     | MACRO Δ=+0.4938 pp | 95% CI [+0.2907, +0.6939] | p=<0.0002
+    fleurs      : Δ=+0.6558 pp | 95% CI [+0.2117, +1.0883] | p=0.003200
+    indicvoices : Δ=+0.9165 pp | 95% CI [+0.6244, +1.2127] | p=<0.0002
+    kathbath    : Δ=-0.0908 pp | 95% CI [-0.4019, +0.2188] | p=0.565400
+run4_vs_sravaani_cer   | MACRO Δ=-0.6259 pp | 95% CI [-0.6996, -0.5542] | p=<0.0002
+    fleurs      : Δ=-0.1370 pp | 95% CI [-0.2065, -0.0704] | p=<0.0002
+    indicvoices : Δ=-1.5679 pp | 95% CI [-1.7682, -1.3787] | p=<0.0002
+    kathbath    : Δ=-0.1729 pp | 95% CI [-0.2410, -0.1116] | p=<0.0002
+run4_vs_sravaani_wer   | MACRO Δ=-1.9367 pp | 95% CI [-2.1384, -1.7333] | p=<0.0002
+    fleurs      : Δ=-0.8363 pp | 95% CI [-1.1342, -0.5312] | p=<0.0002
+    indicvoices : Δ=-4.1536 pp | 95% CI [-4.6292, -3.6939] | p=<0.0002
+    kathbath    : Δ=-0.8202 pp | 95% CI [-1.0604, -0.5874] | p=<0.0002
+
+=== DRIFT BREAKDOWN (IndicVoices: 512 drift / 2456 non-drift; Kathbath: 2 drift) ===
+  [indicvoices_sravaani_drift] n=512
+    sravaani    : CER=93.2982% WER=162.7546% drift=512 any_non_guj=512 matra_only=0 space_only=0
+    bodhan      : CER=23.0343% WER=40.4462% drift=0 any_non_guj=0 matra_only=57 space_only=5
+    run4_winner : CER=20.9499% WER=38.5063% drift=0 any_non_guj=0 matra_only=53 space_only=2
+  [indicvoices_sravaani_nondrift] n=2456
+    sravaani    : CER=5.8679% WER=17.6929% drift=0 any_non_guj=0 matra_only=239 space_only=63
+    bodhan      : CER=5.0648% WER=15.3146% drift=0 any_non_guj=0 matra_only=267 space_only=66
+    run4_winner : CER=5.4889% WER=16.2966% drift=0 any_non_guj=0 matra_only=235 space_only=66
+  [kathbath_sravaani_drift] n=2
+    sravaani    : CER=82.716% WER=187.5% drift=2 any_non_guj=2 matra_only=0 space_only=0
+    bodhan      : CER=1.2346% WER=6.25% drift=0 any_non_guj=0 matra_only=1 space_only=0
+    run4_winner : CER=3.7037% WER=25.0% drift=0 any_non_guj=0 matra_only=1 space_only=0
+
+=== DIGIT / LATIN / <unk> DIAGNOSTIC ===
+{
+  "refs_with_ascii_digits": 211,
+  "refs_with_guj_digits": 3,
+  "refs_with_any_digit": 214,
+  "refs_with_latin": 54,
+  "refs_with_other_non_guj": 54,
+  "run4_hyps_with_unk": 0,
+  "run4_hyps_empty": 3,
+  "run4_hyps_with_digits": 0,
+  "run4_hyps_with_latin": 0,
+  "bodhan_hyps_with_digits": 0,
+  "sravaani_hyps_with_digits": 0
+}
+  [fleurs] digit_n=214 | run4=12.4588% bodhan=12.5269% sravaani=12.638% || digit_free_n=786 | run4=3.1033% bodhan=2.8037% sravaani=3.2278%
+  [indicvoices] digit_n=0 | run4=None% bodhan=None% sravaani=None% || digit_free_n=2968 | run4=5.7444% bodhan=5.3616% sravaani=7.3123%
+  [kathbath] digit_n=0 | run4=None% bodhan=None% sravaani=None% || digit_free_n=2905 | run4=2.4952% bodhan=2.4085% sravaani=2.6681%
+
+Saved full summary to /home/meghm/guj-asr/runs/run4_ngpu_lm/blind_bench/summary.json

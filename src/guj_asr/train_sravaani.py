@@ -27,6 +27,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--fused-batch-size", type=int, default=1)
     parser.add_argument("--max-duration", type=float, default=18.0)
     parser.add_argument("--overfit-batches", type=int, default=0)
+    parser.add_argument("--resume-ckpt", type=Path, default=None)
     return parser.parse_args()
     
 
@@ -134,9 +135,11 @@ class KeepFrozenEvalCallback(pl.Callback):
                 pl_module.encoder.pos_enc.eval()
             for layer in pl_module.encoder.layers[:-8]:
                 layer.eval()
-            # Keep BatchNorm running stats frozen at 31k-hr pretrained values when bs=2
+            # Keep dropout active in trainable top8 layers, while locking BatchNorm
+            # running stats to 31k-hr pretrained values for bs=2 stability.
             bn_locked = 0
             for layer in pl_module.encoder.layers[-8:]:
+                layer.train()
                 for module in layer.modules():
                     if isinstance(module, torch.nn.modules.batchnorm._BatchNorm):
                         module.eval()
@@ -214,7 +217,13 @@ def main() -> None:
 
     trainer = pl.Trainer(callbacks=callbacks, **trainer_kwargs)
     model.set_trainer(trainer)
-    trainer.fit(model)
+    resume_path = None
+    if args.resume_ckpt is not None:
+        if not args.resume_ckpt.exists():
+            raise FileNotFoundError(f"Resume checkpoint not found: {args.resume_ckpt}")
+        resume_path = str(args.resume_ckpt)
+        print(f"Resuming training from: {resume_path}", flush=True)
+    trainer.fit(model, ckpt_path=resume_path)
 
     if args.overfit_batches == 0:
         model.cpu()
