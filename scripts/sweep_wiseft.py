@@ -29,9 +29,20 @@ def load_dev_rows(manifest_paths: list[Path]) -> dict[str, list[dict]]:
 
 
 def is_in_scope(param_name: str, scope: str) -> bool:
+    """Return True if parameter belongs to the WiSE-FT blend scope.
+
+    Scopes:
+      - "top8":   encoder.layers[9..16] only (keeps heads untouched).
+      - "full":   encoder.layers[9..16] + heads (decoder, joint, ctc_decoder).
+      - "full17": entire encoder (pre_encode, pos_enc, all 17 layers) + heads.
+    """
     if scope == "top8":
         return param_name.startswith(TOP8_PREFIXES)
-    return param_name.startswith(TOP8_PREFIXES) or param_name.startswith(HEAD_PREFIXES)
+    if scope == "full":
+        return param_name.startswith(TOP8_PREFIXES) or param_name.startswith(HEAD_PREFIXES)
+    if scope == "full17":
+        return param_name.startswith("encoder.") or param_name.startswith(HEAD_PREFIXES)
+    raise ValueError(f"Unsupported WiSE-FT scope: {scope}")
 
 
 def apply_soup(

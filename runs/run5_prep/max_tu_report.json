@@ -1,0 +1,795 @@
+{
+  "nemo_model": "/home/meghm/guj-asr/runs/run3_clean_top8/best.nemo",
+  "manifest_dir": "/home/meghm/guj-asr/data/full_manifest/manifests",
+  "vocab_size": 5000,
+  "encoder_info": {
+    "sample_rate": 16000,
+    "window_stride": 0.01,
+    "subsampling": "dw_striding",
+    "subsampling_factor": 8,
+    "n_layers": 17,
+    "n_fft": 512
+  },
+  "duration_caps": {
+    "le_25.0s": {
+      "per_manifest": {
+        "train_fleurs_clean.jsonl": {
+          "clip_count": 2304,
+          "total_hours": 6.3165,
+          "duration_s": {
+            "min": 2.7,
+            "p50": 9.36,
+            "p95": 15.84,
+            "p99": 19.8456,
+            "max": 24.42
+          },
+          "max_T": 306,
+          "max_T_ceil_100_div_8": 306,
+          "p99_T": 248,
+          "max_U": 187,
+          "p95_U": 119,
+          "p99_U": 143,
+          "max_T_times_U": 53375,
+          "p99_T_times_U": 33013,
+          "dropped_over_cap": 0
+        },
+        "train_kathbath_clean.jsonl": {
+          "clip_count": 32624,
+          "total_hours": 55.504,
+          "duration_s": {
+            "min": 1.3003,
+            "p50": 5.9211,
+            "p95": 8.9629,
+            "p99": 10.5186,
+            "max": 18.4366
+          },
+          "max_T": 231,
+          "max_T_ceil_100_div_8": 231,
+          "p99_T": 132,
+          "max_U": 91,
+          "p95_U": 62,
+          "p99_U": 70,
+          "max_T_times_U": 21021,
+          "p99_T_times_U": 8540,
+          "dropped_over_cap": 0
+        },
+        "train_indicvoices_clean.jsonl": {
+          "clip_count": 162502,
+          "total_hours": 313.8583,
+          "duration_s": {
+            "min": 0.2015,
+            "p50": 6.303,
+            "p95": 17.247,
+            "p99": 21.2929,
+            "max": 24.999
+          },
+          "max_T": 313,
+          "max_T_ceil_100_div_8": 313,
+          "p99_T": 267,
+          "max_U": 254,
+          "p95_U": 126,
+          "p99_U": 163,
+          "max_T_times_U": 74115,
+          "p99_T_times_U": 41027,
+          "dropped_over_cap": 0
+        },
+        "dev_fleurs.jsonl": {
+          "clip_count": 370,
+          "total_hours": 0.9798,
+          "duration_s": {
+            "min": 3.54,
+            "p50": 9.42,
+            "p95": 14.313,
+            "p99": 17.3172,
+            "max": 20.4
+          },
+          "max_T": 256,
+          "max_T_ceil_100_div_8": 255,
+          "p99_T": 217,
+          "max_U": 147,
+          "p95_U": 116,
+          "p99_U": 142,
+          "max_T_times_U": 37632,
+          "p99_T_times_U": 30882,
+          "dropped_over_cap": 0
+        },
+        "dev_indicvoices.jsonl": {
+          "clip_count": 600,
+          "total_hours": 1.0208,
+          "duration_s": {
+            "min": 0.323,
+            "p50": 5.247,
+            "p95": 16.1635,
+            "p99": 20.4882,
+            "max": 23.788
+          },
+          "max_T": 298,
+          "max_T_ceil_100_div_8": 298,
+          "p99_T": 257,
+          "max_U": 184,
+          "p95_U": 101,
+          "p99_U": 139,
+          "max_T_times_U": 54534,
+          "p99_T_times_U": 32913,
+          "dropped_over_cap": 0
+        },
+        "dev_kathbath.jsonl": {
+          "clip_count": 600,
+          "total_hours": 0.7576,
+          "duration_s": {
+            "min": 2.3917,
+            "p50": 4.435,
+            "p95": 6.4099,
+            "p99": 7.5001,
+            "max": 11.401
+          },
+          "max_T": 143,
+          "max_T_ceil_100_div_8": 143,
+          "p99_T": 94,
+          "max_U": 78,
+          "p95_U": 61,
+          "p99_U": 71,
+          "max_T_times_U": 10582,
+          "p99_T_times_U": 6510,
+          "dropped_over_cap": 0
+        }
+      },
+      "ALL_TRAIN": {
+        "clip_count": 197430,
+        "total_hours": 375.6789,
+        "duration_s": {
+          "min": 0.2015,
+          "p50": 6.1997,
+          "p95": 16.576,
+          "p99": 20.895,
+          "max": 24.999
+        },
+        "max_T": 313,
+        "max_T_ceil_100_div_8": 313,
+        "p99_T": 262,
+        "max_U": 254,
+        "p95_U": 121,
+        "p99_U": 159,
+        "max_T_times_U": 74115,
+        "p99_T_times_U": 39454
+      },
+      "ALL_DEV": {
+        "clip_count": 1570,
+        "total_hours": 2.7582,
+        "duration_s": {
+          "min": 0.323,
+          "p50": 5.2485,
+          "p95": 14.0152,
+          "p99": 18.2235,
+          "max": 23.788
+        },
+        "max_T": 298,
+        "max_T_ceil_100_div_8": 298,
+        "p99_T": 228,
+        "max_U": 184,
+        "p95_U": 102,
+        "p99_U": 133,
+        "max_T_times_U": 54534,
+        "p99_T_times_U": 28049
+      },
+      "ALL_COMBINED": {
+        "clip_count": 199000,
+        "total_hours": 378.437,
+        "duration_s": {
+          "min": 0.2015,
+          "p50": 6.177,
+          "p95": 16.575,
+          "p99": 20.893,
+          "max": 24.999
+        },
+        "max_T": 313,
+        "max_T_ceil_100_div_8": 313,
+        "p99_T": 262,
+        "max_U": 254,
+        "p95_U": 120,
+        "p99_U": 159,
+        "max_T_times_U": 74115,
+        "p99_T_times_U": 39368
+      },
+      "top_worst_tu_clips": [
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 19189,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0024/indicvoices_024798.flac",
+          "source": "indicvoices",
+          "duration_s": 24.352,
+          "T_frames": 305,
+          "T_ceil_100_div_8": 305,
+          "U_tokens": 243,
+          "T_times_U": 74115,
+          "text_chars": 416,
+          "text_preview": "તકલીફમાં મૂકાઇ ગઈ છે ખબર છે મારા ઉપર ક્લાયન્ટના ફોન આવે છે આ બિઝનસ લોસ થશે એનું કોણ જવાબદા"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 31840,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0041/indicvoices_041117.flac",
+          "source": "indicvoices",
+          "duration_s": 22.813,
+          "T_frames": 286,
+          "T_ceil_100_div_8": 286,
+          "U_tokens": 254,
+          "T_times_U": 72644,
+          "text_chars": 418,
+          "text_preview": "જે ઉ ડોક્યુમેન્ટસ નંબર આપે છે જે આઉટલોડ કરેલો આઉટ બહાર મૂકેલું હોય છે એ આપણે કહે છે તો એ પ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 89757,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0118/indicvoices_118235.flac",
+          "source": "indicvoices",
+          "duration_s": 23.393,
+          "T_frames": 293,
+          "T_ceil_100_div_8": 293,
+          "U_tokens": 247,
+          "T_times_U": 72371,
+          "text_chars": 397,
+          "text_preview": "હા આ તમારી એપ્લિકેશન થ્રુ તમારી એજન્સી થ્રુ મેં જે રાઈડ બૂક કરાવી તી હમણાં પાંચ મિનિટ પહેલ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 17252,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0022/indicvoices_022476.flac",
+          "source": "indicvoices",
+          "duration_s": 24.544,
+          "T_frames": 307,
+          "T_ceil_100_div_8": 307,
+          "U_tokens": 234,
+          "T_times_U": 71838,
+          "text_chars": 365,
+          "text_preview": "મેં તમારી એપ્લિકેશન પર દસ વાગ્યાનો સમય બુક કરાવ્યો હતો અને અત્યારે બાર વાગી ગયા છે હું છેલ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 78765,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0104/indicvoices_104309.flac",
+          "source": "indicvoices",
+          "duration_s": 23.872,
+          "T_frames": 299,
+          "T_ceil_100_div_8": 299,
+          "U_tokens": 239,
+          "T_times_U": 71461,
+          "text_chars": 399,
+          "text_preview": "અને એ જંક ફૂડ એટલું બધુ કેવી રીતે કરવું એટલે તમે એવું જો સાથ સહકાર આપોને તો પછી કોઈ વાર તમ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 159244,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0204/indicvoices_204917.flac",
+          "source": "indicvoices",
+          "duration_s": 23.488,
+          "T_frames": 294,
+          "T_ceil_100_div_8": 294,
+          "U_tokens": 242,
+          "T_times_U": 71148,
+          "text_chars": 378,
+          "text_preview": "તમારે આમની કોરે આવું પડશે રાજપીપળીયા રાજપીપળીયાથી તમને હું અયાં તમને પિકઅપ કરવા આવી શકું ક"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 81628,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0107/indicvoices_107708.flac",
+          "source": "indicvoices",
+          "duration_s": 23.584,
+          "T_frames": 295,
+          "T_ceil_100_div_8": 295,
+          "U_tokens": 241,
+          "T_times_U": 71095,
+          "text_chars": 395,
+          "text_preview": "એનું ર્યૂ લઈશું અમે તો એનું તમને જે બી જે એનું નિરાકરણ તમને કરી આપીશું પણ આમાં તો કોઈ કોઈ "
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 102578,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0134/indicvoices_134100.flac",
+          "source": "indicvoices",
+          "duration_s": 24.7209,
+          "T_frames": 310,
+          "T_ceil_100_div_8": 310,
+          "U_tokens": 228,
+          "T_times_U": 70680,
+          "text_chars": 340,
+          "text_preview": "પ્રભાવો અને ભિન્નતાઓ ભૌગોલિક અને સાંસ્કૃતિક અસરો કચ્છીમાં સિંધી પ્રદેશોનો પ્રભાવ ડાંગી ભાષ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 35202,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0046/indicvoices_046290.flac",
+          "source": "indicvoices",
+          "duration_s": 24.275,
+          "T_frames": 304,
+          "T_ceil_100_div_8": 304,
+          "U_tokens": 232,
+          "T_times_U": 70528,
+          "text_chars": 375,
+          "text_preview": "શાકભાજીઓ છે કેવી રીતે વઘાર જોઈએ ઘણા શાકભાજીઓ છે એ કૂકરમાં થાય છે કે કૂકરમાં જ વાર લાગતી હો"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 44892,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0059/indicvoices_059549.flac",
+          "source": "indicvoices",
+          "duration_s": 23.926,
+          "T_frames": 300,
+          "T_ceil_100_div_8": 300,
+          "U_tokens": 235,
+          "T_times_U": 70500,
+          "text_chars": 400,
+          "text_preview": "તે છતાં પણ આપણે વ્યવસાય કરવા માંગતા હોય તો આપણે વ્યવસાય માટે ખૂબ પ્રી પ્લાનિંગ કરવું પડે પ"
+        }
+      ]
+    },
+    "le_12.0s": {
+      "per_manifest": {
+        "train_fleurs_clean.jsonl": {
+          "clip_count": 1781,
+          "total_hours": 4.1968,
+          "duration_s": {
+            "min": 2.7,
+            "p50": 8.52,
+            "p95": 11.52,
+            "p99": 11.952,
+            "max": 12.0
+          },
+          "max_T": 151,
+          "max_T_ceil_100_div_8": 150,
+          "p99_T": 150,
+          "max_U": 117,
+          "p95_U": 95,
+          "p99_U": 105,
+          "max_T_times_U": 17082,
+          "p99_T_times_U": 14907,
+          "dropped_over_cap": 523
+        },
+        "train_kathbath_clean.jsonl": {
+          "clip_count": 32559,
+          "total_hours": 55.2702,
+          "duration_s": {
+            "min": 1.3003,
+            "p50": 5.9211,
+            "p95": 8.8933,
+            "p99": 10.3561,
+            "max": 11.9583
+          },
+          "max_T": 150,
+          "max_T_ceil_100_div_8": 150,
+          "p99_T": 130,
+          "max_U": 90,
+          "p95_U": 61,
+          "p99_U": 69,
+          "max_T_times_U": 13112,
+          "p99_T_times_U": 8330,
+          "dropped_over_cap": 65
+        },
+        "train_indicvoices_clean.jsonl": {
+          "clip_count": 134215,
+          "total_hours": 189.8302,
+          "duration_s": {
+            "min": 0.2015,
+            "p50": 5.247,
+            "p95": 11.007,
+            "p99": 11.777,
+            "max": 12.0
+          },
+          "max_T": 151,
+          "max_T_ceil_100_div_8": 150,
+          "p99_T": 148,
+          "max_U": 147,
+          "p95_U": 85,
+          "p99_U": 103,
+          "max_T_times_U": 21900,
+          "p99_T_times_U": 14400,
+          "dropped_over_cap": 28287
+        },
+        "dev_fleurs.jsonl": {
+          "clip_count": 296,
+          "total_hours": 0.6956,
+          "duration_s": {
+            "min": 3.54,
+            "p50": 8.76,
+            "p95": 11.655,
+            "p99": 11.94,
+            "max": 12.0
+          },
+          "max_T": 151,
+          "max_T_ceil_100_div_8": 150,
+          "p99_T": 150,
+          "max_U": 120,
+          "p95_U": 100,
+          "p99_U": 116,
+          "max_T_times_U": 17760,
+          "p99_T_times_U": 16606,
+          "dropped_over_cap": 74
+        },
+        "dev_indicvoices.jsonl": {
+          "clip_count": 520,
+          "total_hours": 0.671,
+          "duration_s": {
+            "min": 0.323,
+            "p50": 4.0955,
+            "p95": 10.3377,
+            "p99": 11.5856,
+            "max": 11.871
+          },
+          "max_T": 149,
+          "max_T_ceil_100_div_8": 149,
+          "p99_T": 145,
+          "max_U": 104,
+          "p95_U": 71,
+          "p99_U": 90,
+          "max_T_times_U": 13728,
+          "p99_T_times_U": 10935,
+          "dropped_over_cap": 80
+        },
+        "dev_kathbath.jsonl": {
+          "clip_count": 600,
+          "total_hours": 0.7576,
+          "duration_s": {
+            "min": 2.3917,
+            "p50": 4.435,
+            "p95": 6.4099,
+            "p99": 7.5001,
+            "max": 11.401
+          },
+          "max_T": 143,
+          "max_T_ceil_100_div_8": 143,
+          "p99_T": 94,
+          "max_U": 78,
+          "p95_U": 61,
+          "p99_U": 71,
+          "max_T_times_U": 10582,
+          "p99_T_times_U": 6510,
+          "dropped_over_cap": 0
+        }
+      },
+      "ALL_TRAIN": {
+        "clip_count": 168555,
+        "total_hours": 249.2971,
+        "duration_s": {
+          "min": 0.2015,
+          "p50": 5.536,
+          "p95": 10.815,
+          "p99": 11.775,
+          "max": 12.0
+        },
+        "max_T": 151,
+        "max_T_ceil_100_div_8": 150,
+        "p99_T": 148,
+        "max_U": 147,
+        "p95_U": 83,
+        "p99_U": 101,
+        "max_T_times_U": 21900,
+        "p99_T_times_U": 14065
+      },
+      "ALL_DEV": {
+        "clip_count": 1416,
+        "total_hours": 2.1242,
+        "duration_s": {
+          "min": 0.323,
+          "p50": 4.965,
+          "p95": 10.621,
+          "p99": 11.751,
+          "max": 12.0
+        },
+        "max_T": 151,
+        "max_T_ceil_100_div_8": 150,
+        "p99_T": 147,
+        "max_U": 120,
+        "p95_U": 81,
+        "p99_U": 100,
+        "max_T_times_U": 17760,
+        "p99_T_times_U": 13741
+      },
+      "ALL_COMBINED": {
+        "clip_count": 169971,
+        "total_hours": 251.4213,
+        "duration_s": {
+          "min": 0.2015,
+          "p50": 5.5351,
+          "p95": 10.815,
+          "p99": 11.775,
+          "max": 12.0
+        },
+        "max_T": 151,
+        "max_T_ceil_100_div_8": 150,
+        "p99_T": 148,
+        "max_U": 147,
+        "p95_U": 83,
+        "p99_U": 101,
+        "max_T_times_U": 21900,
+        "p99_T_times_U": 14065
+      },
+      "top_worst_tu_clips": [
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 49875,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0065/indicvoices_065979.flac",
+          "source": "indicvoices",
+          "duration_s": 11.967,
+          "T_frames": 150,
+          "T_ceil_100_div_8": 150,
+          "U_tokens": 146,
+          "T_times_U": 21900,
+          "text_chars": 245,
+          "text_preview": "હા ના ના હુ અત્યારે પોલીસ સ્ટેસન જ છું મારો એક ભાઈબંધ આવ્યો તો ને તો એની પાસેથી ફોન કરાવ્ય"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 32189,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0041/indicvoices_041615.flac",
+          "source": "indicvoices",
+          "duration_s": 11.774,
+          "T_frames": 148,
+          "T_ceil_100_div_8": 148,
+          "U_tokens": 146,
+          "T_times_U": 21608,
+          "text_chars": 222,
+          "text_preview": "અને અરિજિત સિંગ પણ મારો ફેવરેટ એક્ટર છે જેના વિશે હું થોડીક વાત કરવા માંગુ છું અરિજિત સિંગ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 49272,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0065/indicvoices_065169.flac",
+          "source": "indicvoices",
+          "duration_s": 11.68,
+          "T_frames": 147,
+          "T_ceil_100_div_8": 146,
+          "U_tokens": 146,
+          "T_times_U": 21462,
+          "text_chars": 222,
+          "text_preview": "એમણે પણ ભારતને ઘણી બધી ટ્રોફીઓ જીતવામાં મદદ કરી કે બે હજાર તેરની છે જે ચેમ્પિયન્સ ટ્રોફી હ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 77927,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0103/indicvoices_103336.flac",
+          "source": "indicvoices",
+          "duration_s": 11.584,
+          "T_frames": 145,
+          "T_ceil_100_div_8": 145,
+          "U_tokens": 147,
+          "T_times_U": 21315,
+          "text_chars": 230,
+          "text_preview": "તો બેન અમે તમને એમાં સારું એવું ડિસ્કાઉન્ટ આપીશું એમાં અમે તમને વીસ ટકા જેવું ડિસ્કાઉન્ટ આ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 73408,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0097/indicvoices_097862.flac",
+          "source": "indicvoices",
+          "duration_s": 11.68,
+          "T_frames": 147,
+          "T_ceil_100_div_8": 146,
+          "U_tokens": 140,
+          "T_times_U": 20580,
+          "text_chars": 197,
+          "text_preview": "હા તો કાંઈ વાંધો નહીં પાંચ વાગે આપણે ભેગા થઇ જઈ ટિકીટ બિકેટનું જોઈ લઈશું એટલે થોડાક વહેલા "
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 98669,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0129/indicvoices_129356.flac",
+          "source": "indicvoices",
+          "duration_s": 11.68,
+          "T_frames": 147,
+          "T_ceil_100_div_8": 146,
+          "U_tokens": 140,
+          "T_times_U": 20580,
+          "text_chars": 209,
+          "text_preview": "કા ગાડી નંબર તમે આવા દયો સુધી પાછળથી તમે પાછ મેડીિકલ સ્ટોર છે ગમે પૂજો ને આયુર્દિક મેડિકલ "
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 141412,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0182/indicvoices_182491.flac",
+          "source": "indicvoices",
+          "duration_s": 11.871,
+          "T_frames": 149,
+          "T_ceil_100_div_8": 149,
+          "U_tokens": 138,
+          "T_times_U": 20562,
+          "text_chars": 217,
+          "text_preview": "તો વસ્તુ સારી છે મેં ઘણી હું પહેલે પ પોતે ભણતો ત્યારે ભણતરમાં એટલું બધું હતુ નહીં અમે તો પ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 153477,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0197/indicvoices_197572.flac",
+          "source": "indicvoices",
+          "duration_s": 11.679,
+          "T_frames": 146,
+          "T_ceil_100_div_8": 146,
+          "U_tokens": 140,
+          "T_times_U": 20440,
+          "text_chars": 211,
+          "text_preview": "મેં બે હજાર ચોવીસમાં મેરાથોનમાં ભાગ લીધો હતો એમાં મેં દસ કિલોમીટર પાંચ કિલોમીટર અને બે કિલ"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 19590,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0025/indicvoices_025300.flac",
+          "source": "indicvoices",
+          "duration_s": 11.679,
+          "T_frames": 146,
+          "T_ceil_100_div_8": 146,
+          "U_tokens": 138,
+          "T_times_U": 20148,
+          "text_chars": 208,
+          "text_preview": "હા લાસ્ટ ટાઈમ પેલા મહેશભાઈ આપવા આવ્યા હતા ને એમને ખબર જ છે એડ્રેસ એટલે આમ કંઈક બહુ તકલીફ ન"
+        },
+        {
+          "manifest": "train_indicvoices_clean.jsonl",
+          "line": 119654,
+          "audio_filepath": "/home/meghm/guj-asr/data/full_manifest/audio/indicvoices/0155/indicvoices_155352.flac",
+          "source": "indicvoices",
+          "duration_s": 11.68,
+          "T_frames": 147,
+          "T_ceil_100_div_8": 146,
+          "U_tokens": 137,
+          "T_times_U": 20139,
+          "text_chars": 227,
+          "text_preview": "તો ઓનલાઇમાં મને પાંચ ટકા દસ ટકા ડિસ્કાઉન્ટ મળ્યા જોવા મળ્યા અને એમાંય મને હે ને ગેલેક્ક્ષી"
+        }
+      ]
+    }
+  },
+  "uncapped": {
+    "train_fleurs_clean.jsonl": {
+      "clip_count": 2304,
+      "total_hours": 6.3165,
+      "duration_s": {
+        "min": 2.7,
+        "p50": 9.36,
+        "p95": 15.84,
+        "p99": 19.8456,
+        "max": 24.42
+      },
+      "max_T": 306,
+      "max_T_ceil_100_div_8": 306,
+      "p99_T": 248,
+      "max_U": 187,
+      "p95_U": 119,
+      "p99_U": 143,
+      "max_T_times_U": 53375,
+      "p99_T_times_U": 33013
+    },
+    "train_kathbath_clean.jsonl": {
+      "clip_count": 32624,
+      "total_hours": 55.504,
+      "duration_s": {
+        "min": 1.3003,
+        "p50": 5.9211,
+        "p95": 8.9629,
+        "p99": 10.5186,
+        "max": 18.4366
+      },
+      "max_T": 231,
+      "max_T_ceil_100_div_8": 231,
+      "p99_T": 132,
+      "max_U": 91,
+      "p95_U": 62,
+      "p99_U": 70,
+      "max_T_times_U": 21021,
+      "p99_T_times_U": 8540
+    },
+    "train_indicvoices_clean.jsonl": {
+      "clip_count": 162502,
+      "total_hours": 313.8583,
+      "duration_s": {
+        "min": 0.2015,
+        "p50": 6.303,
+        "p95": 17.247,
+        "p99": 21.2929,
+        "max": 24.999
+      },
+      "max_T": 313,
+      "max_T_ceil_100_div_8": 313,
+      "p99_T": 267,
+      "max_U": 254,
+      "p95_U": 126,
+      "p99_U": 163,
+      "max_T_times_U": 74115,
+      "p99_T_times_U": 41027
+    },
+    "dev_fleurs.jsonl": {
+      "clip_count": 370,
+      "total_hours": 0.9798,
+      "duration_s": {
+        "min": 3.54,
+        "p50": 9.42,
+        "p95": 14.313,
+        "p99": 17.3172,
+        "max": 20.4
+      },
+      "max_T": 256,
+      "max_T_ceil_100_div_8": 255,
+      "p99_T": 217,
+      "max_U": 147,
+      "p95_U": 116,
+      "p99_U": 142,
+      "max_T_times_U": 37632,
+      "p99_T_times_U": 30882
+    },
+    "dev_indicvoices.jsonl": {
+      "clip_count": 600,
+      "total_hours": 1.0208,
+      "duration_s": {
+        "min": 0.323,
+        "p50": 5.247,
+        "p95": 16.1635,
+        "p99": 20.4882,
+        "max": 23.788
+      },
+      "max_T": 298,
+      "max_T_ceil_100_div_8": 298,
+      "p99_T": 257,
+      "max_U": 184,
+      "p95_U": 101,
+      "p99_U": 139,
+      "max_T_times_U": 54534,
+      "p99_T_times_U": 32913
+    },
+    "dev_kathbath.jsonl": {
+      "clip_count": 600,
+      "total_hours": 0.7576,
+      "duration_s": {
+        "min": 2.3917,
+        "p50": 4.435,
+        "p95": 6.4099,
+        "p99": 7.5001,
+        "max": 11.401
+      },
+      "max_T": 143,
+      "max_T_ceil_100_div_8": 143,
+      "p99_T": 94,
+      "max_U": 78,
+      "p95_U": 61,
+      "p99_U": 71,
+      "max_T_times_U": 10582,
+      "p99_T_times_U": 6510
+    },
+    "ALL_TRAIN": {
+      "clip_count": 197430,
+      "total_hours": 375.6789,
+      "duration_s": {
+        "min": 0.2015,
+        "p50": 6.1997,
+        "p95": 16.576,
+        "p99": 20.895,
+        "max": 24.999
+      },
+      "max_T": 313,
+      "max_T_ceil_100_div_8": 313,
+      "p99_T": 262,
+      "max_U": 254,
+      "p95_U": 121,
+      "p99_U": 159,
+      "max_T_times_U": 74115,
+      "p99_T_times_U": 39454
+    },
+    "ALL_DEV": {
+      "clip_count": 1570,
+      "total_hours": 2.7582,
+      "duration_s": {
+        "min": 0.323,
+        "p50": 5.2485,
+        "p95": 14.0152,
+        "p99": 18.2235,
+        "max": 23.788
+      },
+      "max_T": 298,
+      "max_T_ceil_100_div_8": 298,
+      "p99_T": 228,
+      "max_U": 184,
+      "p95_U": 102,
+      "p99_U": 133,
+      "max_T_times_U": 54534,
+      "p99_T_times_U": 28049
+    }
+  }
+}

@@ -147,3 +147,55 @@ Single pre-committed winner (`runs/run4_ngpu_lm/winner_config.json`: `best_wisef
   - **Empty outputs:** `3/6,873` (`<1s` IndicVoices backchannels); `<unk>`: `0`; non-Gujarati chars: `0`.
   - **Speed (RTX 5070 Laptop, `bs=8`, length-sorted):** **`RTF=0.00365`** (`169.97s` for `46,527.91s` audio, peak VRAM `3.25 GB`). *(Note: leaderboard baseline RTFs were measured on A100 80GB.)*
 - **Artifacts:** `runs/run4_ngpu_lm/blind_bench/{sravaani_run4_wiseft_bpe8.csv,leakage_audit.json,summary.json,timing.json}`, `logs/blind_bench_run4.log`.
+
+---
+
+## Run 5 Vast.ai Prep & Upgraded 8-Gram Mega LM (`branch: run5-full17-25s`)
+
+*(Prep done on laptop for \$0.00 before renting any GPU. Blind `gujarati-asr-bench` NOT re-run yet — saved for finalized Run 5 winner!)*
+
+### Trainer & Vast.ai Script Upgrades (`Critic 1: PASS`)
+- **`src/guj_asr/train_sravaani.py`:**
+  - `os.environ.setdefault("TRITON_CACHE_DIR", "/tmp/triton_cache")`.
+  - `--mode full17` (all 17 encoder layers + `pre_encode` + `pos_enc` + heads = `448.75M / 448.75M`) + `--low-lr-mult 0.25` via custom `RatioPreservingCosineAnnealing` (NeMo's `CosineAnnealing` collapsed the `0.25x` ratio toward scalar `min_lr`; verified exact `ratio=0.250000` at steps `0, 1, 4` and resume `state_dict` parity).
+  - `lock_encoder_bn_and_keep_dropout()`: locks all `17/17` encoder `_BatchNorm` layers to `.eval()` while keeping `69/69` encoder (`71/71` model) `Dropout` layers in `.train()`.
+  - `FullValModelCheckpoint`: blocks partial-val saves/poisoned `best` updates (Lightning 2.4.0 mid-epoch resume bug), refuses blind `best.nemo` auto-export on `--resume-ckpt` (exports `best_full_val.nemo` only from verified full-val passes), unambiguous `sravaani-{epoch:02d}-{step:07d}-{val_wer:.4f}.ckpt` filenames, optional `--every-n-train-steps`, `--save-top-k -1`, `--val-check-interval 0.5`, `--empty-cache-every 0` (always empties cache in `on_validation_end`).
+  - `sync_fused_batch_size()`: syncs both runtime `model.joint.fused_batch_size` and `model.cfg.joint.fused_batch_size` (`hparams.yaml` verified `fused_batch_size: 1`).
+- **Measured real worst-case `(T, U)` (`scripts/measure_max_tu.py`, `runs/run5_prep/max_tu_report.json`):**
+  - `<= 12.0s`: `168,555` train clips (`249.30 hrs`), `max_T=151`, `max_U=147`, `max_TU=21,900`.
+  - `<= 25.0s`: **`197,430` train clips (`375.68 hrs`, `+28,875` clips / `+126.38 hrs` unique recovered!)**, `max_T=313`, `max_U=254`, `max_TU=74,115` (`indicvoices_024798.flac` `24.352s, U=243`; `indicvoices_041117.flac` `22.813s, U=254`).
+  - Exact unique hours dropped by 12s cap: `indicvoices` `124.03 hrs` (`39.5%`), `fleurs` `2.12 hrs` (`33.6%`), `kathbath` `0.23 hrs` (`0.4%`).
+- **`scripts/vram_gate.py`:** 3-step worst-case gate (`max_shape`, `max_shape_wer` w/ `compute_wer=True`, `frag_0.85x`), gating on `peak_reserved <= total_vram_gb - 3.5 GiB`. Local smoke (`bs=1, 6.0s, U=80`): **PASS** (`peak_alloc=4.30 GiB`, `peak_reserved=4.56 GiB`).
+- **`scripts/run_vast.sh`:** 6-stage `set -euo pipefail` launcher (hardware/disk>=95GB/`/dev/shm`/tmux check; CUDA-safe pip install excluding all 22 `torch`/`torchvision`/`torchaudio`/`triton`/`nvidia-*`/`cuda-*` lines + `--extra-index-url cu132` + `AdamW8bit uint8` check; `hf download` + `SHA256SUMS.txt` + `.extracted_ok` + `__DATA_ROOT__` full-manifest rewrite & verify + `checkpoints/run3_best.nemo`; `vram_gate.py` w/ `bs=4` fallback; Run 5 training; private HF per-file retry upload w/ `is_mutable` guard + remote byte-size verify + DESTROY warning).
+- **Portability:** `sweep_wiseft_fine.py` & `bench_eval/run_blind_eval.py` use relative `REPO_ROOT` + `argparse` (zero `/home/meghm` paths); `sweep_wiseft.py` adds `scope="full17"`. Local dry run (`logs/smoke_full17_dryrun.log`): `0` NaNs, `ratio=0.250000`, `BN locked 17/17`, `Dropout 69/69`, `24/24` repo pytest passed (`tests/test_hygiene.py`, `test_manifest.py`, `test_train_sravaani.py`, `test_build_bpe_lm.py`).
+
+### Upgraded 8-Gram Mega LM (`scripts/build_bpe_lm.py`, `Critic 2: PASS`)
+- **Bugs caught & fixed:**
+  1. Firewall check now uses `normalize_for_firewall()` (`guj_asr.manifest`) instead of `clean_text()`.
+  2. Removed old `bo <= 1.0` clamp (which left `1,352,872` clamped entries and `sum=0.9394` in `guj_bpe8_clean.arpa`); `max_abs_err` dropped to **`0.000002`** across all 8 orders (`bo_gt1_checked=325`).
+  3. Added NFKC + Unicode `cat.startswith("N")` rejection (caught 5 `Nl` Roman-numeral lines `Ⅰ/Ⅲ/Ⅴ/Ⅹ/Ⅺ` in `sangraha_verified_gu` that leaked `I/V/X` via SentencePiece NFKC!) + `verify_pure_gujarati_unigrams()` guard.
+  4. Patched hardcoded `use_triton=False` → `use_triton=True` at `build_bpe_lm.py:1909`.
+- **Clean external text corpus (`data/lm/external_text/guj_ext_clean.txt`, `272.93 MB`):**
+  - `wikimedia/wikipedia` (`20231101.gu`): `272,822` sents / `3.43M` words (`fw_drop=718`)
+  - `ai4bharat/IndicCorpV2` (`guj_Gujr`): `765,208` sents / `10.00M` words (`fw_drop=49`)
+  - `ai4bharat/sangraha` (`verified/guj`): `391,423` sents / `5.00M` words (`fw_drop=8`)
+  - Post-audit stripped `14` `dev_kathbath` overlaps + `5` `Nl` Roman-numeral lines → **`1,429,434` external sents (`18,431,403` words, `69,438,131` toks, `0` fw hits, `0` dev hits)**.
+  - Combined w/ `train_*_clean.jsonl` + `train_shrutilipi.jsonl.tmp` (`187,441` sents, `3.23M` words, `10.55M` toks): **`1,616,875` unique sents, `79,983,174` tokens** (`7.6×` larger).
+- **`data/lm/guj_bpe8_mega.{arpa,nemo}`** (`329.96 MB` / `307.60 MB`, `50/50` mix `in_dom + pooled`, **`ngram 1=149` pure Gujarati**, `8,881,526` total n-grams):
+  - Mean dev BPE PPL: `8.4794` (`bpe8_clean`) → **`7.2564` (`-14.4%`)** (`F: 9.55 -> 7.89`, `KB: 8.76 -> 6.83`, `IV: 7.13 -> 7.04`).
+- **GPU `NGPU-LM` eval on `best_wiseft.nemo` (`malsd_batch b=8`, `use_triton=True`, `logs/ngpu_lm8_mega_eval.log`, `logs/ngpu_lm8_mega_highalpha.log`, ALL `drift=0`):**
+
+| LM | `alpha` | `FLEURS` | `INDICVOICES` (`strict`) | `KATHBATH` | Macro CER (`strict`) | Matra / Space | RTF |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `bpe8_clean` (prev best) | `0.10` | `3.02%` | `3.78%` (`3.79%`) | `2.96%` | `3.257%` (`3.260%`) | `262 / 69` | `0.0046` |
+| `bpe8_mega` | `0.05` | `3.06%` | `3.79%` (`3.80%`) | `3.01%` | `3.283%` (`3.287%`) | `260 / 71` | `0.0057` |
+| `bpe8_mega` | `0.10` | `3.02%` | `3.79%` (`3.80%`) | `2.93%` | `3.245%` (`3.249%`) | `265 / 71` | `0.0055` |
+| `bpe8_mega` | `0.15` | `2.98%` | `3.82%` (`3.83%`) | `2.88%` | `3.226%` (`3.230%`) | `263 / 73` | `0.0056` |
+| `bpe8_mega` | `0.20` | `3.00%` | `3.83%` (`3.84%`) | `2.87%` | `3.232%` (`3.236%`) | `265 / 71` | `0.0055` |
+| `bpe8_mega` | `0.25` | `2.97%` | `3.85%` (`3.87%`) | `2.88%` | `3.234%` (`3.238%`) | `265 / 77` | `0.0046` |
+| **`bpe8_mega`** | **`0.30`** | **`2.93%`** | **`3.86%` (`3.87%`)** | **`2.85%`** | **`3.215%` (`3.219%`)** | **`258 / 76`** | **`0.0045`** |
+| `bpe8_mega` | `0.35` | `2.96%` | `3.90%` (`3.91%`) | `2.81%` | `3.222%` (`3.226%`) | `260 / 80` | `0.0049` |
+| `bpe8_mega` | `0.40` | `3.04%` | `3.97%` (`3.98%`) | `2.83%` | `3.279%` (`3.283%`) | `255 / 81` | `0.0045` |
+| `bpe8_mega` | `0.50` | `3.09%` | `4.05%` (`4.07%`) | `2.81%` | `3.318%` (`3.322%`) | `253 / 80` | `0.0045` |
+
+- New internal dev best: **`3.215%` (`-0.042 pp` vs `bpe8_clean`, `-0.548 pp` vs Run 0, `0` drift, `RTF=0.0045`)**. *(Stays local on RazerM for Run 5 post-eval — no need to upload to Vast.ai!)*

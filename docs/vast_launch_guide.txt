@@ -1,0 +1,84 @@
+================================================================================
+RUN 5 VAST.AI ZERO-IDLE-TIME LAUNCH GUIDE (1x RTX 5090 32 GB)
+================================================================================
+
+Target repo (GitHub) : https://github.com/virajsh4h/gujarati-asr  (branch: run5-full17-25s)
+Data bundle (HF)     : virajsh4h/gujarati-asr-run5-stage  (PRIVATE dataset repo)
+Note on LM           : data/lm/guj_bpe8_mega.{arpa,nemo} stay LOCAL on RazerM
+                       for free post-training evaluation (no upload needed!).
+
+--------------------------------------------------------------------------------
+1. VAST.AI FILTERS BEFORE CLICKING RENT
+--------------------------------------------------------------------------------
+- Instance Type : On-Demand (NOT Interruptible)
+- GPU           : 1x RTX 5090 (32 GB) — fallback: 1x RTX 4090 (24 GB)
+- Region        : US / EU / Singapore / India (EXCLUDE China / CN)
+- Container Disk: 100-120 GB (minimum 95 GB free enforced by run_vast.sh!)
+- System RAM    : >= 64 GB
+- Reliability   : >= 99.00%
+- Bandwidth     : Check $/GB (prefer low egress/ingress); >= 1,000 Mbps
+- Max CUDA      : >= 13.2 (ideal for cu132; CUDA 12.x template also handled)
+- Price target  : ~$0.35-$0.50/hr (5090) or ~$0.25-$0.38/hr (4090)
+- Budget ($4.18): ~$0.70-$1.00 bandwidth/disk cushion, ~$3.20 GPU (~6.5+ hrs on 5090)
+
+--------------------------------------------------------------------------------
+2. COMMANDS INSIDE VAST.AI (OPEN tmux FIRST!)
+--------------------------------------------------------------------------------
+tmux new -s run5
+
+# Clone repo on run5-full17-25s branch
+git clone -b run5-full17-25s https://github.com/virajsh4h/gujarati-asr.git /workspace/guj-asr
+cd /workspace/guj-asr
+
+# Authenticate Hugging Face (use token with Write access for Stage 6 upload!)
+hf auth login
+# (or: export HF_TOKEN=hf_...)
+
+# Optional: set custom run settings (all have safe defaults!)
+export HF_REPO=virajsh4h/gujarati-asr-run5-stage
+export MAX_EPOCHS=3              # 2 or 3 epochs from run3_best.nemo
+export LR=1.5e-5                 # high-LR group (layers 9-16 + heads)
+export LOW_LR_MULT=0.25          # low-LR group = 3.75e-6 (pre_encode + layers 0-8)
+export FLEURS_MULT=1             # 1x-2x recommended across 2-3 epochs
+export KATHBATH_MULT=1           # 1x-2x recommended across 2-3 epochs
+export BATCH_SIZE=8              # auto-falls back to 4 (grad_accum=8) if VRAM gate fails
+export GRAD_ACCUM=4              # effective batch = 32
+export EVERY_N_TRAIN_STEPS=0     # optional step backup (e.g. 2000)
+
+# Launch the full 6-stage automated script:
+#   Stage 1: Hardware / disk (>=95 GB) / /dev/shm / tmux check
+#   Stage 2: CUDA-safe dep install + live torch/nemo/numba/AdamW8bit(uint8) check
+#   Stage 3: hf download + SHA256SUMS.txt + untar (.extracted_ok) + __DATA_ROOT__ rewrite
+#   Stage 4: 3-step worst-case 25s (U=254) VRAM gate (peak_reserved <= total - 3.5 GiB)
+#   Stage 5: Run 5 full17 differential-LR training (bf16-mixed, max_dur=25.0s, BN eval, Dropout ON)
+#   Stage 6: Private HF per-file retry upload + remote byte-size check (is_mutable guard)
+bash scripts/run_vast.sh
+
+--------------------------------------------------------------------------------
+3. MONITORING & KEY NOTES
+--------------------------------------------------------------------------------
+- Detach tmux safely   : Ctrl+B then D
+- Reattach tmux        : tmux attach -t run5
+- Watch TensorBoard LR : NOTE! NeMo logs param_groups[0]['lr'] as "learning_rate",
+                         which in full17 is the LOW-LR group (3.75e-6, NOT 1.5e-5!).
+                         Check stdout "[LR step @ ...]" for BOTH groups + ratio=0.250000.
+- Resumed runs         : Check best_full_val.nemo (NOT auto-exported best.nemo!)
+                         and all kept sravaani-epoch=..-step=..-val_wer=..ckpt files.
+
+--------------------------------------------------------------------------------
+4. AFTER STAGE 6 FINISHES — DO NOT FORGET!
+--------------------------------------------------------------------------------
+1. Open https://huggingface.co/datasets/virajsh4h/gujarati-asr-run5-stage
+   and verify outputs/run5_full17_25s/ files & sizes are complete.
+2. IMMEDIATELY **DESTROY** the Vast.ai instance (NOT just Stop — stopped
+   instances keep billing for the 100 GB container disk!).
+
+--------------------------------------------------------------------------------
+5. FREE POST-TRAINING EVALUATION BACK ON RAZERM ($0.00)
+--------------------------------------------------------------------------------
+# Download winning Run 5 checkpoint(s) from private HF repo, then:
+# 1) eval_dev.py on every saved half-epoch/epoch (dev_*.jsonl, 0 drift check)
+# 2) sweep_wiseft.py (test epoch soup & WiSE-FT scope="full17" vs Run 3 and Run 0!)
+# 3) sweep_ngpu_lm.py with LOCAL data/lm/guj_bpe8_mega.nemo (dev baseline: 3.215%!)
+# 4) Lock ONE winner_config.json and run bench_eval/run_blind_eval.py ONCE on 6,873 clips!
+================================================================================

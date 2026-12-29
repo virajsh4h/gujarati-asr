@@ -4,6 +4,7 @@ on all 6,873 gujarati-asr-bench utterances.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import gc
 import json
@@ -14,22 +15,35 @@ import time
 
 os.environ.setdefault("TRITON_CACHE_DIR", "/tmp/triton_cache")
 
-REPO_ROOT = Path("/home/meghm/guj-asr")
-BENCH_ROOT = REPO_ROOT / "bench_eval/gujarati-asr-bench"
-sys.path.insert(0, str(BENCH_ROOT))
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
 
 import nemo.collections.asr as nemo_asr  # noqa: E402
 from omegaconf import OmegaConf  # noqa: E402
 import torch  # noqa: E402
 
-import gu_normalizer  # noqa: E402
-
-WINNER_CFG_PATH = REPO_ROOT / "runs/run4_ngpu_lm/winner_config.json"
-BENCH_MANIFEST = REPO_ROOT / "bench_eval/data/bench_manifest.jsonl"
-OUT_CSV = REPO_ROOT / "runs/run4_ngpu_lm/blind_bench/sravaani_run4_wiseft_bpe8.csv"
-OUT_TIMING = REPO_ROOT / "runs/run4_ngpu_lm/blind_bench/timing.json"
 DATASET_ORDER = ("fleurs", "indicvoices", "kathbath")
-MODEL_NAME = "sravaani-run4-wiseft-bpe8"
+DEFAULT_MODEL_NAME = "sravaani-run4-wiseft-bpe8"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Blind, leak-free evaluation of a pre-committed winner_config.json on gujarati-asr-bench"
+    )
+    parser.add_argument("--repo-root", type=Path, default=DEFAULT_REPO_ROOT)
+    parser.add_argument("--winner-config", type=Path, default=None)
+    parser.add_argument("--bench-manifest", type=Path, default=None)
+    parser.add_argument("--bench-root", type=Path, default=None)
+    parser.add_argument("--out-csv", type=Path, default=None)
+    parser.add_argument("--out-timing", type=Path, default=None)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--model-name", type=str, default=DEFAULT_MODEL_NAME)
+    return parser.parse_args()
+
+
+def _resolve_path(repo_root: Path, override: Path | None, default_rel: str) -> Path:
+    if override is None:
+        return repo_root / default_rel
+    return override if override.is_absolute() else repo_root / override
 
 
 def load_bench_manifest(path: Path) -> dict[str, list[dict]]:
@@ -66,10 +80,26 @@ def transcribe_batch_with_oom_fallback(model, paths: list[str]) -> tuple[list[st
 
 
 def main() -> None:
-    OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
-    winner = json.loads(WINNER_CFG_PATH.read_text(encoding="utf-8"))
-    ckpt_path = REPO_ROOT / winner["checkpoint"]
-    lm_path = REPO_ROOT / winner["lm_path"]
+    args = parse_args()
+    repo_root = args.repo_root.resolve()
+    bench_root = _resolve_path(repo_root, args.bench_root, "bench_eval/gujarati-asr-bench")
+    if str(bench_root) not in sys.path:
+        sys.path.insert(0, str(bench_root))
+    import gu_normalizer  # noqa: E402
+
+    winner_cfg_path = _resolve_path(repo_root, args.winner_config, "runs/run4_ngpu_lm/winner_config.json")
+    bench_manifest = _resolve_path(repo_root, args.bench_manifest, "bench_eval/data/bench_manifest.jsonl")
+    out_csv = _resolve_path(repo_root, args.out_csv, "runs/run4_ngpu_lm/blind_bench/sravaani_run4_wiseft_bpe8.csv")
+    out_timing = _resolve_path(repo_root, args.out_timing, "runs/run4_ngpu_lm/blind_bench/timing.json")
+
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    winner = json.loads(winner_cfg_path.read_text(encoding="utf-8"))
+    ckpt_path = Path(winner["checkpoint"])
+    if not ckpt_path.is_absolute():
+        ckpt_path = repo_root / ckpt_path
+    lm_path = Path(winner["lm_path"])
+    if not lm_path.is_absolute():
+        lm_path = repo_root / lm_path
     assert ckpt_path.exists(), f"Missing checkpoint: {ckpt_path}"
     assert lm_path.exists(), f"Missing LM: {lm_path}"
 
@@ -84,7 +114,7 @@ def main() -> None:
     print(f"TRITON_CACHE_DIR : {os.environ.get('TRITON_CACHE_DIR')}", flush=True)
     print(OmegaConf.to_yaml(dec_cfg), flush=True)
 
-    grouped = load_bench_manifest(BENCH_MANIFEST)
+    grouped = load_bench_manifest(bench_manifest)
     counts = {d: len(grouped[d]) for d in DATASET_ORDER}
     print(f"Loaded benchmark manifest: {counts} (total={sum(counts.values())})", flush=True)
     assert counts == {"fleurs": 1000, "indicvoices": 2968, "kathbath": 2905}
@@ -105,7 +135,7 @@ def main() -> None:
     torch.cuda.reset_peak_memory_stats()
 
     # Exact batch_size=8 matching winner validation; length-bucketed within each dataset
-    batch_size = 8
+    batch_size = args.batch_size
     all_output_rows: list[dict] = []
     timing: dict[str, dict] = {}
     total_decode_s = 0.0
@@ -190,7 +220,7 @@ def main() -> None:
                 "failure_tag": "",
                 "drift_ratio": m["drift_ratio"],
                 "rtf": round(b_rtf, 5),
-                "model_name": MODEL_NAME,
+                "model_name": args.model_name,
             })
 
     fieldnames = [
@@ -199,13 +229,13 @@ def main() -> None:
         "wer", "cer", "capped_cer", "script_drift", "loop_flag", "failure_tag",
         "drift_ratio", "rtf", "model_name",
     ]
-    with OUT_CSV.open("w", encoding="utf-8", newline="") as f:
+    with out_csv.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(all_output_rows)
 
     timing_summary = {
-        "model_name": MODEL_NAME,
+        "model_name": args.model_name,
         "checkpoint": str(ckpt_path),
         "lm_path": str(lm_path),
         "gpu": torch.cuda.get_device_name(0),
@@ -218,9 +248,9 @@ def main() -> None:
         "overall_rtf": round(total_decode_s / max(total_audio_s, 1e-6), 5),
         "per_dataset": timing,
     }
-    OUT_TIMING.write_text(json.dumps(timing_summary, indent=2), encoding="utf-8")
-    print(f"\nSaved {len(all_output_rows)} predictions to {OUT_CSV}", flush=True)
-    print(f"Saved timing summary to {OUT_TIMING}", flush=True)
+    out_timing.write_text(json.dumps(timing_summary, indent=2), encoding="utf-8")
+    print(f"\nSaved {len(all_output_rows)} predictions to {out_csv}", flush=True)
+    print(f"Saved timing summary to {out_timing}", flush=True)
     print(f"OVERALL: audio={total_audio_s:.1f}s, decode={total_decode_s:.2f}s, "
           f"RTF={timing_summary['overall_rtf']:.5f}, oom_splits={oom_splits}", flush=True)
 

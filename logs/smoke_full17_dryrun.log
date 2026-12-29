@@ -1,0 +1,194 @@
+/home/meghm/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-_l5pxjd1 because there was an issue with the default path (/home/meghm/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+WARNING:root:We couldn't create lhotse utilities directory: /home/meghm/.lhotse/tools (not enough space/no permissions?)
+[NeMo W 2026-12-29 19:29:41 megatron_init:62] Megatron num_microbatches_calculator not found, using Apex version.
+WARNING:nv_one_logger.api.config:OneLogger: Setting error_handling_strategy to DISABLE_QUIETLY_AND_REPORT_METRIC_ERROR for rank (rank=0) with OneLogger disabled. To override: explicitly set error_handling_strategy parameter.
+WARNING:nv_one_logger.training_telemetry.api.training_telemetry_provider:No exporters were provided. This means that no telemetry data will be collected.
+[NeMo I 2026-12-29 19:29:48 mixins:184] Tokenizer SentencePieceTokenizer initialized with 5000 tokens
+[NeMo W 2026-12-29 19:29:51 modelPT:188] If you intend to do training or fine-tuning, please call the ModelPT.setup_training_data() method and provide a valid configuration file to setup the train data loader.
+    Train config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/filtermanifests/manifest_train_combined_all_clean_with_additional_nopunct_nocs_nodigit_singlescript_lower.jsonl
+    sample_rate: 16000
+    use_start_end_token: false
+    batch_size: 48
+    shuffle: true
+    num_workers: 8
+    pin_memory: true
+    max_duration: 40
+    min_duration: 0.1
+    is_tarred: false
+    tarred_audio_filepaths: null
+    shuffle_n: 2048
+    bucketing_strategy: synced_randomized
+    bucketing_batch_size: null
+    
+[NeMo W 2026-12-29 19:29:51 modelPT:195] If you intend to do validation, please call the ModelPT.setup_validation_data() or ModelPT.setup_multiple_validation_data() method and provide a valid configuration file to setup the validation data loader(s). 
+    Validation config : 
+    manifest_filepath:
+    - /home/sujith/asrTraining/finetuningDataset/manifest_valid_combined_all.json
+    sample_rate: 16000
+    max_duration: 20
+    min_duration: 0.1
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo W 2026-12-29 19:29:51 modelPT:202] Please call the ModelPT.setup_test_data() or ModelPT.setup_multiple_test_data() method and provide a valid configuration file to setup the test data loader(s).
+    Test config : 
+    manifest_filepath: null
+    sample_rate: 16000
+    batch_size: 16
+    shuffle: false
+    use_start_end_token: false
+    num_workers: 8
+    pin_memory: true
+    
+[NeMo I 2026-12-29 19:29:54 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-29 19:29:54 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-29 19:29:55 rnnt_models:226] Using RNNT Loss : tdt
+    Loss tdt_kwargs: {'fastemit_lambda': 0.0, 'clamp': -1.0, 'durations': [0, 1, 2, 3, 4], 'sigma': 0.02, 'omega': 0.1}
+[NeMo I 2026-12-29 19:29:59 save_restore_connector:285] Model EncDecHybridRNNTCTCBPEModel was successfully restored from /home/meghm/guj-asr/runs/run3_clean_top8/best.nemo.
+Joint fused_batch_size: runtime=1 | cfg=1
+Train mode: full17 | trainable: 448.75M / 448.75M
+[NeMo I 2026-12-29 19:30:00 collections:201] Dataset loaded with 219 files totalling 0.31 hours
+[NeMo I 2026-12-29 19:30:00 collections:202] 2085 files were filtered totalling 6.00 hours
+[NeMo I 2026-12-29 19:30:00 collections:201] Dataset loaded with 370 files totalling 0.98 hours
+[NeMo I 2026-12-29 19:30:00 collections:202] 0 files were filtered totalling 0.00 hours
+INFO:pytorch_lightning.utilities.rank_zero:Using bfloat16 Automatic Mixed Precision (AMP)
+INFO:pytorch_lightning.utilities.rank_zero:GPU available: True (cuda), used: True
+INFO:pytorch_lightning.utilities.rank_zero:TPU available: False, using: 0 TPU cores
+INFO:pytorch_lightning.utilities.rank_zero:HPU available: False, using: 0 HPUs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+---- OPTIMIZER & DIFFERENTIAL LR ----
+Optimizer     : adamw_8bit | max_steps=4 | warmup_steps=0
+  group[0] low_lr_enc_0_8           | params=231.20M | base_lr=3.750e-06 | min_lr=1.875e-07
+  group[1] high_lr_enc_9_16_heads   | params=217.55M | base_lr=1.500e-05 | min_lr=7.500e-07
+
+  | Name         | Type                              | Params | Mode 
+---------------------------------------------------------------------------
+0 | preprocessor | AudioToMelSpectrogramPreprocessor | 0      | train
+1 | encoder      | ConformerEncoder                  | 432 M  | train
+2 | decoder      | RNNTDecoder                       | 6.5 M  | train
+3 | joint        | RNNTJoint                         | 4.3 M  | train
+4 | loss         | RNNTLoss                          | 0      | train
+5 | wer          | WER                               | 0      | train
+6 | ctc_decoder  | ConvASRDecoder                    | 5.1 M  | train
+7 | ctc_loss     | CTCLoss                           | 0      | train
+8 | ctc_wer      | WER                               | 0      | train
+---------------------------------------------------------------------------
+448 M     Trainable params
+0         Non-trainable params
+448 M     Total params
+1,795.004 Total estimated model params size (MB)
+513       Modules in train mode
+0         Modules in eval mode
+---- BN / DROPOUT AUDIT ----
+mode=full17 | lock_bn=True | encoder BN locked: 17/17 (pre_encode: 0/0) | active Dropout: enc=69/69, model=71/71
+[LR start @ step 0] low_lr_enc_0_8=3.750000e-06 | high_lr_enc_9_16_heads=1.500000e-05 | ratio=0.250000
+Training: |          | 0/? [00:00<?, ?it/s]Training:   0%|          | 0/2 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/2 [00:00<?, ?it/s] [NeMo I 2026-12-29 19:30:05 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo W 2026-12-29 19:30:09 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo W 2026-12-29 19:30:13 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo W 2026-12-29 19:30:20 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo I 2026-12-29 19:30:21 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:21 wer:337] WER reference:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[NeMo I 2026-12-29 19:30:21 wer:338] WER predicted:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[NeMo W 2026-12-29 19:30:21 ctc_greedy_decoding:280] CTC decoding strategy 'greedy' is slower than 'greedy_batch', which implements the same exact interface. Consider changing your strategy to 'greedy_batch' for a free performance improvement.
+[NeMo I 2026-12-29 19:30:21 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:21 wer:337] WER reference:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[NeMo I 2026-12-29 19:30:21 wer:338] WER predicted:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[LR step @ step 1] low_lr_enc_0_8=3.228284e-06 | high_lr_enc_9_16_heads=1.291314e-05 | ratio=0.250000
+Epoch 0:  50%|█████     | 1/2 [00:16<00:16,  0.06it/s]Epoch 0:  50%|█████     | 1/2 [00:16<00:16,  0.06it/s, v_num=0][NeMo W 2026-12-29 19:30:22 nemo_logging:364] /home/meghm/guj-asr/.venv/lib/python3.12/site-packages/numba_cuda/numba/cuda/dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 1 will likely result in GPU under-utilization due to low occupancy.[0m
+      warn(errors.NumbaPerformanceWarning(msg))
+    
+[NeMo I 2026-12-29 19:30:22 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:22 wer:337] WER reference:આજે કમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વીડિયોમાં ચાલાકીભર્યા કાર્યો કરવા માટે થાય છે
+[NeMo I 2026-12-29 19:30:22 wer:338] WER predicted:આજે કોમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વીડિયોમાં ચાલાકીભરીયા કાર્યો કરવા માટે થાય છે
+[NeMo I 2026-12-29 19:30:22 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:22 wer:337] WER reference:આજે કમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વીડિયોમાં ચાલાકીભર્યા કાર્યો કરવા માટે થાય છે
+[NeMo I 2026-12-29 19:30:22 wer:338] WER predicted:આજે કોમપ્યુટરોનો ઉપયોગ ચિત્રો અને વ વિડિયોમાં ચાલાકીભરય કાર્યો કરવા માટે થાય છે
+Epoch 0: 100%|██████████| 2/2 [00:16<00:00,  0.12it/s, v_num=0]Epoch 0: 100%|██████████| 2/2 [00:16<00:00,  0.12it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-29 19:30:22 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-29 19:30:22 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:22 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-29 19:30:22 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-29 19:30:22 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:22 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-29 19:30:22 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  3.49it/s][A[NeMo I 2026-12-29 19:30:22 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:22 wer:337] WER reference:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+[NeMo I 2026-12-29 19:30:22 wer:338] WER predicted:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+[NeMo I 2026-12-29 19:30:23 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:23 wer:337] WER reference:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+[NeMo I 2026-12-29 19:30:23 wer:338] WER predicted:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  5.54it/s][A[NeMo I 2026-12-29 19:30:23 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 0: 100%|██████████| 2/2 [00:18<00:00,  0.11it/s, v_num=0]Epoch 0: 100%|██████████| 2/2 [00:18<00:00,  0.11it/s, v_num=0][NeMo I 2026-12-29 19:30:23 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+Epoch 0:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0]        Epoch 1:   0%|          | 0/2 [00:00<?, ?it/s, v_num=0][NeMo I 2026-12-29 19:30:50 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+[NeMo I 2026-12-29 19:30:51 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:51 wer:337] WER reference:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[NeMo I 2026-12-29 19:30:51 wer:338] WER predicted:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[NeMo I 2026-12-29 19:30:51 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:51 wer:337] WER reference:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+[NeMo I 2026-12-29 19:30:51 wer:338] WER predicted:જોકે તેની ભૌતિક અવસ્થા બદલાય તો પણ તેની રાસાયણિક અવસ્થા સમાન જ રહે છે
+Epoch 1:  50%|█████     | 1/2 [00:01<00:01,  0.98it/s, v_num=0]Epoch 1:  50%|█████     | 1/2 [00:01<00:01,  0.98it/s, v_num=0][NeMo I 2026-12-29 19:30:51 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:51 wer:337] WER reference:આજે કમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વીડિયોમાં ચાલાકીભર્યા કાર્યો કરવા માટે થાય છે
+[NeMo I 2026-12-29 19:30:51 wer:338] WER predicted:આજે કમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વીડિયોમાં ચાલાકીભર્યા કાર્યો કરવા માટે થાય છે
+[NeMo I 2026-12-29 19:30:51 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:51 wer:337] WER reference:આજે કમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વીડિયોમાં ચાલાકીભર્યા કાર્યો કરવા માટે થાય છે
+[NeMo I 2026-12-29 19:30:51 wer:338] WER predicted:આજે કમ્પ્યુટરોનો ઉપયોગ ચિત્રો અને વ વિડિયોમાં ચાલાકીભર્યા કાર્યો કરવા માટે થાય છે
+Epoch 1: 100%|██████████| 2/2 [00:01<00:00,  1.46it/s, v_num=0]Epoch 1: 100%|██████████| 2/2 [00:01<00:00,  1.46it/s, v_num=0]
+Validation: |          | 0/? [00:00<?, ?it/s][A[NeMo I 2026-12-29 19:30:52 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+Validation:   0%|          | 0/2 [00:00<?, ?it/s][A
+Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s][A[NeMo I 2026-12-29 19:30:52 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:52 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-29 19:30:52 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-29 19:30:52 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:52 wer:337] WER reference:તીબેટનો બૌદ્ધવાદ બુદ્ધનાં ઉપદેશો ઉપર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+[NeMo I 2026-12-29 19:30:52 wer:338] WER predicted:તિબેટનો બૌદ્ધવાદ બૌદ્ધના ઉપદેશો પર આધારિત છે પરંતુ તેનો પ્રેમના મહાયાન પંથ દ્વારા અને ભારતીય યોગની ઘણી બધી પ્રયુક્તિઓ દ્વારા વિસ્તાર કરવામાં આવ્યો છે
+
+Validation DataLoader 0:  50%|█████     | 1/2 [00:00<00:00,  4.80it/s][A[NeMo I 2026-12-29 19:30:52 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:52 wer:337] WER reference:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+[NeMo I 2026-12-29 19:30:52 wer:338] WER predicted:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+[NeMo I 2026-12-29 19:30:52 wer:336] 
+    
+[NeMo I 2026-12-29 19:30:52 wer:337] WER reference:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+[NeMo I 2026-12-29 19:30:52 wer:338] WER predicted:તમે પ્રવાહમાંથી બહાર આવો પછી પાછા તરવું એ સામાન્ય રીતે હોય તેના કરતાં વધારે મુશ્કેલ નથી
+
+Validation DataLoader 0: 100%|██████████| 2/2 [00:00<00:00,  7.38it/s][A[NeMo I 2026-12-29 19:30:52 asr_model:198] CUDA graphs disabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+
+                                                                      [AEpoch 1: 100%|██████████| 2/2 [00:02<00:00,  0.68it/s, v_num=0]Epoch 1: 100%|██████████| 2/2 [00:02<00:00,  0.68it/s, v_num=0][NeMo I 2026-12-29 19:30:53 asr_model:185] CUDA graphs enabled for EncDecHybridRNNTCTCBPEModel::RNNTBPEDecoding::GreedyBatchedTDTInfer
+INFO:pytorch_lightning.utilities.rank_zero:`Trainer.fit` stopped: `max_epochs=2` reached.
+[LR end @ step 4] low_lr_enc_0_8=1.875000e-07 | high_lr_enc_9_16_heads=7.500000e-07 | ratio=0.250000
+Loss finiteness check: 0 NaNs/infs observed.
+Epoch 1: 100%|██████████| 2/2 [00:18<00:00,  0.11it/s, v_num=0]
